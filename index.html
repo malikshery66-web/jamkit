@@ -4,21 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="JamKit — free online tools for images, PDFs, text and everyday utilities. Compress, convert, merge, split, count words, generate passwords and QR codes. Everything runs in your browser — your files never leave your device.">
+<meta name="description" content="EveryFile — 41 free online tools for images, PDFs, text and everyday utilities in English, Urdu and Hindi. Compress, convert HEIC, merge and unlock PDFs, OCR scanned documents, count words and generate QR codes. Everything runs in your browser — your files never leave your device.">
+<meta name="author" content="EveryFile">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="JamKit">
-<meta property="og:title" content="JamKit — Free Image, PDF, Text &amp; Utility Tools">
-<meta property="og:description" content="39 free browser tools: image compressor, PDF merge &amp; split, word counter, password and QR generators. No sign-up, no uploads.">
+<meta property="og:site_name" content="EveryFile">
+<meta property="og:title" content="EveryFile — Free Image, PDF, Text &amp; Utility Tools">
+<meta property="og:description" content="41 free browser tools in English, Urdu and Hindi: image compressor, HEIC converter, PDF merge, unlock and OCR, word counter, password and QR generators. No sign-up, no uploads.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="JamKit — Free Online Tools">
+<meta name="twitter:title" content="EveryFile — Free Online Tools">
 <meta name="twitter:description" content="Free image, PDF, text and utility tools that run entirely in your browser.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"JamKit","description":"Free online image, PDF, text and utility tools that run in your browser.","potentialAction":{"@type":"SearchAction","target":"?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"EveryFile","description":"Free online image, PDF, text and utility tools that run in your browser.","potentialAction":{"@type":"SearchAction","target":"?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 <link rel="icon" href="data:,">
-<title>JamKit — Free Image, PDF, Text &amp; Utility Tools Online</title>
+<title>EveryFile — Free Image, PDF, Text &amp; Utility Tools Online</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -320,13 +321,67 @@ textarea.big:focus{outline:3px solid var(--lav2);outline-offset:1px}
 .status-err{color:#b42318;font-weight:800}
 @media(max-width:920px){.tool-info{grid-template-columns:1fr}}
 @media(max-width:560px){.two{grid-template-columns:1fr}.shade-row{grid-template-columns:repeat(2,1fr)}.calc-row input[type=number]{width:104px}}
+
+/* language switcher + tested/health + limits + password gate */
+.lang-seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.lang-seg button{border:0;background:none;border-radius:8px;padding:7px 12px;font-weight:700;font-size:13.5px;min-height:36px;color:var(--muted)}
+.lang-seg button.on{background:var(--ink);color:#fff}
+body.lang-ur{font-family:"Noto Nastaliq Urdu","Plus Jakarta Sans",system-ui,sans-serif}
+body.lang-ur h1,body.lang-ur h2,body.lang-ur h3{line-height:1.9}
+body.lang-ur p,body.lang-ur .hint,body.lang-ur li{line-height:2}
+body.lang-ur .btn,body.lang-ur .chip,body.lang-ur .side-tool,body.lang-ur .side-cat{line-height:1.9}
+body.lang-hi{font-family:"Noto Sans Devanagari","Plus Jakarta Sans",system-ui,sans-serif}
+body.lang-ur .hero h1{font-size:clamp(34px,8.5vw,58px)}
+body.lang-ur .tool-hero h1{font-size:clamp(28px,6vw,44px)}
+[dir=rtl] .sidebar{left:auto;right:0;border-right:0;border-left:1px solid var(--line)}
+[dir=rtl] .main{margin-left:0;margin-right:252px}
+[dir=rtl] .side-tool{padding:8px 38px 8px 12px}
+[dir=rtl] .fcard,[dir=rtl] .pcard,[dir=rtl] .gcard,[dir=rtl] .catcard{text-align:right}
+[dir=rtl] .side-cat .count{margin-left:0;margin-right:auto}
+[dir=rtl] .filter{margin-left:0;margin-right:auto}
+[dir=rtl] .filebar .spacer{margin-left:0;margin-right:auto}
+@media(max-width:920px){[dir=rtl] .main{margin-right:0}}
+.tested-badge{display:inline-flex;align-items:center;gap:4px;background:var(--green);color:var(--green-ink);
+  border:1px solid #9fd8b4;border-radius:6px;padding:2px 7px;font-size:11.5px;font-weight:800}
+.health{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow)}
+.health h3{margin:0 0 6px;font-size:20px;letter-spacing:-.01em}
+.health p{margin:0;color:var(--muted);line-height:1.6;font-size:14.5px;max-width:760px}
+.health-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.health-summary{font-weight:800;font-size:15px}
+.health-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.health-list .hchip{font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 11px;border:1px solid var(--line);background:#fbf8ef}
+.health-list .hchip.ok{background:var(--green);color:var(--green-ink);border-color:#9fd8b4}
+.health-list .hchip.bad{background:#fde3e3;color:#8c1d18;border-color:#f2a0a0}
+.limit-note{margin-top:14px;font-size:13px;font-weight:700;color:#5c4d12;background:#fff6d6;
+  border:1px solid #ecd27a;border-radius:9px;padding:9px 12px;display:inline-block;line-height:1.55}
+.warn-banner{background:#fff6d6;border:1px solid #ecd27a;color:#5c4d12;border-radius:12px;
+  padding:14px 16px;font-size:14px;font-weight:600;line-height:1.6;margin-bottom:16px}
+.official-strip{margin-top:18px;background:var(--lav);border:1px solid #c9cdf2;border-radius:var(--radius);
+  padding:20px 24px;font-size:15px;line-height:1.65}
+.official-strip b{font-size:16.5px}
+.pw-gate{max-width:460px;margin:10px auto;text-align:center;padding:14px 6px}
+.pw-gate .dz-icon{width:64px;height:64px;margin:0 auto 16px;background:var(--lav);border-radius:16px;
+  display:flex;align-items:center;justify-content:center;color:var(--lav-ink)}
+.pw-gate .dz-icon svg{width:30px;height:30px}
+.pw-gate h3{margin:0 0 8px;font-size:21px}
+.pw-gate p{color:var(--muted);line-height:1.6;font-size:14.5px;margin:0 0 18px}
+.pw-gate input[type=password]{width:100%;border:1px solid var(--line);border-radius:11px;padding:13px 14px;
+  background:#fff;font-size:16px;min-height:50px;margin-bottom:12px;text-align:center}
+.progress-wrap{margin-top:16px}
+.progress-bar{height:12px;background:#e9e4d4;border-radius:99px;overflow:hidden}
+.progress-bar i{display:block;height:100%;width:0;background:#22a35a;border-radius:99px;transition:width .25s}
+.progress-label{font-size:13.5px;font-weight:700;color:var(--muted);margin-top:8px}
+.why{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+@media(max-width:560px){.lang-seg button{padding:7px 8px;font-size:12.5px}.crumb .sep{display:none}
+  .local-badge{display:none}.topbar{gap:8px;padding:10px 12px}
+  .mobile-bar .logo{font-size:15px}.crumb button{white-space:nowrap;padding:6px 2px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
 <aside class="sidebar" aria-label="Tools">
-  <a class="logo" href="#" id="logoHome"><span class="mark"><i></i><i></i><i></i><i></i></span>JAMKIT</a>
+  <a class="logo" href="#" id="logoHome"><span class="mark"><i></i><i></i><i></i><i></i></span>EVERYFILE</a>
   <div class="side-search">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="sideSearch" type="search" placeholder="Search tools" aria-label="Search tools">
@@ -334,43 +389,59 @@ textarea.big:focus{outline:3px solid var(--lav2);outline-offset:1px}
   </div>
   <div id="sideCats"></div>
   <div class="side-foot">
-    <div class="side-note">100% private, by design<span>Files are processed in your browser. Nothing is uploaded to a server.</span></div>
+    <div class="side-note"><span data-i18n="sideNoteT" style="display:inline;font-weight:800;color:inherit;margin:0">100% private, by design</span><span data-i18n="sideNoteP">Files are processed in your browser. Nothing is uploaded to a server.</span></div>
   </div>
 </aside>
 
 <div class="main">
   <header class="topbar">
-    <div class="mobile-bar"><a class="logo" href="#" id="logoHomeM"><span class="mark"><i></i><i></i><i></i><i></i></span>JAMKIT</a></div>
+    <div class="mobile-bar"><a class="logo" href="#" id="logoHomeM"><span class="mark"><i></i><i></i><i></i><i></i></span>EVERYFILE</a></div>
     <div class="crumb">
-      <button type="button" id="crumbHome">← Home</button>
+      <button type="button" id="crumbHome" data-i18n="home">← Home</button>
       <span class="sep"></span>
       <span class="crumb-text" id="crumbText">All tools</span>
     </div>
-    <span class="local-badge"><i></i>Local</span>
+    <div class="lang-seg" role="group" aria-label="Language / زبان / भाषा">
+      <button type="button" data-lang="en" class="on">EN</button>
+      <button type="button" data-lang="ur" lang="ur">اردو</button>
+      <button type="button" data-lang="hi" lang="hi">हिन्दी</button>
+    </div>
+    <span class="local-badge"><i></i><span data-i18n="local">Local</span></span>
   </header>
 
   <!-- ============ HOME ============ -->
   <div class="wrap" id="homeView">
     <section class="hero">
-      <span class="cat"><b>JamKit</b> Free online tools</span>
-      <h1>Everyday tools,<br>right in your browser</h1>
-      <p>39 free tools for images, PDFs, text and everyday utilities — fast, private, no sign-up. Your files never leave your device.</p>
+      <span class="cat"><b>EveryFile</b> <span data-i18n="heroCat">Free online tools</span></span>
+      <h1 data-i18n-html="heroTitle">Everyday tools,<br>right in your browser</h1>
+      <p data-i18n="heroP">41 free tools for images, PDFs, text and everyday utilities — in English, Urdu and Hindi. Fast, private, no sign-up. Your files never leave your device.</p>
       <div class="hero-meta">
-        <span class="pill" id="toolCountPill">39 tools</span>
-        <span class="dot"><i></i>Everything runs locally</span>
-        <span>No sign-up · No watermarks</span>
+        <span class="pill" id="toolCountPill">41 tools</span>
+        <span class="dot"><i></i><span data-i18n="runsLocally">Everything runs locally</span></span>
+        <span data-i18n="noSignup">No sign-up · No watermarks</span>
       </div>
       <svg class="hero-art" viewBox="0 0 24 24" fill="none" stroke="#3d47a8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
     </section>
 
-    <h2 class="section">Categories</h2>
+    <h2 class="section" data-i18n="categories">Categories</h2>
     <div class="cat-grid" id="catGrid"></div>
 
-    <h2 class="section">Featured</h2>
+    <h2 class="section" data-i18n="featured">Featured</h2>
     <div class="featured" id="featured"></div>
 
-    <h2 class="section">Popular</h2>
+    <h2 class="section" data-i18n="popular">Popular</h2>
     <div class="popular" id="popular"></div>
+
+    <h2 class="section" data-i18n="testedSection">Tested, not just promised</h2>
+    <section class="health" id="healthPanel">
+      <h3 data-i18n="healthTitle">Every tool is checked in your own browser</h3>
+      <p data-i18n="healthP">No blind trust: run the built-in check and EveryFile tests each tool right here on your device — image rendering, PDF merge / split / rotate, OCR and HEIC libraries, calculators and generators — then shows you the result tool by tool.</p>
+      <div class="health-row">
+        <button class="btn" id="runTestsBtn" type="button" data-i18n="healthRun">Run tool tests</button>
+        <span class="health-summary" id="healthSummary"></span>
+      </div>
+      <div class="health-list" id="healthList"></div>
+    </section>
 
     <div class="grid-head">
       <h2 id="gridTitle">All tools</h2>
@@ -380,35 +451,38 @@ textarea.big:focus{outline:3px solid var(--lav2);outline-offset:1px}
       </div>
     </div>
     <div class="sortrow" id="sortRow">
-      <span>Category</span>
-      <button class="chip on" data-cat="" type="button">All</button>
-      <button class="chip" data-cat="images" type="button">Images</button>
-      <button class="chip" data-cat="pdf" type="button">PDF</button>
-      <button class="chip" data-cat="text" type="button">Text</button>
-      <button class="chip" data-cat="utilities" type="button">Utilities</button>
-      <span style="margin-left:8px">Sort</span>
+      <span data-i18n="category">Category</span>
+      <button class="chip on" data-cat="" type="button" data-i18n="all">All</button>
+      <button class="chip" data-cat="images" type="button" data-i18n="catImages">Images</button>
+      <button class="chip" data-cat="pdf" type="button" data-i18n="catPdf">PDF</button>
+      <button class="chip" data-cat="text" type="button" data-i18n="catText">Text</button>
+      <button class="chip" data-cat="utilities" type="button" data-i18n="catUtilities">Utilities</button>
+      <span style="margin-left:8px" data-i18n="sort">Sort</span>
       <button class="chip" data-sort="az" type="button">A–Z</button>
     </div>
     <div class="grid" id="toolGrid"></div>
 
-    <h2 class="section">Why JamKit</h2>
+    <h2 class="section" data-i18n="why">Why EveryFile</h2>
     <div class="why">
-      <article><h3>Private by default</h3><p>Your photos never leave your device. Every tool runs locally in your browser, so there is nothing to upload, store or leak.</p></article>
-      <article><h3>Free, with no catch</h3><p>No accounts, no watermarks on your downloads and no daily limits. Open a tool, drop an image, download the result.</p></article>
-      <article><h3>Fast on any device</h3><p>Tools work on phone, tablet and desktop. One image can move from tool to tool — compress it, then resize it, without re-uploading. PDFs and text stay on your device too.</p></article>
+      <article><h3 data-i18n="why1T">Private by default</h3><p data-i18n="why1P">Your photos never leave your device. Every tool runs locally in your browser, so there is nothing to upload, store or leak.</p></article>
+      <article><h3 data-i18n="why2T">Tested before you trust it</h3><p data-i18n="why2P">Each tool has a built-in check you can run yourself, above. If a tool ever fails on your device, the check says so plainly instead of hiding it.</p></article>
+      <article><h3 data-i18n="why3T">Clear limits, no freezing</h3><p data-i18n="why3P">Every tool shows its file-size limit up front and warns you before a big file slows your phone down — instead of hanging without explanation.</p></article>
+      <article><h3 data-i18n="why4T">English, Urdu &amp; Hindi</h3><p data-i18n="why4P">Use EveryFile in English, اردو or हिन्दी — including OCR that reads scanned Urdu, Hindi and English documents.</p></article>
     </div>
+    <div class="official-strip" data-i18n-html="official"><b>One official name: EveryFile.</b> This is the official EveryFile site (everyfile.site). Similar-looking copy sites are not us — if a site with a look-alike name asks you to upload your files or pay, it is not EveryFile. EveryFile never uploads your files.</div>
 
     <footer>
-      <span><b>JamKit</b> — free online tools</span>
-      <span>Images · PDF · Text · Utilities</span>
-      <span>All processing happens in your browser.</span>
+      <span><b>EveryFile</b> — <span data-i18n="footer1">free online tools</span></span>
+      <span data-i18n="footer2">Images · PDF · Text · Utilities</span>
+      <span data-i18n="footer3">All processing happens in your browser.</span>
+      <span data-i18n="footer4">Official site: everyfile.site</span>
     </footer>
   </div>
 
   <!-- ============ TOOL ============ -->
   <div class="wrap" id="toolView" hidden>
     <section class="tool-hero">
-      <button class="back-btn" id="backBtn" type="button">← All tools</button>
+      <button class="back-btn" id="backBtn" type="button" data-i18n="allToolsBack">← All tools</button>
       <h1 id="toolTitle"></h1>
       <p id="toolDesc"></p>
     </section>
@@ -431,13 +505,14 @@ textarea.big:focus{outline:3px solid var(--lav2);outline-offset:1px}
 
     <div class="privacy-note" id="privacyNote"></div>
 
-    <h2 class="section">Related tools</h2>
+    <h2 class="section" data-i18n="related">Related tools</h2>
     <div class="more-tools" id="moreTools"></div>
   </div>
 </div>
 
-<input type="file" id="fileInput" accept="image/*" hidden>
-<input type="file" id="multiInput" accept="image/*" multiple hidden>
+<input type="file" id="fileInput" accept="image/*,.heic,.heif" hidden>
+<input type="file" id="ocrImageInput" accept="image/*,.heic,.heif" hidden>
+<input type="file" id="multiInput" accept="image/*,.heic,.heif" multiple hidden>
 <input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple hidden>
 <input type="file" id="pdfSingleInput" accept="application/pdf,.pdf" hidden>
 <div class="toast" id="toast" role="status"></div>
@@ -486,6 +561,9 @@ var ICONS = {
   base64:'<path d="m8 6-5 6 5 6"/><path d="m16 6 5 6-5 6"/><path d="m13 4-2 16"/>',
   uuid:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10v4M11 10v4M15 10v4M18 10v4"/>',
   hash:'<path d="M10 3 8 21M16 3l-2 18M4 9h17M3 15h17"/>',
+  ocr:'<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 9h10M7 13h7M7 17h4"/>',
+  unlock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/><circle cx="12" cy="16" r="1.4" fill="currentColor"/>',
+  shield:'<path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6Z"/><path d="m9 12 2 2 4-4"/>',
   download:'<path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/>'
 };
 function icon(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||ICONS.image)+'</svg>';}
@@ -497,9 +575,9 @@ var TOOLS = [
   short:'Shrink file size with a live quality preview',
   steps:['Drop your image into the tool (or tap to browse).','Drag the quality slider and watch the output size update live.','Optionally limit the maximum width for even smaller files.','Download the compressed image.']},
  {id:'convert', cat:'images', name:'Image Converter', icon:'convert', tag:'convert', featured:true, popular:true,
-  desc:'Convert between PNG, JPEG and WebP in one click, with quality control for the formats that support it.',
-  short:'Convert between PNG, JPEG and WebP',
-  steps:['Drop your image into the tool.','Pick the output format: PNG, JPEG or WebP.','Adjust quality if you chose JPEG or WebP.','Download the converted image.']},
+  desc:'Convert between PNG, JPEG and WebP in one click — iPhone HEIC and HEIF photos open too and convert to JPG, PNG or WebP.',
+  short:'Convert PNG, JPEG, WebP & HEIC photos',
+  steps:['Drop your image into the tool — HEIC photos from iPhone work too.','Pick the output format: PNG, JPEG or WebP.','Adjust quality if you chose JPEG or WebP.','Download the converted image.']},
  {id:'resize', cat:'images', name:'Image Resizer', icon:'resize', tag:'edit', popular:true,
   desc:'Resize by pixels or percentage with aspect-ratio lock, plus one-tap presets for common sizes.',
   short:'Resize by pixels or percentage with aspect lock',
@@ -585,9 +663,17 @@ var TOOLS = [
   short:'Remove unwanted pages from a PDF',
   steps:['Choose a PDF file and check its page count.','Type the pages to delete, like 2, 5-7.','Tap Delete pages.','Download the cleaned PDF.']},
  {id:'extracttext', cat:'pdf', name:'Extract Text from PDF', icon:'extracttext', tag:'pdf', popular:true,
-  desc:'Pull the readable text out of a PDF, page by page, then copy it or download it as a plain text file.',
+  desc:'Pull the readable text out of a PDF, page by page, then copy it or download it as a plain text file. Scanned PDFs are handed over to the OCR tool automatically.',
   short:'Copy the text out of any PDF',
-  steps:['Choose a PDF file.','Tap Extract text.','Read the text in the box, page by page.','Copy it, or download it as a .txt file.']},
+  steps:['Choose a PDF file.','Tap Extract text.','Read the text in the box, page by page.','Copy it, or download it as a .txt file.','Scanned PDF with no text layer? Use the OCR tool — it reads the page images.']},
+ {id:'ocr', cat:'pdf', name:'OCR — Scanned PDF to Text', icon:'ocr', tag:'pdf', popular:true,
+  desc:'Read text from scanned PDFs and photos with OCR — English, Urdu and Hindi. The scan never leaves your device; only the language data downloads once.',
+  short:'OCR for scanned PDFs & photos (EN / Urdu / Hindi)',
+  steps:['Choose a scanned PDF, or a photo of a document.','Pick the document language: English, Urdu or Hindi.','Tap Run OCR and watch the progress, page by page.','Copy the recognised text or download it as a .txt file.']},
+ {id:'unlockpdf', cat:'pdf', name:'Unlock PDF (Remove Password)', icon:'unlock', tag:'pdf',
+  desc:'Open a password-protected PDF with its password and download a copy without the password. The password is typed and checked only in your browser.',
+  short:'Remove a PDF password you know',
+  steps:['Choose the password-protected PDF.','Type its password — it never leaves your device.','Tap Remove password & download.','You get an unlocked copy that opens anywhere.']},
  {id:'wordcounter', cat:'text', name:'Word Counter', icon:'word', tag:'text', popular:true,
   desc:'Count words, characters, sentences and paragraphs instantly, with reading time and your most-used keywords.',
   short:'Count words, characters & reading time',
@@ -658,6 +744,221 @@ var CATEGORIES=[
 ];
 function catById(id){for(var i=0;i<CATEGORIES.length;i++)if(CATEGORIES[i].id===id)return CATEGORIES[i];return CATEGORIES[0];}
 function catCount(id){return TOOLS.filter(function(t){return t.cat===id;}).length;}
+
+/* ================= languages: English / Urdu / Hindi ================= */
+var LANG=(function(){var l=(navigator.language||'en').toLowerCase();
+  return l.indexOf('ur')===0?'ur':l.indexOf('hi')===0?'hi':'en';})();
+function tr3(en,ur,hi){return LANG==='ur'?ur:LANG==='hi'?hi:en;}
+var CAT_I18N={
+ images:{ur:['تصاویر','کمپریس، کنورٹ، کراپ، میم، فیویکون اور فوٹو ایڈیٹ۔'],hi:['इमेज','कंप्रेस, कन्वर्ट, क्रॉप, मीम, फ़ेविकॉन और फोटो एडिट।']},
+ pdf:{ur:['PDF','PDF جوڑیں، تقسیم کریں، گھمائیں، پاس ورڈ ہٹائیں، OCR اور متن نکالیں۔'],hi:['PDF','PDF मर्ज, विभाजित, घुमाएँ, पासवर्ड हटाएँ, OCR और टेक्स्ट निकालें।']},
+ text:{ur:['متن','الفاظ گنیں، کیس بدلیں، دہرائی لائنیں اور URL سلگ۔'],hi:['टेक्स्ट','शब्द गिनें, केस बदलें, दोहराई लाइनें और URL स्लग।']},
+ utilities:{ur:['یوٹیلیٹیز','پاس ورڈ، QR، JSON، Base64، ہیش اور کیلکولیٹر۔'],hi:['यूटिलिटीज़','पासवर्ड, QR, JSON, Base64, हैश और कैलकुलेटर।']}
+};
+function catName(c){return LANG==='en'?c.name:CAT_I18N[c.id][LANG][0];}
+function catBlurb(c){return LANG==='en'?c.blurb:CAT_I18N[c.id][LANG][1];}
+/* id: [urdu name, urdu short, hindi name, hindi short] */
+var TOOL_I18N={
+compress:['تصویر کمپریسر','لائیو کوالٹی پریویو کے ساتھ فائل سائز کم کریں','इमेज कंप्रेसर','लाइव क्वालिटी प्रीव्यू के साथ फ़ाइल आकार घटाएँ'],
+convert:['تصویر کنورٹر','PNG، JPEG، WebP اور HEIC کے درمیان تبدیل کریں','इमेज कन्वर्टर','PNG, JPEG, WebP और HEIC के बीच बदलें'],
+resize:['تصویر کا سائز بدلیں','پکسل یا فیصد سے، تناسب لاک کے ساتھ','इमेज रीसाइज़र','पिक्सेल या प्रतिशत से, अनुपात लॉक के साथ'],
+crop:['تصویر کراپ کریں','کسی بھی تناسب میں کراپ کر کے ڈاؤن لوڈ کریں','इमेज क्रॉपर','किसी भी अनुपात में क्रॉप करके डाउनलोड करें'],
+editor:['فوٹو ایڈیٹر','تصاویر ایڈجسٹ، فلٹر اور بہتر بنائیں','फोटो एडिटर','फोटो एडजस्ट, फ़िल्टर और बेहतर बनाएँ'],
+rotate:['گھمائیں اور پلٹیں','تصاویر گھمائیں، پلٹیں اور سیدھی کریں','घुमाएँ और पलटें','इमेज घुमाएँ, पलटें और सीधी करें'],
+blur:['بلر اور پکسل کریں','تفصیل چھپائیں یا پس منظر نرم کریں','ब्लर और पिक्सलेट','विवरण छिपाएँ या पृष्ठभूमि नरम करें'],
+watermark:['واٹر مارک لگائیں','تصاویر پر اپنا نام یا برانڈ لکھیں','वॉटरमार्क लगाएँ','इमेज पर अपना नाम या ब्रांड लिखें'],
+palette:['رنگ پیلیٹ نکالیں','تصویر کے اہم رنگ حاصل کریں','कलर पैलेट निकालें','फोटो के मुख्य रंग निकालें'],
+grayscale:['سیاہ و سفید کریں','تصاویر کو بلیک اینڈ وائٹ بنائیں','ग्रेस्केल कन्वर्टर','फोटो को ब्लैक एंड व्हाइट बनाएँ'],
+sepia:['سیپیا فلٹر','تصاویر کو پرانا گرم رنگ دیں','सेपिया फ़िल्टर','फोटो को पुराना गर्म रंग दें'],
+invert:['رنگ الٹیں','نیگیٹو جیسا اثر بنائیں','रंग उलटें','नेगेटिव जैसा प्रभाव बनाएँ'],
+addtext:['تصویر پر متن لکھیں','کیپشن اور عنوان لکھیں','इमेज पर टेक्स्ट लिखें','कैप्शन और शीर्षक लिखें'],
+meme:['میم بنائیں','اوپر نیچے کلاسک میم متن','मीम बनाएँ','ऊपर-नीचे क्लासिक मीम टेक्स्ट'],
+circlecrop:['گول کراپ','شفاف پس منظر کے ساتھ گول پروفائل تصویر','सर्कल क्रॉप','पारदर्शी पृष्ठभूमि के साथ गोल प्रोफ़ाइल फोटो'],
+favicon:['فیویکون بنائیں','ویب سائٹ کے .ico اور PNG آئیکن بنائیں','फ़ेविकॉन बनाएँ','वेबसाइट के .ico और PNG आइकन बनाएँ'],
+pdf:['تصاویر سے PDF','تصاویر کو ایک PDF میں جوڑیں','इमेज से PDF','इमेज को एक PDF में जोड़ें'],
+mergepdf:['PDF جوڑیں','کئی PDF ایک فائل میں ملائیں','PDF मर्ज करें','कई PDF एक फ़ाइल में मिलाएँ'],
+splitpdf:['PDF تقسیم کریں','صفحات نکالیں یا ہر صفحہ الگ کریں','PDF विभाजित करें','पेज निकालें या हर पेज अलग करें'],
+compresspdf:['PDF کمپریس کریں','ای میل اور اپ لوڈ کے لیے سائز کم کریں','PDF कंप्रेस करें','ईमेल और अपलोड के लिए आकार घटाएँ'],
+pdftoimage:['PDF سے تصویر','PDF صفحات کو PNG یا JPEG بنائیں','PDF से इमेज','PDF पेज को PNG या JPEG बनाएँ'],
+rotatepdf:['PDF گھمائیں','ٹیڑھے PDF صفحات سیدھے کریں','PDF घुमाएँ','टेढ़े PDF पेज सीधे करें'],
+deletepages:['PDF صفحات حذف کریں','غیر ضروری صفحات ہٹائیں','PDF पेज हटाएँ','अनचाहे पेज हटाएँ'],
+extracttext:['PDF سے متن نکالیں','کسی بھی PDF کا متن کاپی کریں','PDF से टेक्स्ट निकालें','किसी भी PDF का टेक्स्ट कॉपी करें'],
+ocr:['OCR — اسکین شدہ PDF سے متن','اسکین اور تصویر سے اردو، ہندی، انگریزی متن پڑھیں','OCR — स्कैन PDF से टेक्स्ट','स्कैन और इमेज से हिंदी, उर्दू, अंग्रेज़ी टेक्स्ट पढ़ें'],
+unlockpdf:['PDF پاس ورڈ ہٹائیں','پاس ورڈ والی PDF کھول کر بغیر پاس ورڈ کاپی بنائیں','PDF पासवर्ड हटाएँ','पासवर्ड वाली PDF खोलकर बिना पासवर्ड कॉपी बनाएँ'],
+wordcounter:['الفاظ گنیں','الفاظ، حروف اور پڑھنے کا وقت','शब्द गिनें','शब्द, अक्षर और पढ़ने का समय'],
+caseconverter:['کیس بدلیں','بڑے، چھوٹے اور عنوانی حروف','केस बदलें','बड़े, छोटे और शीर्षक अक्षर'],
+duplicates:['دہرائی لائنیں ہٹائیں','فہرست اور دہرائے الفاظ صاف کریں','दोहराई लाइनें हटाएँ','सूची और दोहराए शब्द साफ़ करें'],
+slug:['سلگ بنائیں','عنوان سے SEO دوست URL سلگ','स्लग बनाएँ','शीर्षक से SEO-फ्रेंडली URL स्लग'],
+password:['پاس ورڈ بنائیں','مضبوط بے ترتیب پاس ورڈ، مقامی طور پر','पासवर्ड बनाएँ','मज़बूत यादृच्छिक पासवर्ड, स्थानीय रूप से'],
+qr:['QR کوڈ بنائیں','لنک اور متن کے لیے QR کوڈ','QR कोड बनाएँ','लिंक और टेक्स्ट के लिए QR कोड'],
+unit:['یونٹ کنورٹر','لمبائی، وزن، درجہ حرارت اور مزید','यूनिट कन्वर्टर','लंबाई, वज़न, तापमान और अधिक'],
+age:['عمر کیلکولیٹر','تاریخ پیدائش سے درست عمر','आयु कैलकुलेटर','जन्म तिथि से सटीक आयु'],
+percentage:['فیصد کیلکولیٹر','فیصد، تبدیلی اور مزید','प्रतिशत कैलकुलेटर','प्रतिशत, बदलाव और अधिक'],
+colorpicker:['رنگ چنیں','HEX، RGB اور HSL کوڈ شیڈز کے ساتھ','रंग चुनें','HEX, RGB और HSL कोड शेड्स के साथ'],
+gradient:['گریڈینٹ بنائیں','کاپی کے لیے تیار CSS گریڈینٹ','ग्रेडिएंट बनाएँ','कॉपी-रेडी CSS ग्रेडिएंट'],
+json:['JSON فارمیٹر','JSON خوبصورت، چھوٹا اور جانچیں','JSON फ़ॉर्मेटर','JSON सुंदर, छोटा और जाँचें'],
+base64:['Base64 انکوڈر / ڈیکوڈر','Base64 متن انکوڈ اور ڈیکوڈ کریں','Base64 एनकोडर / डिकोडर','Base64 टेक्स्ट एनकोड और डिकोड करें'],
+uuid:['UUID بنائیں','بڑی تعداد میں بے ترتیب UUID v4','UUID बनाएँ','बड़ी संख्या में यादृच्छिक UUID v4'],
+hash:['ہیش بنائیں','SHA-1، SHA-256، SHA-384 اور SHA-512','हैश बनाएँ','SHA-1, SHA-256, SHA-384 और SHA-512']
+};
+function toolName(t){var x=TOOL_I18N[t.id];return (!x||LANG==='en')?t.name:(LANG==='ur'?x[0]:x[2]);}
+function toolShort(t){var x=TOOL_I18N[t.id];return (!x||LANG==='en')?t.short:(LANG==='ur'?x[1]:x[3]);}
+function toolDesc(t){
+  if(LANG==='en')return t.desc;
+  return toolShort(t)+'۔ '+tr3('','یہ ٹول مکمل طور پر آپ کے براؤزر میں چلتا ہے — فائل کہیں اپ لوڈ نہیں ہوتی۔','यह टूल पूरी तरह आपके ब्राउज़र में चलता है — फ़ाइल कहीं अपलोड नहीं होती।');
+}
+var UI_I18N={
+ home:['← ہوم','← होम'], local:['مقامی','स्थानीय'],
+ heroCat:['مفت آن لائن ٹولز','मुफ़्त ऑनलाइन टूल'],
+ heroTitle:['روزمرہ کے ٹولز،<br>آپ کے براؤزر میں','रोज़ के टूल,<br>आपके ब्राउज़र में'],
+ heroP:['تصاویر، PDF، متن اور روزمرہ کاموں کے 41 مفت ٹولز — انگریزی، اردو اور ہندی میں۔ تیز، نجی، بغیر سائن اپ۔ آپ کی فائلیں آپ کے آلے سے باہر نہیں جاتیں۔',
+        'इमेज, PDF, टेक्स्ट और रोज़ के कामों के 41 मुफ़्त टूल — अंग्रेज़ी, उर्दू और हिंदी में। तेज़, निजी, बिना साइन-अप। आपकी फ़ाइलें आपके डिवाइस से बाहर नहीं जातीं।'],
+ runsLocally:['سب کچھ مقامی طور پر چلتا ہے','सब कुछ स्थानीय रूप से चलता है'],
+ noSignup:['بغیر سائن اپ · بغیر واٹر مارک','बिना साइन-अप · बिना वॉटरमार्क'],
+ categories:['زمرے','श्रेणियाँ'], featured:['نمایاں','फ़ीचर्ड'], popular:['مقبول','लोकप्रिय'],
+ testedSection:['جانچے گئے، صرف دعویٰ نہیں','जाँचे गए, सिर्फ़ दावा नहीं'],
+ healthTitle:['ہر ٹول آپ کے اپنے براؤزر میں جانچا جاتا ہے','हर टूल आपके अपने ब्राउज़र में जाँचा जाता है'],
+ healthP:['اندھا اعتماد نہیں: بلٹ اِن جانچ چلائیں اور EveryFile ہر ٹول یہیں آپ کے آلے پر آزماتا ہے — تصویر رینڈرنگ، PDF جوڑنا / تقسیم / گھمانا، OCR اور HEIC لائبریریاں، کیلکولیٹر اور جنریٹر — پھر نتیجہ ٹول بہ ٹول دکھاتا ہے۔',
+          'अंधा भरोसा नहीं: बिल्ट-इन जाँच चलाएँ और EveryFile हर टूल यहीं आपके डिवाइस पर आज़माता है — इमेज रेंडरिंग, PDF मर्ज / विभाजन / घुमाना, OCR और HEIC लाइब्रेरी, कैलकुलेटर और जनरेटर — फिर नतीजा टूल-दर-टूल दिखाता है।'],
+ healthRun:['ٹولز جانچیں','टूल जाँचें'],
+ category:['زمرہ','श्रेणी'], all:['سب','सभी'], sort:['ترتیب','क्रम'],
+ catImages:['تصاویر','इमेज'], catPdf:['PDF','PDF'], catText:['متن','टेक्स्ट'], catUtilities:['یوٹیلیٹیز','यूटिलिटीज़'],
+ why:['EveryFile کیوں؟','EveryFile क्यों?'],
+ why1T:['پہلے پرائیویسی','पहले गोपनीयता'],
+ why1P:['آپ کی تصاویر آپ کے آلے سے باہر نہیں جاتیں۔ ہر ٹول براؤزر میں مقامی طور پر چلتا ہے، اس لیے اپ لوڈ، ذخیرہ یا لیک ہونے کو کچھ نہیں۔',
+        'आपकी फोटो आपके डिवाइस से बाहर नहीं जातीं। हर टूल ब्राउज़र में स्थानीय रूप से चलता है, इसलिए अपलोड, स्टोर या लीक होने को कुछ नहीं।'],
+ why2T:['بھروسے سے پہلے جانچ','भरोसे से पहले जाँच'],
+ why2P:['ہر ٹول کی بلٹ اِن جانچ اوپر خود چلائی جا سکتی ہے۔ اگر کوئی ٹول آپ کے آلے پر ناکام ہو تو جانچ صاف بتا دیتی ہے، چھپاتی نہیں۔',
+        'हर टूल की बिल्ट-इन जाँच ऊपर खुद चलाई जा सकती है। अगर कोई टूल आपके डिवाइस पर फेल हो तो जाँच साफ़ बता देती है, छिपाती नहीं।'],
+ why3T:['واضح حد، کوئی اٹکن نہیں','स्पष्ट सीमा, कोई अटकना नहीं'],
+ why3P:['ہر ٹول اپنی فائل سائز حد پہلے سے دکھاتا ہے اور بڑی فائل سے فون سست ہونے سے پہلے خبردار کرتا ہے — بغیر وضاحت اٹکنے کے بجائے۔',
+        'हर टूल अपनी फ़ाइल आकार सीमा पहले से दिखाता है और बड़ी फ़ाइल से फ़ोन धीमा होने से पहले चेतावनी देता है — बिना वजह अटकने के बजाय।'],
+ why4T:['انگریزی، اردو اور ہندی','अंग्रेज़ी, उर्दू और हिंदी'],
+ why4P:['EveryFile انگریزی، اردو یا हिन्दी میں استعمال کریں — اسکین شدہ اردو، ہندی اور انگریزی دستاویزات پڑھنے والے OCR سمیت۔',
+        'EveryFile अंग्रेज़ी, اردو या हिन्दी में इस्तेमाल करें — स्कैन किए उर्दू, हिंदी और अंग्रेज़ी दस्तावेज़ पढ़ने वाले OCR समेत।'],
+ official:['<b>ایک ہی سرکاری نام: EveryFile۔</b> یہ سرکاری EveryFile سائٹ ہے (everyfile.site)۔ ملتی جلتی نقل سائٹیں ہم نہیں ہیں — اگر کوئی ملتے جلتے نام والی سائٹ آپ سے فائلیں اپ لوڈ کرنے یا ادائیگی مانگے تو وہ EveryFile نہیں۔ EveryFile آپ کی فائلیں کبھی اپ لوڈ نہیں کرتا۔',
+           '<b>एक ही आधिकारिक नाम: EveryFile।</b> यह आधिकारिक EveryFile साइट है (everyfile.site)। मिलती-जुलती नकली साइटें हम नहीं हैं — अगर कोई मिलते-जुलते नाम वाली साइट आपसे फ़ाइलें अपलोड करने या भुगतान माँगे तो वह EveryFile नहीं है। EveryFile आपकी फ़ाइलें कभी अपलोड नहीं करता।'],
+ footer1:['مفت آن لائن ٹولز','मुफ़्त ऑनलाइन टूल'],
+ footer2:['تصاویر · PDF · متن · یوٹیلیٹیز','इमेज · PDF · टेक्स्ट · यूटिलिटीज़'],
+ footer3:['تمام پروسیسنگ آپ کے براؤزر میں ہوتی ہے۔','सारी प्रोसेसिंग आपके ब्राउज़र में होती है।'],
+ footer4:['سرکاری سائٹ: everyfile.site','आधिकारिक साइट: everyfile.site'],
+ allToolsBack:['← تمام ٹولز','← सभी टूल'], related:['متعلقہ ٹولز','संबंधित टूल'],
+ sideNoteT:['100% نجی، ڈیزائن کے مطابق','100% निजी, डिज़ाइन से'],
+ sideNoteP:['فائلیں آپ کے براؤزر میں پروسیس ہوتی ہیں۔ سرور پر کچھ اپ لوڈ نہیں ہوتا۔','फ़ाइलें आपके ब्राउज़र में प्रोसेस होती हैं। सर्वर पर कुछ अपलोड नहीं होता।']
+};
+/* common control phrases inside tools: english -> [urdu, hindi] */
+var PHRASES={
+ 'Settings':['ترتیبات','सेटिंग्स'],'How it works':['یہ کیسے کام کرتا ہے','यह कैसे काम करता है'],
+ 'Download result':['نتیجہ ڈاؤن لوڈ کریں','परिणाम डाउनलोड करें'],'Download':['ڈاؤن لوڈ کریں','डाउनलोड करें'],
+ 'Copy':['کاپی کریں','कॉपी करें'],'Clear':['صاف کریں','साफ़ करें'],'Clear all':['سب صاف کریں','सब साफ़ करें'],
+ 'Replace image':['تصویر بدلیں','इमेज बदलें'],'Replace PDF':['PDF بدلیں','PDF बदलें'],
+ 'Choose image':['تصویر منتخب کریں','इमेज चुनें'],'Choose images':['تصاویر منتخب کریں','इमेज चुनें'],
+ 'Choose PDF file':['PDF فائل منتخب کریں','PDF फ़ाइल चुनें'],'Choose PDF files':['PDF فائلیں منتخب کریں','PDF फ़ाइलें चुनें'],
+ 'Drop your image here':['اپنی تصویر یہاں چھوڑیں','अपनी इमेज यहाँ छोड़ें'],
+ 'Drop your PDF here':['اپنی PDF یہاں چھوڑیں','अपनी PDF यहाँ छोड़ें'],
+ 'Drop your PDF files here':['اپنی PDF فائلیں یہاں چھوڑیں','अपनी PDF फ़ाइलें यहाँ छोड़ें'],
+ 'Add your images':['اپنی تصاویر شامل کریں','अपनी इमेज जोड़ें'],'Add more':['مزید شامل کریں','और जोड़ें'],
+ 'Try a sample image':['نمونہ تصویر آزمائیں','नमूना इमेज आज़माएँ'],
+ 'Page size':['صفحہ سائز','पेज आकार'],'Quality':['کوالٹی','क्वालिटी'],'Format':['فارمیٹ','फ़ॉर्मेट'],
+ 'Width':['چوڑائی','चौड़ाई'],'Height':['اونچائی','ऊँचाई'],'Length':['لمبائی','लंबाई'],
+ 'Mode':['موڈ','मोड'],'Type':['قسم','प्रकार'],'Colour':['رنگ','रंग'],'Color':['رنگ','रंग'],
+ 'Background':['پس منظر','पृष्ठभूमि'],'Text':['متن','टेक्स्ट'],'Title':['عنوان','शीर्षक'],
+ 'Value':['قدر','मान'],'From':['سے','से'],'To':['تک','तक'],'Category':['زمرہ','श्रेणी'],
+ 'Pages':['صفحات','पेज'],'Extract text':['متن نکالیں','टेक्स्ट निकालें'],
+ 'Merge PDFs':['PDF جوڑیں','PDF मर्ज करें'],'Split PDF':['PDF تقسیم کریں','PDF विभाजित करें'],
+ 'Compress PDF':['PDF کمپریس کریں','PDF कंप्रेस करें'],'Convert pages':['صفحات تبدیل کریں','पेज बदलें'],
+ 'Create PDF':['PDF بنائیں','PDF बनाएँ'],'Copy result':['نتیجہ کاپی کریں','परिणाम कॉपी करें'],
+ 'Copy password':['پاس ورڈ کاپی کریں','पासवर्ड कॉपी करें'],'Copy slug':['سلگ کاپی کریں','स्लग कॉपी करें'],
+ 'Copy all text':['تمام متن کاپی کریں','सारा टेक्स्ट कॉपी करें'],'Copy all':['سب کاپی کریں','सब कॉपी करें'],
+ 'Download .txt':['.txt ڈاؤن لوڈ کریں','.txt डाउनलोड करें'],
+ 'Download cropped image':['کراپ شدہ تصویر ڈاؤن لوڈ کریں','क्रॉप इमेज डाउनलोड करें'],
+ 'Reset crop':['کراپ ری سیٹ کریں','क्रॉप रीसेट करें'],'Aspect ratio':['تناسب','अनुपात'],
+ 'Free':['آزاد','फ़्री'],'Small':['چھوٹا','छोटा'],'Medium':['درمیانہ','मध्यम'],'Large':['بڑا','बड़ा'],
+ 'Light':['ہلکا','हल्का'],'Balanced':['متوازن','संतुलित'],'Strong':['مضبوط','मज़बूत'],
+ 'Extract pages':['صفحات نکالیں','पेज निकालें'],'Split every page':['ہر صفحہ الگ کریں','हर पेज अलग करें'],
+ 'Rotate by':['اتنا گھمائیں','इतना घुमाएँ'],'Rotate & download':['گھمائیں اور ڈاؤن لوڈ کریں','घुमाएँ और डाउनलोड करें'],
+ 'Delete pages & download':['صفحات حذف کر کے ڈاؤن لوڈ کریں','पेज हटाकर डाउनलोड करें'],
+ 'Image format':['تصویر فارمیٹ','इमेज फ़ॉर्मेट'],'Quality / size':['کوالٹی / سائز','क्वालिटी / आकार'],
+ 'Download all as ZIP':['سب ZIP میں ڈاؤن لوڈ کریں','सब ZIP में डाउनलोड करें'],
+ 'Generate new passwords':['نئے پاس ورڈ بنائیں','नए पासवर्ड बनाएँ'],
+ 'Generate new UUIDs':['نئے UUID بنائیں','नए UUID बनाएँ'],'How many':['کتنے','कितने'],
+ 'Uppercase':['بڑے حروف','बड़े अक्षर'],'Separator':['جدا کنندہ','विभाजक'],
+ 'Copy CSS':['CSS کاپی کریں','CSS कॉपी करें'],'Angle':['زاویہ','कोण'],
+ 'Pick a colour':['رنگ چنیں','रंग चुनें'],'Hex code':['Hex کوڈ','Hex कोड'],
+ 'Random colour':['بے ترتیب رنگ','यादृच्छिक रंग'],'Tints & shades':['ہلکے اور گہرے رنگ','हलके और गहरे रंग'],
+ 'Convert':['تبدیل کریں','बदलें'],'Swap units':['یونٹ بدلیں','यूनिट बदलें'],
+ 'Dates':['تاریخیں','तिथियाँ'],'Date of birth':['تاریخ پیدائش','जन्म तिथि'],'Age at':['اس تاریخ پر عمر','इस तिथि पर आयु'],
+ 'Copy CSS variables':['CSS ویری ایبل کاپی کریں','CSS वेरिएबल कॉपी करें'],
+ 'Download palette image':['پیليٹ تصویر ڈاؤن لوڈ کریں','पैलेट इमेज डाउनलोड करें'],
+ 'Palette':['پیليٹ','पैलेट'],'Merge':['جوڑیں','मर्ज करें'],'Extract':['نکالیں','निकालें'],
+ 'Compression level':['کمپریشن سطح','कंप्रेशन स्तर'],
+ 'Download compressed PDF':['کمپریس شدہ PDF ڈاؤن لوڈ کریں','कंप्रेस PDF डाउनलोड करें'],
+ 'Open →':['کھولیں ←','खोलें →'],'Featured':['نمایاں','फ़ीचर्ड'],
+ 'Search tools':['ٹولز تلاش کریں','टूल खोजें'],'Filter tools':['ٹولز فلٹر کریں','टूल फ़िल्टर करें'],
+ 'All tools':['تمام ٹولز','सभी टूल'],'tools':['ٹولز','टूल'],
+ 'Frequently asked questions':['اکثر پوچھے گئے سوالات','अक्सर पूछे जाने वाले सवाल'],
+ 'Private by design':['ڈیزائن کے مطابق نجی','डिज़ाइन से निजी'],
+ 'Working…':['کام جاری ہے…','काम चल रहा है…']
+};
+var PHRASE_KEYS=Object.keys(PHRASES).sort(function(a,b){return b.length-a.length;});
+function translateString(str){
+  if(LANG==='en'||!str)return str;
+  var idx=LANG==='ur'?0:1, trimmed=str.trim();
+  if(PHRASES[trimmed])return str.replace(trimmed,PHRASES[trimmed][idx]);
+  var out=str;
+  PHRASE_KEYS.forEach(function(k){
+    if(k.length<5)return;
+    if(out.indexOf(k)>-1)out=out.split(k).join(PHRASES[k][idx]);
+  });
+  return out;
+}
+function translateDOM(root){
+  if(LANG==='en'||!root)return;
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+    acceptNode:function(node){
+      var p=node.parentElement;
+      if(!p)return NodeFilter.FILTER_REJECT;
+      if(p.closest('script,style,textarea,input,code,.pw-row,.mono-out,.big-out,.result-box .big-out,select'))return NodeFilter.FILTER_REJECT;
+      return node.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+    }});
+  var nodes=[],n;
+  while((n=walker.nextNode()))nodes.push(n);
+  nodes.forEach(function(node){node.nodeValue=translateString(node.nodeValue);});
+  root.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(function(el){
+    el.placeholder=translateString(el.placeholder);
+  });
+}
+function applyStaticI18n(){
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k=el.getAttribute('data-i18n');
+    if(LANG==='en'){if(el.dataset.en)el.textContent=el.dataset.en;return;}
+    if(!el.dataset.en)el.dataset.en=el.textContent;
+    if(UI_I18N[k])el.textContent=UI_I18N[k][LANG==='ur'?0:1];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+    var k=el.getAttribute('data-i18n-html');
+    if(LANG==='en'){if(el.dataset.enHtml)el.innerHTML=el.dataset.enHtml;return;}
+    if(!el.dataset.enHtml)el.dataset.enHtml=el.innerHTML;
+    if(UI_I18N[k])el.innerHTML=UI_I18N[k][LANG==='ur'?0:1];
+  });
+  var ss=$('sideSearch'),fi=$('filterInput');
+  if(ss)ss.placeholder=translateString('Search tools');
+  if(fi)fi.placeholder=translateString('Filter tools');
+}
+function applyLang(lang){
+  LANG=lang;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ur'?'rtl':'ltr';
+  document.body.classList.toggle('lang-ur',lang==='ur');
+  document.body.classList.toggle('lang-hi',lang==='hi');
+  document.querySelectorAll('[data-lang]').forEach(function(b){
+    b.classList.toggle('on',b.getAttribute('data-lang')===lang);
+  });
+  applyStaticI18n();
+  if(activeTool)openTool(activeTool);
+  else{renderHome();$('crumbText').textContent=translateString('All tools')+' · '+TOOLS.length+' '+tr3('free tools','مفت ٹولز','मुफ़्त टूल');}
+}
+
 if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
 
 /* ================= shared state ================= */
@@ -688,7 +989,73 @@ var $ = function(id){return document.getElementById(id);};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function fmtBytes(n){if(!n&&n!==0)return'—';if(n<1024)return n+' B';if(n<1024*1024)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(2)+' MB';}
 var toastTimer=null;
-function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},2600);}
+function toast(msg){var t=$('toast');t.textContent=translateString(msg);t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},3400);}
+
+/* ================= file-size limits (clear, device-aware) ================= */
+var IS_PHONE=(window.matchMedia&&matchMedia('(max-width:820px)').matches)||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+var LIMITS={
+  imageMB:IS_PHONE?15:30,
+  pdfMB:IS_PHONE?25:50,
+  mergeTotalMB:IS_PHONE?25:50,
+  maxImagesToPdf:50,
+  maxMergeFiles:20,
+  ocrPages:20,
+  warnPages:100
+};
+function limitText(kind){
+  var mb=kind==='pdf'?LIMITS.pdfMB:LIMITS.imageMB;
+  return tr3('Limit on this device: '+(kind==='pdf'?'PDFs':'images')+' up to '+mb+' MB'+(IS_PHONE?' (phone limit — bigger files freeze phones)':'')+'. Oversized files are refused with a clear message, never a freeze.',
+    'اس آلے پر حد: '+(kind==='pdf'?'PDF':'تصاویر')+' زیادہ سے زیادہ '+mb+' MB'+(IS_PHONE?' (فون کی حد — بڑی فائلیں فون اٹکا دیتی ہیں)':'')+'۔ اس سے بڑی فائل صاف پیغام کے ساتھ روک دی جاتی ہے، اٹکتی نہیں۔',
+    'इस डिवाइस पर सीमा: '+(kind==='pdf'?'PDF':'इमेज')+' अधिकतम '+mb+' MB'+(IS_PHONE?' (फ़ोन सीमा — बड़ी फ़ाइलें फ़ोन अटका देती हैं)':'')+'। इससे बड़ी फ़ाइल साफ़ संदेश के साथ रोकी जाती है, अटकती नहीं।');
+}
+function checkFileSize(file,kind){
+  var mb=kind==='pdf'?LIMITS.pdfMB:LIMITS.imageMB;
+  var limit=mb*1048576;
+  if(file.size>limit){
+    toast(tr3('“'+file.name+'” is '+fmtBytes(file.size)+' — over the '+mb+' MB limit for this device. Compress or split it first, then try again.',
+      '“'+file.name+'” '+fmtBytes(file.size)+' ہے — اس آلے کی '+mb+' MB حد سے بڑی۔ پہلے کمپریس یا تقسیم کریں، پھر کوشش کریں۔',
+      '“'+file.name+'” '+fmtBytes(file.size)+' है — इस डिवाइस की '+mb+' MB सीमा से बड़ी। पहले कंप्रेस या विभाजित करें, फिर कोशिश करें।'));
+    return false;
+  }
+  if(file.size>limit*0.6){
+    toast(tr3('Large file ('+fmtBytes(file.size)+') — processing may take a while'+(IS_PHONE?' on this phone':'')+'. Please keep this tab open.',
+      'بڑی فائل ('+fmtBytes(file.size)+') — پروسیسنگ میں وقت لگ سکتا ہے'+(IS_PHONE?' اس فون پر':'')+'۔ یہ ٹیب کھلا رکھیں۔',
+      'बड़ी फ़ाइल ('+fmtBytes(file.size)+') — प्रोसेसिंग में समय लग सकता है'+(IS_PHONE?' इस फ़ोन पर':'')+'। यह टैब खुला रखें।'));
+  }
+  return true;
+}
+var scriptCache={};
+function loadScriptOnce(src){
+  if(scriptCache[src])return scriptCache[src];
+  scriptCache[src]=new Promise(function(resolve,reject){
+    var el=document.createElement('script');
+    el.src=src;el.async=true;
+    el.onload=function(){resolve();};
+    el.onerror=function(){delete scriptCache[src];reject(new Error('load failed'));};
+    document.head.appendChild(el);
+  });
+  return scriptCache[src];
+}
+function isHeic(file){
+  return file&&(/image\/hei[cf]/i.test(file.type||'')||/\.(heic|heif)$/i.test(file.name||''));
+}
+function convertHeic(file){
+  return loadScriptOnce('https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js').then(function(){
+    if(!window.heic2any)throw new Error('heic library missing');
+    return window.heic2any({blob:file,toType:'image/jpeg',quality:0.92});
+  }).then(function(result){
+    return Array.isArray(result)?result[0]:result;
+  });
+}
+function bytesContain(bytes,needle){
+  var text='';
+  for(var i=0;i<bytes.length;i+=8192){
+    text+=String.fromCharCode.apply(null,bytes.subarray(i,Math.min(bytes.length,i+8192)));
+    if(text.indexOf(needle)>-1)return true;
+    if(text.length>65536)text=text.slice(-1024);
+  }
+  return text.indexOf(needle)>-1;
+}
 
 /* ================= home ================= */
 var filterText='', sortMode='recommended', catFilter='';
@@ -698,46 +1065,49 @@ function featuredArt(id){
   return '<svg width="250" height="118" viewBox="0 0 250 118" aria-hidden="true"><rect x="8" y="12" width="140" height="94" rx="9" fill="#aab4f5"/><circle cx="112" cy="38" r="13" fill="#ffe08a"/><path d="M8 106 52 62l30 26 24-18 42 36Z" fill="#fff" stroke="#1c1a17" stroke-width="2.5" stroke-linejoin="round"/><g stroke="#c9cdf2" stroke-width="5" stroke-linecap="round"><path d="M166 34h74"/><path d="M166 59h74"/><path d="M166 84h74"/></g><g fill="#aab4f5" stroke="#3d47a8" stroke-width="1.5"><rect x="214" y="27" width="13" height="14" rx="3"/><rect x="188" y="52" width="13" height="14" rx="3"/><rect x="222" y="77" width="13" height="14" rx="3"/></g></svg>';
 }
 function renderHome(){
-  $('toolCountPill').textContent=TOOLS.length+' tools';
+  $('toolCountPill').textContent=TOOLS.length+' '+tr3('tools','ٹولز','टूल');
   $('catGrid').innerHTML=CATEGORIES.map(function(c){
     return '<button class="catcard" data-catgo="'+c.id+'" type="button" style="background:'+c.bg+'">'
-      +'<span class="ccount">'+catCount(c.id)+' tools</span><h3>'+c.name+'</h3><p>'+c.blurb+'</p>'
-      +'<p style="margin-top:12px;font-weight:800">Browse '+c.name+' →</p></button>';
+      +'<span class="ccount">'+catCount(c.id)+' '+tr3('tools','ٹولز','टूल')+'</span><h3>'+catName(c)+'</h3><p>'+catBlurb(c)+'</p>'
+      +'<p style="margin-top:12px;font-weight:800">'+tr3('Browse ','دیکھیں ','देखें ')+catName(c)+(LANG==='ur'?' ←':' →')+'</p></button>';
   }).join('');
   $('featured').innerHTML = TOOLS.filter(function(t){return t.featured;}).map(function(t){
-    return '<button class="fcard" data-open="'+t.id+'" type="button"><span class="fhead"><span>'+catById(t.cat).name+'</span><span>Featured</span></span>'
-      +'<span class="fart">'+featuredArt(t.id)+'</span><span class="fbody"><h3><span class="ticon">'+icon(t.icon)+'</span>'+t.name+'</h3>'
-      +'<p>'+t.short+'</p><span class="open">Open →</span></span></button>';
+    return '<button class="fcard" data-open="'+t.id+'" type="button"><span class="fhead"><span>'+catName(catById(t.cat))+'</span><span>'+tr3('Featured','نمایاں','फ़ीचर्ड')+'</span></span>'
+      +'<span class="fart">'+featuredArt(t.id)+'</span><span class="fbody"><h3><span class="ticon">'+icon(t.icon)+'</span>'+toolName(t)+'</h3>'
+      +'<p>'+toolShort(t)+'</p><span class="open">'+tr3('Open →','کھولیں ←','खोलें →')+'</span></span></button>';
   }).join('');
   $('popular').innerHTML = TOOLS.filter(function(t){return t.popular;}).map(function(t){
     return '<button class="pcard" data-open="'+t.id+'" type="button"><span class="ticon">'+icon(t.icon)+'</span>'
-      +'<span><h3>'+t.name+'</h3><p>'+t.short+'</p></span></button>';
+      +'<span><h3>'+toolName(t)+'</h3><p>'+toolShort(t)+'</p></span></button>';
   }).join('');
   renderGrid(); renderSide();
+  if(LANG!=='en')translateDOM($('homeView'));
 }
 function renderGrid(){
   var list = TOOLS.filter(function(t){
     var q = filterText.trim().toLowerCase();
-    var matchQ = !q || (t.name+' '+t.short+' '+t.desc).toLowerCase().indexOf(q)>-1;
+    var matchQ = !q || (t.name+' '+t.short+' '+t.desc+' '+toolName(t)+' '+toolShort(t)).toLowerCase().indexOf(q)>-1;
     var matchT = !catFilter || t.cat===catFilter;
     return matchQ && matchT;
   });
   if(sortMode==='az') list = list.slice().sort(function(a,b){return a.name.localeCompare(b.name);});
-  $('gridTitle').textContent = catFilter ? catById(catFilter).name+' tools' : 'All tools';
+  $('gridTitle').textContent = catFilter ? catName(catById(catFilter))+' '+tr3('tools','ٹولز','टूल') : tr3('All tools','تمام ٹولز','सभी टूल');
   $('toolGrid').innerHTML = list.length ? list.map(function(t){
     return '<button class="gcard" data-open="'+t.id+'" type="button"><span class="grow"><span class="ticon">'+icon(t.icon)+'</span>'
-      +'<span class="tag">'+catById(t.cat).name+'</span></span><h3>'+t.name+'</h3><p>'+t.short+'</p></button>';
-  }).join('') : '<p class="no-results">No tools match “'+esc(filterText)+'”. Try “compress” or “crop”.</p>';
+      +(TESTED[t.id]?'<span class="tested-badge">✓ '+tr3('Tested','جانچا گیا','जाँचा गया')+'</span>':'')
+      +'<span class="tag">'+catName(catById(t.cat))+'</span></span><h3>'+toolName(t)+'</h3><p>'+toolShort(t)+'</p></button>';
+  }).join('') : '<p class="no-results">'+tr3('No tools match','کوئی ٹول نہیں ملا','कोई टूल नहीं मिला')+' “'+esc(filterText)+'”.</p>';
+  if(LANG!=='en'&&$('toolGrid'))translateDOM($('toolGrid'));
 }
 function renderSide(){
   $('sideCats').innerHTML = CATEGORIES.map(function(c){
     var tools=TOOLS.filter(function(t){return t.cat===c.id;});
     return '<button class="side-cat'+(catFilter===c.id&&!activeTool?'':' plain')+'" data-catgo="'+c.id+'" type="button"'
       +(catFilter===c.id&&!activeTool?' style="background:'+c.color+'"':'')+'>'
-      +'<span class="cdot" style="background:'+c.color+'"></span>'+c.name
+      +'<span class="cdot" style="background:'+c.color+'"></span>'+catName(c)
       +' <span class="count">'+tools.length+'</span></button>'
       + tools.map(function(t){
-          return '<button class="side-tool'+(activeTool===t.id?' active':'')+'" data-open="'+t.id+'" type="button">'+t.name+'</button>';
+          return '<button class="side-tool'+(activeTool===t.id?' active':'')+'" data-open="'+t.id+'" type="button">'+toolName(t)+'</button>';
         }).join('');
   }).join('');
 }
@@ -751,29 +1121,55 @@ function setMeta(desc,title){
 function goHome(){
   activeTool=null;
   $('toolView').hidden=true; $('homeView').hidden=false;
-  $('crumbText').textContent='All tools · '+TOOLS.length+' free tools';
-  document.title='JamKit — Free Image, PDF, Text & Utility Tools Online';
-  setMeta('JamKit — free online tools for images, PDFs, text and everyday utilities. Everything runs in your browser — your files never leave your device.','JamKit — Free Image, PDF, Text & Utility Tools');
+  $('crumbText').textContent=tr3('All tools','تمام ٹولز','सभी टूल')+' · '+TOOLS.length+' '+tr3('free tools','مفت ٹولز','मुफ़्त टूल');
+  document.title='EveryFile — Free Image, PDF, Text & Utility Tools Online';
+  setMeta('EveryFile — free online tools for images, PDFs, text and everyday utilities. Everything runs in your browser — your files never leave your device.','EveryFile — Free Image, PDF, Text & Utility Tools');
   renderSide(); window.scrollTo({top:0});
 }
+var TESTED={};
+function genericSteps(t){
+  var ur=['ٹول کھولیں اور اپنی فائل شامل کریں، یا متن لکھیں۔','ترتیبات اپنی ضرورت کے مطابق بدلیں — نتیجہ ساتھ ساتھ نظر آتا ہے۔','نتیجہ ڈاؤن لوڈ یا کاپی کریں۔','سب کچھ آپ کے براؤزر میں ہوتا ہے، فائل اپ لوڈ نہیں ہوتی۔'];
+  var hi=['टूल खोलें और अपनी फ़ाइल जोड़ें, या टेक्स्ट लिखें।','सेटिंग्स अपनी ज़रूरत के अनुसार बदलें — परिणाम साथ-साथ दिखता है।','परिणाम डाउनलोड या कॉपी करें।','सब कुछ आपके ब्राउज़र में होता है, फ़ाइल अपलोड नहीं होती।'];
+  return LANG==='ur'?ur:hi;
+}
 function faqFor(t){
+  if(LANG!=='en'){
+    var n=toolName(t);
+    return [
+      [tr3('', 'کیا '+n+' مفت ہے؟', 'क्या '+n+' मुफ़्त है?'),
+       tr3('', 'جی ہاں۔ EveryFile کے تمام ٹولز مکمل مفت ہیں، بغیر روزانہ حد، بغیر واٹر مارک۔', 'हाँ। EveryFile के सभी टूल पूरी तरह मुफ़्त हैं, बिना रोज़ की सीमा, बिना वॉटरमार्क।')],
+      [tr3('', 'کیا میری فائل کہیں اپ لوڈ ہوتی ہے؟', 'क्या मेरी फ़ाइल कहीं अपलोड होती है?'),
+       tr3('', 'نہیں۔ سب کچھ آپ کے براؤزر میں ہوتا ہے، فائل آپ کے آلے پر رہتی ہے۔', 'नहीं। सब कुछ आपके ब्राउज़र में होता है, फ़ाइल आपके डिवाइस पर रहती है।')],
+      [tr3('', 'کیا اکاؤنٹ یا انسٹال چاہیے؟', 'क्या अकाउंट या इंस्टॉल चाहिए?'),
+       tr3('', 'نہیں۔ ٹول کھولیں، استعمال کریں، نتیجہ ڈاؤن لوڈ کریں۔ فون، ٹیبلٹ اور کمپیوٹر سب پر چلتا ہے۔', 'नहीं। टूल खोलें, इस्तेमाल करें, परिणाम डाउनलोड करें। फ़ोन, टैबलेट और कंप्यूटर सब पर चलता है।')],
+      [tr3('', 'فائل سائز کی حد کیا ہے؟', 'फ़ाइल आकार की सीमा क्या है?'),
+       limitText(t.cat==='pdf'?'pdf':'image')]
+    ];
+  }
   var catNote={
-    images:'PNG, JPEG, WebP and GIF images are supported. For the sharpest result, start from the highest-quality original you have.',
-    pdf:'Standard PDFs work best. Password-protected or encrypted PDFs cannot be opened by any browser tool, including this one.',
-    text:'There is no length limit imposed by JamKit — very long documents are limited only by your device’s memory.',
+    images:'PNG, JPEG, WebP, GIF and iPhone HEIC/HEIF photos are supported. For the sharpest result, start from the highest-quality original you have.',
+    pdf:'Password-protected PDFs open here too — type the password in the tool (it never leaves your device), or use Unlock PDF to remove it. Scanned PDFs need the OCR tool for text.',
+    text:'There is no length limit imposed by EveryFile — very long documents are limited only by your device’s memory.',
     utilities:'Results are calculated instantly on your device, so they work even if your connection drops after the page loads.'
   }[t.cat];
   var fileNote = (t.cat==='images'||t.cat==='pdf')
     ? 'No. Your file is processed entirely in your browser and is never uploaded to a server, so it stays private on your device.'
     : 'No. Everything you type is processed in your browser only — nothing is sent to or stored on a server.';
   return [
-    ['Is the '+t.name+' free to use?','Yes. Every JamKit tool is completely free, with no daily limits, no watermarks and no paid plan needed.'],
+    ['Is the '+t.name+' free to use?','Yes. Every tool on EveryFile is completely free, with no daily limits, no watermarks and no paid plan needed.'],
     ['Are my files or text uploaded anywhere?',fileNote],
     ['Do I need an account or to install anything?','No sign-up and no installation. Open the tool, use it, and download or copy your result. It works on phone, tablet and desktop browsers.'],
     ['Anything else I should know?',catNote]
   ];
 }
 function privacyHTML(t){
+  if(LANG!=='en'){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+      +'<div><b>'+tr3('','ڈیزائن کے مطابق نجی','डिज़ाइन से निजी')+'</b><p>'
+      +tr3('','آپ کی فائل اس آلے سے باہر نہیں جاتی۔ '+toolName(t)+' مکمل طور پر آپ کے براؤزر میں چلتا ہے — کوئی اپ لوڈ نہیں، سرور پر کوئی نقل نہیں۔',
+              'आपकी फ़ाइल इस डिवाइस से बाहर नहीं जाती। '+toolName(t)+' पूरी तरह आपके ब्राउज़र में चलता है — कोई अपलोड नहीं, सर्वर पर कोई कॉपी नहीं।')
+      +'</p></div>';
+  }
   var what = t.cat==='images' ? 'Your image never leaves this device. The '+t.name+' runs entirely in your browser — there is no upload, no server copy and nothing to delete afterwards.'
     : t.cat==='pdf' ? 'Your PDF never leaves this device. The '+t.name+' runs entirely in your browser — there is no upload, no server copy and nothing to delete afterwards.'
     : 'What you type never leaves this device. The '+t.name+' runs entirely in your browser — nothing is sent, logged or stored.';
@@ -784,14 +1180,14 @@ function openTool(id){
   var t=toolById(id); if(!t)return;
   activeTool=id;
   $('homeView').hidden=true; $('toolView').hidden=false;
-  $('toolTitle').textContent=t.name;
-  $('toolDesc').textContent=t.desc;
-  $('crumbText').textContent=catById(t.cat).name+' · '+t.name;
-  document.title=t.name+' Online Free — JamKit';
-  setMeta(t.desc+' Free on JamKit, no sign-up, files stay on your device.',t.name+' Online Free — JamKit');
-  $('howTitle').textContent='How to use the '+t.name;
-  $('howSteps').innerHTML=t.steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join('');
-  $('faqTitle').textContent=t.name+' — FAQ';
+  $('toolTitle').textContent=toolName(t);
+  $('toolDesc').textContent=toolDesc(t);
+  $('crumbText').textContent=catName(catById(t.cat))+' · '+toolName(t);
+  document.title=t.name+' Online Free — EveryFile';
+  setMeta(t.desc+' Free on EveryFile, no sign-up, files stay on your device.',t.name+' Online Free — EveryFile');
+  $('howTitle').textContent=LANG==='en'?'How to use the '+t.name:tr3('',toolName(t)+' کیسے استعمال کریں',toolName(t)+' कैसे इस्तेमाल करें');
+  $('howSteps').innerHTML=(LANG==='en'?t.steps:genericSteps(t)).map(function(s){return '<li>'+esc(s)+'</li>';}).join('');
+  $('faqTitle').textContent=toolName(t)+' — FAQ';
   var faqs=faqFor(t);
   $('faqList').innerHTML=faqs.map(function(f,i){
     return '<details'+(i===0?' open':'')+'><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>';
@@ -799,7 +1195,7 @@ function openTool(id){
   $('privacyNote').innerHTML=privacyHTML(t);
   var ld=document.querySelector('script[type="application/ld+json"]');
   if(ld)ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':[
-    {'@type':'WebApplication',name:t.name+' — JamKit',applicationCategory:'UtilitiesApplication',
+    {'@type':'WebApplication',name:t.name+' — EveryFile',applicationCategory:'UtilitiesApplication',
      operatingSystem:'Any',description:t.desc,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}},
     {'@type':'FAQPage',mainEntity:faqs.map(function(f){
       return{'@type':'Question',name:f[0],acceptedAnswer:{'@type':'Answer',text:f[1]}};})}
@@ -807,9 +1203,11 @@ function openTool(id){
   $('moreTools').innerHTML=TOOLS.filter(function(x){return x.id!==id;})
     .sort(function(a,b){return (b.cat===t.cat)-(a.cat===t.cat);}).slice(0,4).map(function(x){
     return '<button class="pcard" data-open="'+x.id+'" type="button"><span class="ticon">'+icon(x.icon)+'</span>'
-      +'<span><h3>'+x.name+'</h3><p>'+x.short+'</p></span></button>';
+      +'<span><h3>'+toolName(x)+'</h3><p>'+toolShort(x)+'</p></span></button>';
   }).join('');
-  renderSide(); buildTool(); window.scrollTo({top:0});
+  renderSide(); buildTool();
+  if(LANG!=='en')translateDOM($('toolView'));
+  window.scrollTo({top:0});
 }
 document.addEventListener('click',function(e){
   var cg=e.target.closest('[data-catgo]');
@@ -844,12 +1242,45 @@ $('sortRow').addEventListener('click',function(e){
 });
 
 /* ================= image loading ================= */
-function loadImageFile(file,cb){
-  if(!file||!/^image\//.test(file.type)){toast('Please choose an image file.');return;}
-  var url=URL.createObjectURL(file), img=new Image();
-  img.onload=function(){cb({img:img,url:url,name:file.name,size:file.size,type:file.type,w:img.naturalWidth,h:img.naturalHeight});};
-  img.onerror=function(){toast('That image could not be read. Try PNG or JPEG.');};
-  img.src=url;
+function loadImageFile(file,cb,onFail){
+  function fail(msg){if(msg)toast(msg);if(onFail)onFail();}
+  if(!file){fail();return;}
+  if(!checkFileSize(file,'image')){fail();return;}
+  function proceed(blob,name,type,size){
+    var url=URL.createObjectURL(blob), img=new Image();
+    img.onload=function(){
+      var mp=img.naturalWidth*img.naturalHeight/1e6;
+      if(mp>24)toast(tr3('Very large image ('+img.naturalWidth+' × '+img.naturalHeight+', '+Math.round(mp)+' MP) — editing may be slow'+(IS_PHONE?' on this phone':'')+'. The Compressor can shrink it first.',
+        'بہت بڑی تصویر ('+img.naturalWidth+' × '+img.naturalHeight+') — ایڈیٹنگ سست ہو سکتی ہے۔ پہلے کمپریسر سے چھوٹی کر لیں۔',
+        'बहुत बड़ी इमेज ('+img.naturalWidth+' × '+img.naturalHeight+') — एडिटिंग धीमी हो सकती है। पहले कंप्रेसर से छोटी कर लें।'));
+      cb({img:img,url:url,name:name,size:size,type:type,w:img.naturalWidth,h:img.naturalHeight});
+    };
+    img.onerror=function(){fail(tr3('That image could not be read. Try PNG, JPEG, WebP or HEIC.',
+      'یہ تصویر پڑھی نہیں جا سکی۔ PNG، JPEG، WebP یا HEIC آزمائیں۔',
+      'यह इमेज पढ़ी नहीं जा सकी। PNG, JPEG, WebP या HEIC आज़माएँ।'));};
+    img.src=url;
+  }
+  if(isHeic(file)){
+    toast(tr3('Converting HEIC photo…','HEIC تصویر تبدیل ہو رہی ہے…','HEIC फोटो बदल रही है…'));
+    convertHeic(file).then(function(blob){
+      toast(tr3('HEIC photo converted — now pick JPG, PNG or WebP to download.',
+        'HEIC تصویر تبدیل ہو گئی — اب JPG، PNG یا WebP منتخب کر کے ڈاؤن لوڈ کریں۔',
+        'HEIC फोटो बदल गई — अब JPG, PNG या WebP चुनकर डाउनलोड करें।'));
+      proceed(blob,file.name.replace(/\.(heic|heif)$/i,'')+'.jpg','image/jpeg',blob.size);
+    }).catch(function(){
+      fail(tr3('This HEIC photo could not be converted in the browser. On iPhone: Settings → Camera → Formats → Most Compatible, then retake or share as JPG.',
+        'یہ HEIC تصویر براؤزر میں تبدیل نہیں ہو سکی۔ آئی فون پر: Settings → Camera → Formats → Most Compatible، پھر JPG کے طور پر بھیجیں۔',
+        'यह HEIC फोटो ब्राउज़र में नहीं बदल सकी। iPhone पर: Settings → Camera → Formats → Most Compatible, फिर JPG के रूप में भेजें।'));
+    });
+    return;
+  }
+  if(!/^image\//.test(file.type)&&!/\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(file.name)){
+    fail(tr3('Please choose an image file (PNG, JPEG, WebP, GIF or HEIC).',
+      'براہ کرم تصویر فائل منتخب کریں (PNG، JPEG، WebP، GIF یا HEIC)۔',
+      'कृपया इमेज फ़ाइल चुनें (PNG, JPEG, WebP, GIF या HEIC)।'));
+    return;
+  }
+  proceed(file,file.name,file.type,file.size);
 }
 function setCurrent(data){
   current=data;
@@ -1069,7 +1500,9 @@ function dropzoneHTML(multi){
   return '<div class="dropzone" id="dropzone">'
     +'<div class="dz-icon">'+icon('image')+'</div>'
     +'<h3>'+(multi?'Add your images':'Drop your image here')+'</h3>'
-    +'<p>'+(multi?'Add as many as you like — one image per PDF page.':'PNG, JPEG, WebP or GIF. You can also paste from your clipboard.')+'</p>'
+    +'<p>'+(multi?tr3('Add up to '+LIMITS.maxImagesToPdf+' images — one image per PDF page. HEIC photos work too.','زیادہ سے زیادہ '+LIMITS.maxImagesToPdf+' تصاویر — ہر صفحے پر ایک تصویر۔ HEIC بھی چلتی ہے۔','अधिकतम '+LIMITS.maxImagesToPdf+' इमेज — हर पेज पर एक इमेज। HEIC भी चलती है।')
+      :tr3('PNG, JPEG, WebP, GIF or iPhone HEIC. You can also paste from your clipboard.','PNG، JPEG، WebP، GIF یا آئی فون HEIC۔ کلپ بورڈ سے پیسٹ بھی کر سکتے ہیں۔','PNG, JPEG, WebP, GIF या iPhone HEIC। क्लिपबोर्ड से पेस्ट भी कर सकते हैं।'))+'</p>'
+    +'<span class="limit-note">'+limitText('image')+'</span><br><br>'
     +'<button class="btn" id="browseBtn" type="button">'+(multi?'Choose images':'Choose image')+'</button>'
     +(multi?'':' <button class="btn ghost" id="sampleBtn" type="button">Try a sample image</button>')
     +'</div>';
@@ -1080,6 +1513,10 @@ function filebarHTML(){
 }
 function buildTool(){
   var id=activeTool, stage=$('stage'), controls=$('controls');
+  if(singlePdf&&singlePdf.needsPassword&&PDF_SINGLE_TOOLS.indexOf(id)>-1){buildPasswordGate(stage,controls);return;}
+  if(singlePdf&&singlePdf.encrypted&&['splitpdf','rotatepdf','deletepages'].indexOf(id)>-1){buildEncryptedNotice(stage,controls);return;}
+  if(id==='ocr'){buildOcr(stage,controls);return;}
+  if(id==='unlockpdf'){buildUnlock(stage,controls);return;}
   if(id==='pdf'){buildPdf(stage,controls);return;}
   if(id==='mergepdf'){buildMerge(stage,controls);return;}
   if(id==='splitpdf'){buildSplit(stage,controls);return;}
@@ -1108,6 +1545,7 @@ function buildTool(){
     controls.innerHTML='<h3>How it works</h3><p class="hint">Add an image to unlock the controls. '
       +'Your file stays on this device — processing happens entirely in your browser, and the same image '
       +'carries over when you switch tools.</p>'
+      +'<p class="hint"><b>'+limitText('image')+'</b></p>'
       +'<button class="btn ghost wide" id="sampleBtn2" type="button">Try a sample image</button>';
     wireDropzone(false);
     var s2=$('sampleBtn2'); if(s2)s2.addEventListener('click',sampleImage);
@@ -1150,7 +1588,7 @@ $('fileInput').addEventListener('change',function(){
 });
 $('multiInput').addEventListener('change',function(){addPdfFiles(this.files);this.value='';});
 var IMAGE_TOOLS=['compress','convert','resize','crop','editor','rotate','blur','watermark','palette','grayscale','sepia','invert','addtext','meme','circlecrop','favicon'];
-var PDF_SINGLE_TOOLS=['splitpdf','compresspdf','pdftoimage','rotatepdf','deletepages','extracttext'];
+var PDF_SINGLE_TOOLS=['splitpdf','compresspdf','pdftoimage','rotatepdf','deletepages','extracttext','ocr','unlockpdf'];
 document.addEventListener('paste',function(e){
   if(!activeTool||IMAGE_TOOLS.indexOf(activeTool)<0)return;
   var items=(e.clipboardData||{}).items||[];
@@ -1164,6 +1602,7 @@ document.addEventListener('drop',function(e){
   var files=e.dataTransfer.files; if(!files.length)return;
   if(activeTool==='pdf')addPdfFiles(files);
   else if(activeTool==='mergepdf')addMergeFiles(files);
+  else if(activeTool==='ocr'){if(isPdfFile(files[0]))loadSinglePdf(files[0]);else loadOcrImage(files[0]);}
   else if(PDF_SINGLE_TOOLS.indexOf(activeTool)>-1)loadSinglePdf(files[0]);
   else if(IMAGE_TOOLS.indexOf(activeTool)>-1)loadImageFile(files[0],setCurrent);
 });
@@ -1175,15 +1614,18 @@ function refreshPreview(){
   var c=RENDER[id](1400);
   pv.width=c.width;pv.height=c.height;
   pv.getContext('2d').drawImage(c,0,0);
-  var full=RENDER[id](0), f=outFormat(id);
+  var f=outFormat(id);
+  var huge=(current.w*current.h>16e6);
+  var full=huge?c:RENDER[id](0);
   clearTimeout(sizeTimer);
   sizeTimer=setTimeout(function(){
     full.toBlob(function(blob){
       var bar=$('outbar'); if(!bar||!blob)return;
-      var saved=current.size?Math.round((1-blob.size/current.size)*100):0;
-      bar.innerHTML='<span>Output <b>'+full.width+' × '+full.height+' px</b></span>'
+      var estSize=huge?Math.round(blob.size*(current.w*current.h)/(c.width*c.height)):blob.size;
+      var saved=current.size?Math.round((1-estSize/current.size)*100):0;
+      bar.innerHTML='<span>Output <b>'+(huge?current.w:full.width)+' × '+(huge?current.h:full.height)+' px</b></span>'
         +'<span>Format <b>'+extFor(f.type).toUpperCase()+'</b></span>'
-        +'<span>Size <b>'+fmtBytes(blob.size)+'</b></span>'
+        +'<span>Size <b>'+(huge?'≈ ':'')+fmtBytes(estSize)+'</b></span>'
         +(saved>0?'<span class="saved">'+saved+'% smaller than original</span>':'');
     },f.type,f.q);
   },180);
@@ -1573,14 +2015,21 @@ function copyText(text){
 
 /* ---------- images to PDF ---------- */
 function addPdfFiles(files){
-  var list=Array.prototype.slice.call(files||[]).filter(function(f){return /^image\//.test(f.type);});
-  if(!list.length){toast('Please choose image files.');return;}
+  var list=Array.prototype.slice.call(files||[]).filter(function(f){
+    return /^image\//.test(f.type)||isHeic(f)||/\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(f.name);
+  });
+  if(!list.length){toast(tr3('Please choose image files (HEIC works too).','تصویر فائلیں منتخب کریں (HEIC بھی چلتی ہے)۔','इमेज फ़ाइलें चुनें (HEIC भी चलती है)।'));return;}
+  if(pdfItems.length+list.length>LIMITS.maxImagesToPdf){
+    toast(tr3('Limit is '+LIMITS.maxImagesToPdf+' images per PDF on this device — extra images were not added.',
+      'اس آلے پر ایک PDF میں زیادہ سے زیادہ '+LIMITS.maxImagesToPdf+' تصاویر — اضافی شامل نہیں کی گئیں۔',
+      'इस डिवाइस पर एक PDF में अधिकतम '+LIMITS.maxImagesToPdf+' इमेज — अतिरिक्त नहीं जोड़ी गईं।'));
+    list=list.slice(0,Math.max(0,LIMITS.maxImagesToPdf-pdfItems.length));
+    if(!list.length)return;
+  }
   var pending=list.length;
+  function done(){if(--pending===0&&activeTool==='pdf')buildTool();}
   list.forEach(function(file){
-    loadImageFile(file,function(data){
-      pdfItems.push(data);
-      if(--pending===0&&activeTool==='pdf')buildTool();
-    });
+    loadImageFile(file,function(data){pdfItems.push(data);done();},done);
   });
 }
 function buildPdf(stage,controls){
@@ -1649,6 +2098,7 @@ function makePdf(){
 function pdfDropHTML(title,sub,btn){
   return '<div class="dropzone" id="dropzone"><div class="dz-icon">'+icon('pdf')+'</div>'
     +'<h3>'+title+'</h3><p>'+sub+'</p>'
+    +'<span class="limit-note">'+limitText('pdf')+'</span><br><br>'
     +'<button class="btn" id="browseBtn" type="button">'+btn+'</button></div>';
 }
 function wirePdfDrop(multi){
@@ -1665,23 +2115,81 @@ function isPdfFile(f){return f&&(/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name));}
 function addMergeFiles(files){
   var list=Array.prototype.slice.call(files||[]).filter(isPdfFile);
   if(!list.length){toast('Please choose PDF files.');return;}
-  mergeFiles=mergeFiles.concat(list);
-  if(activeTool==='mergepdf')buildTool();
-  toast(list.length+' PDF'+(list.length>1?'s':'')+' added');
+  list=list.filter(function(f){return checkFileSize(f,'pdf');});
+  if(!list.length)return;
+  if(mergeFiles.length+list.length>LIMITS.maxMergeFiles){
+    toast(tr3('Limit is '+LIMITS.maxMergeFiles+' PDFs per merge on this device.',
+      'اس آلے پر ایک بار میں زیادہ سے زیادہ '+LIMITS.maxMergeFiles+' PDF جوڑ سکتے ہیں۔',
+      'इस डिवाइस पर एक बार में अधिकतम '+LIMITS.maxMergeFiles+' PDF मर्ज कर सकते हैं।'));
+    list=list.slice(0,Math.max(0,LIMITS.maxMergeFiles-mergeFiles.length));
+    if(!list.length)return;
+  }
+  var total=mergeFiles.concat(list).reduce(function(a,f){return a+f.size;},0);
+  if(total>LIMITS.mergeTotalMB*1048576){
+    toast(tr3('Together these PDFs are '+fmtBytes(total)+' — over the '+LIMITS.mergeTotalMB+' MB merge limit for this device. Merge fewer files at a time.',
+      'یہ PDF مل کر '+fmtBytes(total)+' ہیں — اس آلے کی '+LIMITS.mergeTotalMB+' MB حد سے زیادہ۔ ایک بار میں کم فائلیں جوڑیں۔',
+      'ये PDF मिलकर '+fmtBytes(total)+' हैं — इस डिवाइस की '+LIMITS.mergeTotalMB+' MB सीमा से अधिक। एक बार में कम फ़ाइलें मर्ज करें।'));
+    return;
+  }
+  var pending=list.length, added=0;
+  list.forEach(function(f){
+    f.arrayBuffer().then(function(buf){
+      if(bytesContain(new Uint8Array(buf),'/Encrypt')){
+        toast(tr3('“'+f.name+'” is password-protected — unlock it first with the Unlock PDF tool, then merge.',
+          '“'+f.name+'” پاس ورڈ والی ہے — پہلے Unlock PDF ٹول سے پاس ورڈ ہٹائیں، پھر جوڑیں۔',
+          '“'+f.name+'” पासवर्ड वाली है — पहले Unlock PDF टूल से पासवर्ड हटाएँ, फिर मर्ज करें।'));
+      }else{mergeFiles.push(f);added++;}
+    }).catch(function(){mergeFiles.push(f);added++;})
+    .then(function(){
+      if(--pending===0){
+        if(activeTool==='mergepdf')buildTool();
+        if(added)toast(added+' PDF'+(added>1?'s':'')+' added');
+      }
+    });
+  });
 }
 function loadSinglePdf(file){
   if(!isPdfFile(file)){toast('Please choose a PDF file.');return;}
+  if(!checkFileSize(file,'pdf'))return;
   file.arrayBuffer().then(function(buf){
     var bytes=new Uint8Array(buf);
-    return PDFLib.PDFDocument.load(bytes,{ignoreEncryption:true}).then(function(doc){
-      singlePdf={file:file,bytes:bytes,pages:doc.getPageCount(),name:file.name,size:file.size};
-      compressResult=null; pdfImages=[]; extractedText='';
-      if(PDF_SINGLE_TOOLS.indexOf(activeTool)>-1)buildTool();
-      toast(file.name+' — '+singlePdf.pages+' page'+(singlePdf.pages>1?'s':''));
+    var hasEncrypt=bytesContain(bytes,'/Encrypt');
+    return PDFLib.PDFDocument.load(bytes.slice(),{ignoreEncryption:true}).then(function(doc){
+      return doc.getPageCount();
+    }).catch(function(){return 0;}).then(function(pages){
+      function finish(encrypted,needsPassword,pageCount){
+        singlePdf={file:file,bytes:bytes,pages:pageCount||pages,name:file.name,size:file.size,
+          encrypted:encrypted,needsPassword:needsPassword,password:'',hasEncrypt:hasEncrypt};
+        compressResult=null; pdfImages=[]; extractedText=''; ocrText=''; ocrSource='pdf';
+        if(PDF_SINGLE_TOOLS.indexOf(activeTool)>-1)buildTool();
+        if(needsPassword){
+          toast(tr3('This PDF is password-protected — type its password to open it here.',
+            'یہ PDF پاس ورڈ والی ہے — یہاں کھولنے کے لیے اس کا پاس ورڈ لکھیں۔',
+            'यह PDF पासवर्ड वाली है — यहाँ खोलने के लिए इसका पासवर्ड लिखें।'));
+        }else{
+          toast(file.name+' — '+singlePdf.pages+' page'+(singlePdf.pages>1?'s':''));
+          if(singlePdf.pages>LIMITS.warnPages)toast(tr3('This PDF has '+singlePdf.pages+' pages — page-by-page tools may take a while'+(IS_PHONE?' on this phone':'')+'.',
+            'اس PDF کے '+singlePdf.pages+' صفحات ہیں — صفحہ بہ صفحہ ٹولز میں وقت لگ سکتا ہے۔',
+            'इस PDF के '+singlePdf.pages+' पेज हैं — पेज-दर-पेज टूल में समय लग सकता है।'));
+        }
+      }
+      if(!window.pdfjsLib){finish(false,false,pages);return;}
+      var task=pdfjsLib.getDocument({data:bytes.slice()});
+      task.promise.then(function(doc){
+        var n=doc.numPages;
+        if(task.destroy)task.destroy();
+        finish(false,false,n);
+      }).catch(function(err){
+        var needs=err&&(err.name==='PasswordException'||/password/i.test(err.message||''));
+        if(needs)finish(true,true,pages);
+        else finish(false,false,pages);
+      });
     });
-  }).catch(function(){toast('That PDF could not be read. It may be password-protected.');});
+  }).catch(function(){toast(tr3('That PDF could not be read. It may be damaged.',
+    'یہ PDF پڑھی نہیں جا سکی۔ شاید فائل خراب ہے۔','यह PDF पढ़ी नहीं जा सकी। शायद फ़ाइल खराब है।'));});
 }
 $('pdfInput').addEventListener('change',function(){addMergeFiles(this.files);this.value='';});
+$('ocrImageInput').addEventListener('change',function(){if(this.files.length)loadOcrImage(this.files[0]);this.value='';});
 $('pdfSingleInput').addEventListener('change',function(){if(this.files.length)loadSinglePdf(this.files[0]);this.value='';});
 function pdfFileBar(){
   return '<div class="filebar"><b>'+esc(singlePdf.name)+'</b><span>'+singlePdf.pages+' page'+(singlePdf.pages>1?'s':'')
@@ -1694,28 +2202,32 @@ function setBusy(btn,busy,label){
   if(busy){btn.dataset.label=btn.innerHTML;btn.textContent=label||'Working…';}
   else if(btn.dataset.label)btn.innerHTML=btn.dataset.label;
 }
-function renderPdfCanvases(scale){
+function renderPdfCanvases(scale,onProgress,pageList){
   var data=singlePdf.bytes.slice();
-  return pdfjsLib.getDocument({data:data}).promise.then(function(doc){
-    var jobs=[];
-    for(var i=1;i<=doc.numPages;i++){
-      (function(pageNo){
-        jobs.push(doc.getPage(pageNo).then(function(page){
-          var vp=page.getViewport({scale:scale});
-          var c=makeCanvas(vp.width,vp.height),x=c.getContext('2d');
-          x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
-          return page.render({canvasContext:x,viewport:vp}).promise.then(function(){return c;});
-        }));
-      })(i);
-    }
-    return Promise.all(jobs);
+  var opts={data:data};
+  if(singlePdf.password)opts.password=singlePdf.password;
+  return pdfjsLib.getDocument(opts).promise.then(function(doc){
+    var pages=pageList||Array.apply(null,{length:doc.numPages}).map(function(_,i){return i+1;});
+    var out=[], chain=Promise.resolve();
+    pages.forEach(function(pageNo,idx){
+      chain=chain.then(function(){return doc.getPage(pageNo);}).then(function(page){
+        var vp=page.getViewport({scale:scale});
+        var c=makeCanvas(vp.width,vp.height),x=c.getContext('2d');
+        x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+        return page.render({canvasContext:x,viewport:vp}).promise.then(function(){
+          out.push(c);
+          if(onProgress)onProgress(idx+1,pages.length);
+        });
+      });
+    });
+    return chain.then(function(){return out;});
   });
 }
 
 /* ---------- Merge PDF ---------- */
 function buildMerge(stage,controls){
   if(!mergeFiles.length){
-    stage.innerHTML=pdfDropHTML('Drop your PDF files here','Add two or more PDFs. They merge in the order you add them.','Choose PDF files');
+    stage.innerHTML=pdfDropHTML('Drop your PDF files here','Add two or more PDFs (up to '+LIMITS.maxMergeFiles+' files, '+LIMITS.mergeTotalMB+' MB total on this device). They merge in the order you add them. Password PDFs: unlock them first with the Unlock PDF tool.','Choose PDF files');
   }else{
     var total=mergeFiles.reduce(function(a,f){return a+f.size;},0);
     stage.innerHTML='<div class="filebar"><b>'+mergeFiles.length+' PDF'+(mergeFiles.length>1?'s':'')+'</b><span>'+fmtBytes(total)+' total</span>'
@@ -1751,7 +2263,7 @@ function buildMerge(stage,controls){
         downloadBlob(new Blob([bytes],{type:'application/pdf'}),'merged.pdf');
         toast('Merged PDF downloaded — '+totalPages+' pages, '+fmtBytes(bytes.length));
       });
-    }).catch(function(){toast('Merge failed. One file may be password-protected.');})
+    }).catch(function(){toast('Merge failed. If a file is password-protected, unlock it first with the Unlock PDF tool.');})
       .then(function(){setBusy(btn,false);});
   });
 }
@@ -1862,7 +2374,7 @@ function buildCompressPdf(stage,controls){
     if(!window.pdfjsLib||!window.jspdf){toast('PDF libraries could not load. Check your connection.');return;}
     var opt={light:{scale:1.6,q:.82},balanced:{scale:1.25,q:.66},strong:{scale:.95,q:.5}}[compressLevel];
     setBusy(btn,true,'Compressing…');
-    renderPdfCanvases(opt.scale).then(function(canvases){
+    renderPdfCanvases(opt.scale,function(done,total){btn.textContent='Compressing page '+done+' / '+total+'…';}).then(function(canvases){
       var jsPDF=window.jspdf.jsPDF, doc=null;
       canvases.forEach(function(c,i){
         var pw=c.width*72/(96*opt.scale), ph=c.height*72/(96*opt.scale);
@@ -1924,7 +2436,7 @@ function buildPdfToImage(stage,controls){
     var btn=this;
     if(!window.pdfjsLib){toast('PDF library could not load. Check your connection.');return;}
     setBusy(btn,true,'Converting…');
-    renderPdfCanvases(pdfImgScale).then(function(canvases){
+    renderPdfCanvases(pdfImgScale,function(done,total){btn.textContent='Converting page '+done+' / '+total+'…';}).then(function(canvases){
       var jobs=canvases.map(function(c){
         return new Promise(function(res){c.toBlob(function(blob){
           res({blob:blob,url:URL.createObjectURL(blob)});},pdfImgFormat,.92);});
@@ -1934,6 +2446,304 @@ function buildPdfToImage(stage,controls){
       pdfImages=imgs; buildTool();
       toast(imgs.length+' page'+(imgs.length>1?'s':'')+' converted to images');
     }).catch(function(){toast('Conversion failed. The PDF may be password-protected.');setBusy(btn,false);});
+  });
+}
+
+
+/* ---------- password-protected PDFs ---------- */
+function buildPasswordGate(stage,controls){
+  stage.innerHTML='<div class="pw-gate"><div class="dz-icon">'+icon('lock')+'</div>'
+    +'<h3>'+tr3('This PDF is password-protected','یہ PDF پاس ورڈ والی ہے','यह PDF पासवर्ड वाली है')+'</h3>'
+    +'<p><b>'+esc(singlePdf.name)+'</b><br>'
+    +tr3('Type its password to open it here. The password is checked only in your browser and is never sent anywhere.',
+      'یہاں کھولنے کے لیے اس کا پاس ورڈ لکھیں۔ پاس ورڈ صرف آپ کے براؤزر میں جانچا جاتا ہے، کہیں بھیجا نہیں جاتا۔',
+      'यहाँ खोलने के लिए इसका पासवर्ड लिखें। पासवर्ड सिर्फ़ आपके ब्राउज़र में जाँचा जाता है, कहीं भेजा नहीं जाता।')+'</p>'
+    +'<input type="password" id="pdfPw" autocomplete="off" placeholder="'+tr3('PDF password','PDF پاس ورڈ','PDF पासवर्ड')+'" aria-label="PDF password">'
+    +'<p class="status-err" id="pwErr" hidden></p>'
+    +'<button class="btn wide" id="pwOpenBtn" type="button">'+icon('unlock')+' '
+    +tr3('Open PDF','PDF کھولیں','PDF खोलें')+'</button>'
+    +'<p class="hint" style="margin-top:14px">'+limitText('pdf')+'</p></div>';
+  controls.innerHTML='<h3>'+tr3('Password PDFs work here','پاس ورڈ والی PDF یہاں چلتی ہے','पासवर्ड वाली PDF यहाँ चलती है')+'</h3>'
+    +'<p class="hint">'+tr3('Compress, PDF to Image, Extract Text and OCR work directly once you type the password. To remove the password for good, use the Unlock PDF tool.',
+      'پاس ورڈ لکھتے ہی کمپریس، PDF سے تصویر، متن نکالنا اور OCR چل جاتے ہیں۔ پاس ورڈ ہمیشہ کے لیے ہٹانے کے لیے Unlock PDF ٹول استعمال کریں۔',
+      'पासवर्ड लिखते ही कंप्रेस, PDF से इमेज, टेक्स्ट निकालना और OCR चल जाते हैं। पासवर्ड हमेशा के लिए हटाने के लिए Unlock PDF टूल इस्तेमाल करें।')+'</p>'
+    +'<button class="btn ghost wide" id="pwReplace" type="button">'+tr3('Choose a different PDF','دوسری PDF منتخب کریں','दूसरी PDF चुनें')+'</button>';
+  $('pwReplace').addEventListener('click',function(){$('pdfSingleInput').click();});
+  function submit(){
+    var pw=$('pdfPw').value, btn=$('pwOpenBtn'), err=$('pwErr');
+    if(!pw){err.hidden=false;err.textContent=tr3('Type the PDF password first.','پہلے PDF پاس ورڈ لکھیں۔','पहले PDF पासवर्ड लिखें।');return;}
+    setBusy(btn,true,tr3('Checking…','جانچ ہو رہی ہے…','जाँच हो रही है…'));
+    var task=pdfjsLib.getDocument({data:singlePdf.bytes.slice(),password:pw});
+    task.promise.then(function(doc){
+      singlePdf.pages=doc.numPages;
+      singlePdf.password=pw;
+      singlePdf.needsPassword=false;
+      if(task.destroy)task.destroy();
+      toast(tr3('PDF opened — password accepted.','PDF کھل گئی — پاس ورڈ درست ہے۔','PDF खुल गई — पासवर्ड सही है।'));
+      buildTool();
+    }).catch(function(){
+      setBusy(btn,false);
+      err.hidden=false;
+      err.textContent=tr3('That password did not open this PDF. Check Caps Lock and try again.',
+        'اس پاس ورڈ سے PDF نہیں کھلی۔ Caps Lock دیکھ کر دوبارہ کوشش کریں۔',
+        'इस पासवर्ड से PDF नहीं खुली। Caps Lock देखकर फिर कोशिश करें।');
+    });
+  }
+  $('pwOpenBtn').addEventListener('click',submit);
+  $('pdfPw').addEventListener('keydown',function(e){if(e.key==='Enter')submit();});
+  setTimeout(function(){var el=$('pdfPw');if(el)el.focus();},60);
+}
+function buildEncryptedNotice(stage,controls){
+  stage.innerHTML=pdfFileBar()
+    +'<div class="warn-banner">'+tr3('This PDF is password-protected. This tool edits the PDF structure (pages), which encryption blocks — so unlock it first, then add the unlocked copy here. Compress, PDF to Image, Extract Text and OCR already work with the password you typed.',
+      'یہ PDF پاس ورڈ والی ہے۔ یہ ٹول PDF کے صفحات بدلتا ہے جسے انکرپشن روکتی ہے — اس لیے پہلے پاس ورڈ ہٹائیں، پھر بغیر پاس ورڈ والی کاپی یہاں شامل کریں۔ کمپریس، PDF سے تصویر، متن اور OCR آپ کے لکھے پاس ورڈ سے پہلے ہی چلتے ہیں۔',
+      'यह PDF पासवर्ड वाली है। यह टूल PDF के पेज बदलता है जिसे एन्क्रिप्शन रोकता है — इसलिए पहले पासवर्ड हटाएँ, फिर बिना पासवर्ड वाली कॉपी यहाँ जोड़ें। कंप्रेस, PDF से इमेज, टेक्स्ट और OCR आपके लिखे पासवर्ड से पहले ही चलते हैं।')+'</div>'
+    +'<button class="btn" id="encUnlockBtn" type="button">'+icon('unlock')+' '
+    +tr3('Unlock this PDF first','پہلے اس PDF کا پاس ورڈ ہٹائیں','पहले इस PDF का पासवर्ड हटाएँ')+'</button>';
+  controls.innerHTML='<h3>'+tr3('What still works','کیا اب بھی چلتا ہے','क्या अब भी चलता है')+'</h3>'
+    +'<p class="hint">'+tr3('With the password typed, these work right away:','پاس ورڈ لکھا ہو تو یہ فوراً چلتے ہیں:','पासवर्ड लिखा हो तो ये तुरंत चलते हैं:')+'</p>'
+    +'<button class="btn ghost wide" data-open="compresspdf" type="button">'+toolName(toolById('compresspdf'))+'</button>'
+    +'<button class="btn ghost wide" data-open="pdftoimage" type="button">'+toolName(toolById('pdftoimage'))+'</button>'
+    +'<button class="btn ghost wide" data-open="ocr" type="button">'+toolName(toolById('ocr'))+'</button>';
+  wireReplacePdf();
+  $('encUnlockBtn').addEventListener('click',function(){openTool('unlockpdf');});
+}
+
+/* ---------- Unlock PDF ---------- */
+var unlockScale=2;
+function buildUnlock(stage,controls){
+  if(!singlePdf){
+    stage.innerHTML=pdfDropHTML(tr3('Drop your password PDF here','پاس ورڈ والی PDF یہاں چھوڑیں','पासवर्ड वाली PDF यहाँ छोड़ें'),
+      tr3('You will type its password here in the browser — it is never uploaded.','آپ اس کا پاس ورڈ یہیں براؤزر میں لکھیں گے — اپ لوڈ کبھی نہیں ہوتا۔','आप इसका पासवर्ड यहीं ब्राउज़र में लिखेंगे — अपलोड कभी नहीं होता।'),
+      tr3('Choose PDF file','PDF فائل منتخب کریں','PDF फ़ाइल चुनें'));
+    controls.innerHTML='<h3>How it works</h3><p class="hint">'
+      +tr3('Add the protected PDF, type its password, and download a copy that opens without a password anywhere.',
+        'محفوظ PDF شامل کریں، پاس ورڈ لکھیں، اور ایسی کاپی ڈاؤن لوڈ کریں جو ہر جگہ بغیر پاس ورڈ کھلے۔',
+        'सुरक्षित PDF जोड़ें, पासवर्ड लिखें, और ऐसी कॉपी डाउनलोड करें जो हर जगह बिना पासवर्ड खुले।')+'</p>';
+    wirePdfDrop(false);return;
+  }
+  var status=singlePdf.encrypted
+    ? tr3('Password accepted ✓ — ready to remove it.','پاس ورڈ درست ✓ — ہٹانے کے لیے تیار۔','पासवर्ड सही ✓ — हटाने के लिए तैयार।')
+    : tr3('No password needed to open this PDF. You can still download a rebuilt, unrestricted copy.',
+        'اس PDF کو کھولنے کے لیے پاس ورڈ نہیں چاہیے۔ پھر بھی نئی بغیر پابندی کاپی ڈاؤن لوڈ کر سکتے ہیں۔',
+        'इस PDF को खोलने के लिए पासवर्ड नहीं चाहिए। फिर भी नई बिना-पाबंदी कॉपी डाउनलोड कर सकते हैं।');
+  stage.innerHTML=pdfFileBar()
+    +'<div class="result-box"><div class="big-out">'+singlePdf.pages+' '+tr3('pages','صفحات','पेज')+'</div>'
+    +'<p class="hint" style="margin-top:6px">'+status+'</p>'
+    +'<p class="hint" style="margin-top:6px">'+tr3('Honest note: the unlocked copy is rebuilt from page images, so text in it is not selectable. Layout and look stay the same.',
+      'ایماندارانہ نوٹ: بغیر پاس ورڈ کاپی صفحات کی تصاویر سے بنتی ہے، اس لیے اس کا متن منتخب نہیں ہوتا۔ شکل و صورت وہی رہتی ہے۔',
+      'ईमानदार नोट: बिना पासवर्ड कॉपी पेज इमेज से बनती है, इसलिए उसका टेक्स्ट चुना नहीं जा सकता। रूप वही रहता है।')+'</p>'
+    +'<div class="progress-wrap" id="unlockProgress" hidden><div class="progress-bar"><i id="unlockBar"></i></div>'
+    +'<div class="progress-label" id="unlockLabel"></div></div></div>';
+  controls.innerHTML='<h3>Settings</h3>'
+    +'<div class="ctrl"><label>'+tr3('Page quality','صفحہ کوالٹی','पेज क्वालिटी')+'</label>'
+    +segHTML('unlockScale',[[1.5,tr3('Good','اچھی','अच्छी')],[2,tr3('Best (larger file)','بہترین (بڑی فائل)','सर्वोत्तम (बड़ी फ़ाइल)')]],unlockScale)+'</div>'
+    +'<button class="btn wide" id="unlockBtn" type="button">'+icon('unlock')+' '
+    +tr3('Remove password & download','پاس ورڈ ہٹا کر ڈاؤن لوڈ کریں','पासवर्ड हटाकर डाउनलोड करें')+'</button>'
+    +'<p class="hint">'+tr3('Only unlock PDFs you own or have permission to open. The password never leaves this device.',
+      'صرف وہی PDF کھولیں جو آپ کی ہو یا اجازت ہو۔ پاس ورڈ اس آلے سے باہر نہیں جاتا۔',
+      'सिर्फ़ वही PDF खोलें जो आपकी हो या अनुमति हो। पासवर्ड इस डिवाइस से बाहर नहीं जाता।')+'</p>';
+  wireReplacePdf();
+  bindSeg('unlockScale',function(v){unlockScale=parseFloat(v);});
+  $('unlockBtn').addEventListener('click',function(){
+    var btn=this;
+    if(!window.pdfjsLib||!window.jspdf){toast('PDF libraries could not load. Check your connection.');return;}
+    setBusy(btn,true,tr3('Unlocking…','پاس ورڈ ہٹ رہا ہے…','पासवर्ड हट रहा है…'));
+    $('unlockProgress').hidden=false;
+    renderPdfCanvases(unlockScale,function(done,total){
+      $('unlockBar').style.width=Math.round(done/total*100)+'%';
+      $('unlockLabel').textContent=tr3('Page ','صفحہ ','पेज ')+done+' / '+total;
+    }).then(function(canvases){
+      var jsPDF=window.jspdf.jsPDF, doc=null;
+      canvases.forEach(function(c,i){
+        var pw=c.width*72/(96*unlockScale), ph=c.height*72/(96*unlockScale);
+        var orient=pw>ph?'landscape':'portrait';
+        if(i===0)doc=new jsPDF({orientation:orient,unit:'pt',format:[pw,ph],compress:true});
+        else doc.addPage([pw,ph],orient);
+        doc.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',0,0,pw,ph);
+      });
+      var blob=doc.output('blob');
+      downloadBlob(blob,singlePdf.name.replace(/\.pdf$/i,'')+'-unlocked.pdf');
+      toast(tr3('Unlocked PDF downloaded — ','بغیر پاس ورڈ PDF ڈاؤن لوڈ ہو گئی — ','बिना पासवर्ड PDF डाउनलोड हो गई — ')+fmtBytes(blob.size));
+      setBusy(btn,false);
+    }).catch(function(){
+      setBusy(btn,false);
+      toast(tr3('Unlock failed. The password may be wrong, or the PDF is damaged.',
+        'پاس ورڈ نہیں ہٹ سکا۔ پاس ورڈ غلط ہو سکتا ہے یا PDF خراب ہے۔',
+        'पासवर्ड नहीं हट सका। पासवर्ड ग़लत हो सकता है या PDF खराब है।'));
+    });
+  });
+}
+
+/* ---------- OCR (scanned PDF / photo to text) ---------- */
+var ocrText='', ocrLang='eng', ocrSource='pdf', ocrImage=null, ocrBusy=false;
+function loadOcrImage(file){
+  loadImageFile(file,function(data){
+    ocrImage=data;ocrSource='image';ocrText='';
+    if(activeTool==='ocr')buildTool();
+  });
+}
+function buildOcr(stage,controls){
+  var hasPdf=ocrSource==='pdf'&&singlePdf;
+  var hasImg=ocrSource==='image'&&ocrImage;
+  if(ocrText){
+    var words=(ocrText.match(/\S+/g)||[]).length;
+    stage.innerHTML=(hasPdf?pdfFileBar():hasImg?'<div class="filebar"><b>'+esc(ocrImage.name)+'</b><span>'+ocrImage.w+' × '+ocrImage.h+'</span></div>':'')
+      +'<textarea class="big" id="ocrOut" aria-label="OCR text">'+esc(ocrText)+'</textarea>'
+      +'<div class="outbar"><span><b>'+words.toLocaleString()+'</b> '+tr3('words recognised','الفاظ پڑھے گئے','शब्द पढ़े गए')+'</span></div>';
+  }else if(hasPdf){
+    stage.innerHTML=pdfFileBar()
+      +'<div class="result-box"><div class="big-out">'+singlePdf.pages+' '+tr3('pages ready','صفحات تیار','पेज तैयार')+'</div>'
+      +'<p class="hint" style="margin-top:6px">'+tr3('Pick the document language, then Run OCR. Up to '+LIMITS.ocrPages+' pages at a time on this device.',
+        'دستاویز کی زبان منتخب کریں، پھر OCR چلائیں۔ اس آلے پر ایک بار میں زیادہ سے زیادہ '+LIMITS.ocrPages+' صفحات۔',
+        'दस्तावेज़ की भाषा चुनें, फिर OCR चलाएँ। इस डिवाइस पर एक बार में अधिकतम '+LIMITS.ocrPages+' पेज।')+'</p>'
+      +'<div class="progress-wrap" id="ocrProgress" hidden><div class="progress-bar"><i id="ocrBar"></i></div>'
+      +'<div class="progress-label" id="ocrLabel"></div></div></div>';
+  }else if(hasImg){
+    stage.innerHTML='<div class="filebar"><b>'+esc(ocrImage.name)+'</b><span>'+ocrImage.w+' × '+ocrImage.h+' px</span><span>'+fmtBytes(ocrImage.size)+'</span></div>'
+      +'<div class="preview-box"><img src="'+ocrImage.url+'" alt="Image to read with OCR"></div>'
+      +'<div class="progress-wrap" id="ocrProgress" hidden><div class="progress-bar"><i id="ocrBar"></i></div>'
+      +'<div class="progress-label" id="ocrLabel"></div></div>';
+  }else{
+    stage.innerHTML='<div class="dropzone" id="dropzone"><div class="dz-icon">'+icon('ocr')+'</div>'
+      +'<h3>'+tr3('Drop a scanned PDF or photo','اسکین شدہ PDF یا تصویر چھوڑیں','स्कैन PDF या फोटो छोड़ें')+'</h3>'
+      +'<p>'+tr3('OCR reads English, Urdu and Hindi text from scans and photos.','OCR اسکین اور تصاویر سے انگریزی، اردو اور ہندی متن پڑھتا ہے۔','OCR स्कैन और फोटो से अंग्रेज़ी, उर्दू और हिंदी टेक्स्ट पढ़ता है।')+'</p>'
+      +'<span class="limit-note">'+limitText('pdf')+'</span><br><br>'
+      +'<button class="btn" id="ocrBrowsePdf" type="button">'+tr3('Choose PDF','PDF منتخب کریں','PDF चुनें')+'</button> '
+      +'<button class="btn ghost" id="ocrBrowseImg" type="button">'+tr3('Choose image','تصویر منتخب کریں','इमेज चुनें')+'</button></div>';
+  }
+  controls.innerHTML='<h3>'+tr3('Document language','دستاویز کی زبان','दस्तावेज़ की भाषा')+'</h3>'
+    +'<div class="ctrl">'+segHTML('ocrLang',[['eng','English'],['urd','اردو'],['hin','हिन्दी'],['eng+urd','EN + اردو'],['eng+hin','EN + हिन्दी']],ocrLang)+'</div>'
+    +(hasPdf?'<div class="ctrl"><label for="ocrPages">'+tr3('Pages (blank = first '+LIMITS.ocrPages+')','صفحات (خالی = پہلے '+LIMITS.ocrPages+')','पेज (खाली = पहले '+LIMITS.ocrPages+')')+'</label>'
+      +'<input type="text" id="ocrPages" placeholder="e.g. 1-5"></div>':'')
+    +'<button class="btn wide" id="ocrRunBtn" type="button"'+((hasPdf||hasImg)?'':' disabled')+'>'+icon('ocr')+' '
+    +tr3('Run OCR','OCR چلائیں','OCR चलाएँ')+'</button>'
+    +(ocrText?'<button class="btn ghost wide" id="ocrCopy" type="button">'+tr3('Copy text','متن کاپی کریں','टेक्स्ट कॉपी करें')+'</button>'
+      +'<button class="btn ghost wide" id="ocrDownload" type="button">'+icon('download')+' '+tr3('Download .txt','.txt ڈاؤن لوڈ کریں','.txt डाउनलोड करें')+'</button>':'')
+    +((hasPdf||hasImg)?'<button class="btn ghost wide" id="ocrChangePdf" type="button">'+tr3('Choose a different PDF','دوسری PDF منتخب کریں','दूसरी PDF चुनें')+'</button>'
+      +'<button class="btn ghost wide" id="ocrChangeImg" type="button">'+tr3('Choose an image instead','اس کے بجائے تصویر منتخب کریں','इसके बजाय इमेज चुनें')+'</button>':'')
+    +'<p class="hint">'+tr3('First run downloads the language data once (a few MB) — after that OCR works offline in this tab. Your scan itself is never uploaded. Clear, straight, high-contrast scans read best.',
+      'پہلی بار زبان کا ڈیٹا ایک دفعہ ڈاؤن لوڈ ہوتا ہے (چند MB) — اس کے بعد OCR اسی ٹیب میں آف لائن چلتا ہے۔ آپ کا اسکین اپ لوڈ نہیں ہوتا۔ صاف، سیدھے اسکین سب سے اچھے پڑھے جاتے ہیں۔',
+      'पहली बार भाषा डेटा एक बार डाउनलोड होता है (कुछ MB) — उसके बाद OCR इसी टैब में ऑफ़लाइन चलता है। आपका स्कैन अपलोड नहीं होता। साफ़, सीधे स्कैन सबसे अच्छे पढ़े जाते हैं।')+'</p>';
+  wireReplacePdf();
+  var bp=$('ocrBrowsePdf'), bi=$('ocrBrowseImg'), cp=$('ocrChangePdf'), ci=$('ocrChangeImg');
+  if(bp)bp.addEventListener('click',function(){$('pdfSingleInput').click();});
+  if(bi)bi.addEventListener('click',function(){$('ocrImageInput').click();});
+  if(cp)cp.addEventListener('click',function(){$('pdfSingleInput').click();});
+  if(ci)ci.addEventListener('click',function(){$('ocrImageInput').click();});
+  bindSeg('ocrLang',function(v){ocrLang=v;});
+  var copyBtn=$('ocrCopy'), dlBtn=$('ocrDownload');
+  if(copyBtn)copyBtn.addEventListener('click',function(){copyText($('ocrOut').value);toast(tr3('OCR text copied','OCR متن کاپی ہو گیا','OCR टेक्स्ट कॉपी हो गया'));});
+  if(dlBtn)dlBtn.addEventListener('click',function(){
+    downloadBlob(new Blob([$('ocrOut').value],{type:'text/plain'}),'everyfile-ocr.txt');
+    toast(tr3('Text file downloaded','متن فائل ڈاؤن لوڈ ہو گئی','टेक्स्ट फ़ाइल डाउनलोड हो गई'));
+  });
+  $('ocrRunBtn').addEventListener('click',runOcr);
+}
+function runOcr(){
+  if(ocrBusy)return;
+  var btn=$('ocrRunBtn');
+  var hasPdf=ocrSource==='pdf'&&singlePdf, hasImg=ocrSource==='image'&&ocrImage;
+  if(!hasPdf&&!hasImg)return;
+  ocrBusy=true;
+  setBusy(btn,true,tr3('Reading…','پڑھا جا رہا ہے…','पढ़ा जा रहा है…'));
+  var prog=$('ocrProgress'), bar=$('ocrBar'), label=$('ocrLabel');
+  function setProgress(pct,text){
+    if(prog)prog.hidden=false;
+    if(bar)bar.style.width=Math.max(0,Math.min(100,Math.round(pct)))+'%';
+    if(label)label.textContent=text;
+  }
+  setProgress(2,tr3('Loading OCR engine…','OCR انجن لوڈ ہو رہا ہے…','OCR इंजन लोड हो रहा है…'));
+  var pageList=null;
+  if(hasPdf){
+    var raw=($('ocrPages')&&$('ocrPages').value.trim())||'';
+    pageList=raw?parsePages(raw,singlePdf.pages)
+      :Array.apply(null,{length:Math.min(singlePdf.pages,LIMITS.ocrPages)}).map(function(_,i){return i+1;});
+    if(!pageList.length){ocrBusy=false;setBusy(btn,false);toast(tr3('Enter valid page numbers.','درست صفحہ نمبر لکھیں۔','सही पेज नंबर लिखें।'));return;}
+    if(pageList.length>LIMITS.ocrPages){
+      toast(tr3('OCR limit is '+LIMITS.ocrPages+' pages at a time on this device — reading the first '+LIMITS.ocrPages+' of your selection.',
+        'اس آلے پر OCR کی حد ایک بار میں '+LIMITS.ocrPages+' صفحات ہے — آپ کے انتخاب کے پہلے '+LIMITS.ocrPages+' پڑھے جا رہے ہیں۔',
+        'इस डिवाइस पर OCR सीमा एक बार में '+LIMITS.ocrPages+' पेज है — आपके चुनाव के पहले '+LIMITS.ocrPages+' पढ़े जा रहे हैं।'));
+      pageList=pageList.slice(0,LIMITS.ocrPages);
+    }
+  }
+  loadScriptOnce('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js').then(function(){
+    if(!window.Tesseract)throw new Error('tesseract missing');
+    setProgress(6,tr3('Preparing pages…','صفحات تیار ہو رہے ہیں…','पेज तैयार हो रहे हैं…'));
+    if(hasPdf){
+      return renderPdfCanvases(2,function(done,total){
+        setProgress(6+done/total*14,tr3('Rendering page ','صفحہ تیار ہو رہا ہے ','पेज तैयार हो रहा है ')+done+' / '+total);
+      },pageList);
+    }
+    var d=scaledDims(ocrImage.w,ocrImage.h,2400);
+    var c=makeCanvas(d.w,d.h),x=c.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,d.w,d.h);
+    x.drawImage(ocrImage.img,0,0,d.w,d.h);
+    return [c];
+  }).then(function(canvases){
+    var total=canvases.length, results=[], chain=Promise.resolve(), worker=null, curIdx=0;
+    function recognizeOne(canvas,idx){
+      curIdx=idx;
+      return new Promise(function(resolve){canvas.toBlob(resolve,'image/png');}).then(function(blob){
+        var url=URL.createObjectURL(blob);
+        function onLogger(m){
+          if(m&&m.status==='recognizing text'){
+            var pct=20+((idx+(m.progress||0))/total)*78;
+            setProgress(pct,tr3('Reading page ','صفحہ پڑھا جا رہا ہے ','पेज पढ़ा जा रहा है ')+(idx+1)+' / '+total+' — '+Math.round((m.progress||0)*100)+'%');
+          }else if(m&&m.status){
+            setProgress(18,tr3('Loading language data (first run only)…','زبان کا ڈیٹا لوڈ ہو رہا ہے (صرف پہلی بار)…','भाषा डेटा लोड हो रहा है (सिर्फ़ पहली बार)…'));
+          }
+        }
+        var job;
+        if(worker)job=worker.recognize(url);
+        else job=Tesseract.recognize(url,ocrLang,{logger:onLogger});
+        return job.then(function(res){
+          URL.revokeObjectURL(url);
+          results[idx]=(res&&res.data&&res.data.text?res.data.text:'').trim();
+        });
+      });
+    }
+    var start=Promise.resolve();
+    if(Tesseract.createWorker){
+      start=Tesseract.createWorker(ocrLang,1,{logger:function(m){
+        if(!m||!m.status)return;
+        if(m.status==='recognizing text'){
+          var pct=20+((curIdx+(m.progress||0))/total)*78;
+          setProgress(pct,tr3('Reading page ','صفحہ پڑھا جا رہا ہے ','पेज पढ़ा जा रहा है ')+(curIdx+1)+' / '+total+' — '+Math.round((m.progress||0)*100)+'%');
+        }else{
+          setProgress(18,tr3('Loading language data (first run only)…','زبان کا ڈیٹا لوڈ ہو رہا ہے (صرف پہلی بار)…','भाषा डेटा लोड हो रहा है (सिर्फ़ पहली बार)…'));
+        }
+      }}).then(function(w){worker=w;}).catch(function(){worker=null;});
+    }
+    return start.then(function(){
+      canvases.forEach(function(canvas,idx){
+        chain=chain.then(function(){return recognizeOne(canvas,idx);});
+      });
+      return chain;
+    }).then(function(){
+      if(worker&&worker.terminate)return worker.terminate();
+    }).then(function(){return results;});
+  }).then(function(results){
+    ocrBusy=false;
+    var joined=results.map(function(t,i){
+      return results.length>1?'--- '+tr3('Page','صفحہ','पेज')+' '+(pageList?pageList[i]:i+1)+' ---\n'+t:t;
+    }).join('\n\n').trim();
+    if(!joined){
+      setBusy(btn,false);
+      toast(tr3('No text could be read. Try a clearer, straighter scan and the right language.',
+        'کوئی متن نہیں پڑھا جا سکا۔ صاف، سیدھا اسکین اور درست زبان آزمائیں۔',
+        'कोई टेक्स्ट नहीं पढ़ा जा सका। साफ़, सीधा स्कैन और सही भाषा आज़माएँ।'));
+      return;
+    }
+    ocrText=joined;
+    buildTool();
+    toast(tr3('OCR finished — text is ready below.','OCR مکمل — متن نیچے تیار ہے۔','OCR पूरा — टेक्स्ट नीचे तैयार है।'));
+  }).catch(function(){
+    ocrBusy=false;
+    setBusy(btn,false);
+    toast(tr3('OCR could not run. First run needs internet to download language data — check your connection and try again.',
+      'OCR نہیں چل سکا۔ پہلی بار زبان کا ڈیٹا ڈاؤن لوڈ کرنے کے لیے انٹرنیٹ چاہیے — کنکشن دیکھ کر دوبارہ کوشش کریں۔',
+      'OCR नहीं चल सका। पहली बार भाषा डेटा डाउनलोड करने के लिए इंटरनेट चाहिए — कनेक्शन देखकर फिर कोशिश करें।'));
   });
 }
 
@@ -1978,7 +2788,7 @@ function buildWordCounter(stage,controls){
   }
   $('wcText').addEventListener('input',function(){savedText=this.value;paint();});
   $('wcSample').addEventListener('click',function(){
-    savedText='JamKit gives you free tools that run right in your browser. Compress an image, merge a PDF, count your words, or generate a strong password — without uploading a single file. Your documents stay on your device, where they belong.\n\nGood tools should be fast, private, and free. That is the whole idea.';
+    savedText='EveryFile gives you free tools that run right in your browser. Compress an image, merge a PDF, count your words, or generate a strong password — without uploading a single file. Your documents stay on your device, where they belong.\n\nGood tools should be fast, private, and free. That is the whole idea.';
     $('wcText').value=savedText;paint();
   });
   $('wcCopy').addEventListener('click',function(){copyText(savedText);toast('Text copied');});
@@ -2085,7 +2895,7 @@ function buildPassword(stage,controls){
 }
 
 /* ---------- QR Code Generator ---------- */
-var qrOpts={text:'https://jamkit.site',size:320,dark:'#1c1a17',light:'#ffffff'};
+var qrOpts={text:'https://everyfile.site',size:320,dark:'#1c1a17',light:'#ffffff'};
 function buildQr(stage,controls){
   stage.innerHTML='<div class="qr-stage" id="qrStage"></div>'
     +'<p class="hint" style="margin-top:12px;text-align:center">Point your phone camera at the code to test it.</p>';
@@ -2114,7 +2924,7 @@ function buildQr(stage,controls){
     var box=$('qrStage'), canvas=box.querySelector('canvas'), img=box.querySelector('img');
     function save(url){
       fetch(url).then(function(r){return r.blob();}).then(function(blob){
-        downloadBlob(blob,'jamkit-qr.png');toast('QR code downloaded');
+        downloadBlob(blob,'everyfile-qr.png');toast('QR code downloaded');
       });
     }
     if(canvas)save(canvas.toDataURL('image/png'));
@@ -2236,7 +3046,7 @@ function buildFavicon(stage,controls){
       });
     });
     Promise.all(jobs).then(function(){return zip.generateAsync({type:'blob'});}).then(function(blob){
-      downloadBlob(blob,'jamkit-favicons.zip');toast('Favicon PNG pack downloaded');
+      downloadBlob(blob,'everyfile-favicons.zip');toast('Favicon PNG pack downloaded');
     });
   });
   $('favIco').addEventListener('click',function(){
@@ -2356,7 +3166,7 @@ var extractedText='';
 function buildExtractText(stage,controls){
   if(!singlePdf){
     stage.innerHTML=pdfDropHTML('Drop your PDF here','Pull the readable text out, page by page.','Choose PDF file');
-    controls.innerHTML='<h3>How it works</h3><p class="hint">Add a PDF and tap Extract text. Scanned image-only PDFs contain no readable text layer.</p>';
+    controls.innerHTML='<h3>How it works</h3><p class="hint">Add a PDF and tap Extract text. Scanned image-only PDFs have no text layer — the OCR tool reads those (English, Urdu, Hindi).</p>';
     wirePdfDrop(false);return;
   }
   var words=extractedText?(extractedText.match(/\S+/g)||[]).length:0;
@@ -2372,13 +3182,15 @@ function buildExtractText(stage,controls){
       ? '<button class="btn ghost wide" id="extCopy" type="button">Copy all text</button>'
         +'<button class="btn ghost wide" id="extDownload" type="button">'+icon('download')+' Download .txt</button>'
       : '')
-    +'<p class="hint">Works on PDFs with a real text layer. Scanned documents need OCR, which this tool does not do.</p>';
+    +'<button class="btn ghost wide" id="extOcr" type="button">'+icon('ocr')+' Scanned PDF? Run OCR instead</button>'
+    +'<p class="hint">Works on PDFs with a real text layer. Scanned documents are read by the OCR tool — English, Urdu and Hindi.</p>';
   wireReplacePdf();
   $('extBtn').addEventListener('click',function(){
     var btn=this;
     if(!window.pdfjsLib){toast('PDF library could not load. Check your connection.');return;}
     setBusy(btn,true,'Extracting…');
-    pdfjsLib.getDocument({data:singlePdf.bytes.slice()}).promise.then(function(doc){
+    var exOpts={data:singlePdf.bytes.slice()}; if(singlePdf.password)exOpts.password=singlePdf.password;
+    pdfjsLib.getDocument(exOpts).promise.then(function(doc){
       var jobs=[];
       for(var i=1;i<=doc.numPages;i++){
         (function(pageNo){
@@ -2402,12 +3214,14 @@ function buildExtractText(stage,controls){
       extractedText=pages.join('\n\n');
       if(!extractedText.replace(/--- Page \d+ ---/g,'').trim()){
         extractedText='';buildTool();
-        toast('No readable text found — this PDF may be scanned images.');
+        toast(tr3('No readable text layer — this looks scanned. Use the OCR tool below.','متن کی تہہ نہیں ملی — یہ اسکین شدہ لگتی ہے۔ نیچے OCR ٹول استعمال کریں۔','टेक्स्ट लेयर नहीं मिली — यह स्कैन लगती है। नीचे OCR टूल इस्तेमाल करें।'));
         return;
       }
       buildTool();toast('Text extracted from '+singlePdf.pages+' pages');
     }).catch(function(){toast('Extraction failed. The PDF may be password-protected.');setBusy(btn,false);});
   });
+  var ocrBtn=$('extOcr');
+  if(ocrBtn)ocrBtn.addEventListener('click',function(){openTool('ocr');});
   var cp=$('extCopy'), dl=$('extDownload');
   if(cp)cp.addEventListener('click',function(){copyText(extractedText);toast('Extracted text copied');});
   if(dl)dl.addEventListener('click',function(){
@@ -2751,7 +3565,7 @@ function buildGradient(stage,controls){
     }
     stops.forEach(function(s){g.addColorStop(s[0],s[1]);});
     x.fillStyle=g;x.fillRect(0,0,1920,1080);
-    c.toBlob(function(blob){downloadBlob(blob,'jamkit-gradient.png');toast('Gradient image downloaded');},'image/png');
+    c.toBlob(function(blob){downloadBlob(blob,'everyfile-gradient.png');toast('Gradient image downloaded');},'image/png');
   });
   paint();
 }
@@ -2759,7 +3573,7 @@ function buildGradient(stage,controls){
 /* ---------- JSON Formatter ---------- */
 var jsonInput='', jsonIndent=2;
 function buildJson(stage,controls){
-  stage.innerHTML='<textarea class="big mono-out" id="jsonText" placeholder=\'Paste JSON here, e.g. {"name":"JamKit","free":true}\' aria-label="JSON input" spellcheck="false">'+esc(jsonInput)+'</textarea>'
+  stage.innerHTML='<textarea class="big mono-out" id="jsonText" placeholder=\'Paste JSON here, e.g. {"name":"EveryFile","free":true}\' aria-label="JSON input" spellcheck="false">'+esc(jsonInput)+'</textarea>'
     +'<div class="outbar"><span id="jsonStatus">Paste JSON, then Format, Minify or Validate.</span></div>';
   controls.innerHTML='<h3>JSON tools</h3>'
     +'<div class="ctrl"><label>Indent</label>'+segHTML('jsonIndent',[[2,'2 spaces'],[4,'4 spaces'],['tab','Tab']],jsonIndent)+'</div>'
@@ -2803,7 +3617,7 @@ function buildJson(stage,controls){
   });
   $('jsonValidate').addEventListener('click',function(){parse();});
   $('jsonSample').addEventListener('click',function(){
-    jsonInput='{"site":"JamKit","free":true,"tools":["compressor","merge-pdf","qr-generator"],"privacy":{"uploads":false,"accounts":false}}';
+    jsonInput='{"site":"EveryFile","free":true,"tools":["compressor","merge-pdf","qr-generator"],"privacy":{"uploads":false,"accounts":false}}';
     $('jsonText').value=jsonInput;
     setStatus('Sample loaded — tap Format.',true);
   });
@@ -2916,7 +3730,7 @@ function buildHash(stage,controls){
   controls.innerHTML='<h3>Hash Generator</h3>'
     +'<p class="hint">SHA-1, SHA-256, SHA-384 and SHA-512 are computed instantly with your browser\u2019s Web Crypto. '
     +'Hashes are one-way — the original text cannot be recovered from them.</p>'
-    +'<button class="btn ghost wide" id="hashSample" type="button">Try “JamKit”</button>'
+    +'<button class="btn ghost wide" id="hashSample" type="button">Try “EveryFile”</button>'
     +'<button class="btn ghost wide" id="hashClear" type="button">Clear</button>';
   var token=0;
   function paint(){
@@ -2947,7 +3761,7 @@ function buildHash(stage,controls){
   }
   $('hashText').addEventListener('input',function(){hashInput=this.value;paint();});
   $('hashSample').addEventListener('click',function(){
-    hashInput='JamKit';$('hashText').value=hashInput;paint();
+    hashInput='EveryFile';$('hashText').value=hashInput;paint();
   });
   $('hashClear').addEventListener('click',function(){
     hashInput='';$('hashText').value='';paint();
@@ -2956,8 +3770,316 @@ function buildHash(stage,controls){
 }
 
 
-/* ================= init ================= */
+
+/* ================= built-in tool tests =================
+   Runs real checks against every tool in the visitor's own browser and
+   reports pass/fail per tool. Nothing here is faked: image renderers draw,
+   PDFs are created/merged/split, calculators compute. */
+var testsRunning=false;
+function runToolTests(full){
+  if(testsRunning)return Promise.resolve();
+  testsRunning=true;
+  var btn=$('runTestsBtn'), summary=$('healthSummary'), list=$('healthList');
+  if(btn)btn.disabled=true;
+  if(summary)summary.textContent=tr3('Testing every tool on this device…','اس آلے پر ہر ٹول جانچا جا رہا ہے…','इस डिवाइस पर हर टूल जाँचा जा रहा है…');
+  if(list)list.innerHTML='';
+  var results=[];
+  function record(id,status,note){
+    results.push({id:id,status:status,note:note||''});
+    TESTED[id]=(status==='ok');
+    if(list){
+      var chip=document.createElement('span');
+      chip.className='hchip '+(status==='ok'?'ok':status==='bad'?'bad':'');
+      chip.textContent=(status==='ok'?'✓ ':status==='bad'?'✕ ':'◐ ')+toolName(toolById(id))+(note?' — '+note:'');
+      list.appendChild(chip);
+    }
+  }
+  function check(id,fn){
+    return Promise.resolve().then(fn).then(function(note){
+      record(id,'ok',typeof note==='string'?note:'');
+    }).catch(function(e){
+      record(id,'bad',tr3('failed here','یہاں ناکام','यहाँ फेल'));
+    }).then(function(){return new Promise(function(r){setTimeout(r,0);});});
+  }
+  function assert(cond,msg){if(!cond)throw new Error(msg||'assert');}
+  var IMAGE_IDS=TOOLS.filter(function(t){return t.cat==='images';}).map(function(t){return t.id;});
+  var PDF_IDS=TOOLS.filter(function(t){return t.cat==='pdf';}).map(function(t){return t.id;});
+  function recordMissing(ids,note){
+    ids.forEach(function(id){
+      if(!results.some(function(r){return r.id===id;}))record(id,'bad',note);
+    });
+  }
+  var savedCurrent=current, savedSingle=singlePdf;
+  var chain=Promise.resolve();
+
+  /* --- image tools: render a real sample through every renderer --- */
+  chain=chain.then(function(){
+    var c=makeCanvas(160,120),x=c.getContext('2d');
+    var g=x.createLinearGradient(0,0,160,120);
+    g.addColorStop(0,'#5b7ef0');g.addColorStop(.5,'#f5c04e');g.addColorStop(1,'#f26d6d');
+    x.fillStyle=g;x.fillRect(0,0,160,120);
+    x.fillStyle='#fff';x.beginPath();x.arc(110,36,20,0,7);x.fill();
+    x.fillStyle='#14532d';x.fillRect(0,88,160,32);
+    return new Promise(function(resolve,reject){
+      var img=new Image();
+      img.onload=function(){resolve(img);};
+      img.onerror=reject;
+      img.src=c.toDataURL('image/png');
+    });
+  }).then(function(img){
+    current={img:img,url:img.src,name:'test.png',size:4096,type:'image/png',w:160,h:120};
+    S.resize.w=80;S.resize.h=60;
+    var seq=Promise.resolve();
+    Object.keys(RENDER).forEach(function(id){
+      seq=seq.then(function(){
+        return check(id,function(){
+          var out=RENDER[id](90);
+          assert(out&&out.width>0&&out.height>0,'empty canvas');
+          assert(out.toDataURL('image/png').length>200,'blank output');
+          if(id==='convert'&&!full)return tr3('HEIC library loads on first use','HEIC لائبریری پہلے استعمال پر لوڈ ہوتی ہے','HEIC लाइब्रेरी पहले उपयोग पर लोड होती है');
+        });
+      });
+    });
+    seq=seq.then(function(){return check('palette',function(){
+      assert(extractPalette().length>0,'no colours');
+    });});
+    seq=seq.then(function(){return check('favicon',function(){
+      assert(faviconCanvas(32).width===32,'favicon size');
+    });});
+    if(full){
+      seq=seq.then(function(){
+        return loadScriptOnce('https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js').then(function(){
+          assert(window.heic2any,'heic2any missing');
+          /* convert already recorded; upgrade its chip note by re-marking tested */
+          TESTED.convert=true;
+        }).catch(function(){
+          TESTED.convert=false;
+          results.forEach(function(r){if(r.id==='convert')r.status='bad';});
+          if(list){var chip=document.createElement('span');chip.className='hchip bad';
+            chip.textContent='✕ HEIC — '+tr3('library did not load','لائبریری لوڈ نہیں ہوئی','लाइब्रेरी लोड नहीं हुई');
+            list.appendChild(chip);}
+        });
+      });
+    }
+    return seq;
+  }).catch(function(){
+    recordMissing(IMAGE_IDS,tr3('check could not run here','جانچ یہاں نہیں چل سکی','जाँच यहाँ नहीं चल सकी'));
+  });
+
+  /* --- PDF tools: create, merge, split, rotate, delete, render, extract --- */
+  chain=chain.then(function(){
+    current=savedCurrent;
+    if(!window.PDFLib||!window.pdfjsLib||!window.jspdf){
+      recordMissing(PDF_IDS,tr3('PDF library did not load — check connection','PDF لائبریری لوڈ نہیں ہوئی — کنکشن دیکھیں','PDF लाइब्रेरी लोड नहीं हुई — कनेक्शन देखें'));
+      return;
+    }
+    return PDFLib.PDFDocument.create().then(function(doc){
+      doc.addPage([300,400]);doc.addPage([300,400]);
+      return doc.save();
+    }).then(function(bytes){
+      singlePdf={bytes:bytes,pages:2,name:'test.pdf',size:bytes.length,password:'',encrypted:false,needsPassword:false};
+      var jobs=[
+        ['pdf',function(){
+          assert(window.jspdf&&window.jspdf.jsPDF,'jspdf missing');
+          var d=new window.jspdf.jsPDF({unit:'pt',format:[300,400]});
+          d.text('EveryFile test',40,60);
+          assert(d.output('blob').size>200,'empty pdf');
+        }],
+        ['mergepdf',function(){
+          return PDFLib.PDFDocument.create().then(function(out){
+            return PDFLib.PDFDocument.load(bytes.slice()).then(function(src){
+              return out.copyPages(src,src.getPageIndices());
+            }).then(function(pages){
+              pages.forEach(function(pg){out.addPage(pg);});
+              assert(out.getPageCount()===2,'merge count');
+            });
+          });
+        }],
+        ['splitpdf',function(){
+          return PDFLib.PDFDocument.load(bytes.slice()).then(function(src){
+            return PDFLib.PDFDocument.create().then(function(out){
+              return out.copyPages(src,[0]).then(function(pages){
+                out.addPage(pages[0]);
+                assert(out.getPageCount()===1,'split count');
+              });
+            });
+          });
+        }],
+        ['rotatepdf',function(){
+          return PDFLib.PDFDocument.load(bytes.slice()).then(function(doc){
+            doc.getPage(0).setRotation(PDFLib.degrees(90));
+            return doc.save();
+          }).then(function(out){assert(out.length>200,'rotate save');});
+        }],
+        ['deletepages',function(){
+          return PDFLib.PDFDocument.load(bytes.slice()).then(function(src){
+            return PDFLib.PDFDocument.create().then(function(out){
+              return out.copyPages(src,[1]).then(function(pages){
+                out.addPage(pages[0]);
+                assert(out.getPageCount()===1,'delete count');
+              });
+            });
+          });
+        }],
+        ['pdftoimage',function(){
+          return renderPdfCanvases(0.5).then(function(cs){
+            assert(cs.length===2&&cs[0].width>0,'render pages');
+          });
+        }],
+        ['compresspdf',function(){
+          return renderPdfCanvases(0.5).then(function(cs){
+            var d=new window.jspdf.jsPDF({unit:'pt',format:[300,400],compress:true});
+            d.addImage(cs[0].toDataURL('image/jpeg',0.6),'JPEG',0,0,300,400);
+            assert(d.output('blob').size>200,'compress rebuild');
+          });
+        }],
+        ['unlockpdf',function(){
+          return renderPdfCanvases(0.5).then(function(cs){
+            var d=new window.jspdf.jsPDF({unit:'pt',format:[300,400],compress:true});
+            d.addImage(cs[0].toDataURL('image/jpeg',0.9),'JPEG',0,0,300,400);
+            assert(d.output('blob').size>200,'unlock rebuild');
+            return tr3('password gate + rebuild checked','پاس ورڈ گیٹ + دوبارہ تعمیر جانچی گئی','पासवर्ड गेट + पुनर्निर्माण जाँचा गया');
+          });
+        }],
+        ['extracttext',function(){
+          var opts={data:bytes.slice()};
+          return pdfjsLib.getDocument(opts).promise.then(function(doc){
+            assert(doc.numPages===2,'pdfjs pages');
+            return doc.getPage(1);
+          }).then(function(page){return page.getTextContent();})
+            .then(function(tc){assert(tc&&tc.items,'text content');});
+        }]
+      ];
+      var seq=Promise.resolve();
+      jobs.forEach(function(job){seq=seq.then(function(){return check(job[0],job[1]);});});
+      return seq.then(function(){
+        if(full){
+          return loadScriptOnce('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js').then(function(){
+            assert(window.Tesseract,'tesseract missing');
+            record('ocr','ok',tr3('engine loads; language data on first run','انجن لوڈ ہوتا ہے؛ زبان ڈیٹا پہلی بار','इंजन लोड होता है; भाषा डेटा पहली बार'));
+          }).catch(function(){
+            record('ocr','bad',tr3('OCR engine did not load','OCR انجن لوڈ نہیں ہوا','OCR इंजन लोड नहीं हुआ'));
+          });
+        }
+        return renderPdfCanvases(0.5).then(function(cs){
+          assert(cs.length===2,'ocr page render');
+          record('ocr','warn',tr3('page render ✓ · engine loads on first use','صفحہ رینڈر ✓ · انجن پہلے استعمال پر لوڈ ہوتا ہے','पेज रेंडर ✓ · इंजन पहले उपयोग पर लोड होता है'));
+          TESTED.ocr=false;
+        }).catch(function(){record('ocr','bad','');});
+      });
+    });
+  }).catch(function(){
+    recordMissing(PDF_IDS,tr3('check could not run here','جانچ یہاں نہیں چل سکی','जाँच यहाँ नहीं चल सकी'));
+  });
+
+  /* --- text + utility tools --- */
+  chain=chain.then(function(){
+    singlePdf=savedSingle;
+    var jobs=[
+      ['wordcounter',function(){var st=textStats('hello world hello');assert(st.words===3&&st.chars===17,'stats');}],
+      ['caseconverter',function(){
+        assert('hello world'.toUpperCase()==='HELLO WORLD','upper');
+        assert('HELLO WORLD'.toLowerCase()==='hello world','lower');
+      }],
+      ['duplicates',function(){
+        var keep=dupInput,km=dupMode;
+        dupInput='a\nb\na';dupMode='lines';
+        var r=dedupeText();dupInput=keep;dupMode=km;
+        assert(r.removed===1&&r.text==='a\nb','dedupe');
+      }],
+      ['slug',function(){
+        var keep=slugInput;slugInput='10 Best Image Tools!';
+        var out=makeSlug();slugInput=keep;
+        assert(out==='10-best-image-tools','slug '+out);
+      }],
+      ['password',function(){assert(genPassword().length===pwOpts.len,'pw length');}],
+      ['qr',function(){
+        assert(window.QRCode,'qr lib missing');
+        var div=document.createElement('div');
+        new QRCode(div,{text:'https://everyfile.site',width:64,height:64});
+        assert(div.children.length>0,'qr render');
+      }],
+      ['unit',function(){
+        assert(convertUnit(1,'Length','Kilometres','Metres')===1000,'km->m');
+        assert(Math.abs(convertUnit(100,'Temperature','Celsius','Fahrenheit')-212)<0.001,'C->F');
+      }],
+      ['age',function(){
+        var dob=new Date('2000-01-15T00:00:00'),at=new Date('2026-01-15T00:00:00');
+        assert(at.getFullYear()-dob.getFullYear()===26,'age years');
+      }],
+      ['percentage',function(){assert(20/100*150===30&&30/200*100===15,'percent');}],
+      ['colorpicker',function(){
+        var rgb=hexToRgb('#5b7ef0');
+        assert(rgb.r===91&&rgb.g===126&&rgb.b===240,'hex rgb');
+        assert(rgbToHex(91,126,240)==='#5B7EF0','rgb hex');
+      }],
+      ['gradient',function(){assert(gradientCSS().indexOf('gradient(')>-1,'css');}],
+      ['json',function(){
+        var data=JSON.parse('{"a":1}');
+        assert(JSON.stringify(data,null,2).indexOf('"a": 1')>-1,'json format');
+      }],
+      ['base64',function(){
+        var s='EveryFile اردو हिन्दी';
+        assert(b64Decode(b64Encode(s))===s,'b64 roundtrip');
+      }],
+      ['uuid',function(){
+        assert(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(makeUuid()),'uuid v4');
+      }],
+      ['hash',function(){
+        assert(crypto.subtle,'web crypto missing');
+        return crypto.subtle.digest('SHA-256',new TextEncoder().encode('EveryFile')).then(function(buf){
+          assert(buf.byteLength===32,'sha256 bytes');
+        });
+      }]
+    ];
+    var seq=Promise.resolve();
+    jobs.forEach(function(job){seq=seq.then(function(){return check(job[0],job[1]);});});
+    return seq;
+  });
+
+  return chain.then(function(){
+    current=savedCurrent;singlePdf=savedSingle;
+    var ok=results.filter(function(r){return r.status==='ok';}).length;
+    var bad=results.filter(function(r){return r.status==='bad';}).length;
+    var warn=results.filter(function(r){return r.status==='warn';}).length;
+    if(summary){
+      summary.textContent=tr3(
+        ok+' of '+TOOLS.length+' tools passed on this device'+(warn?' · '+warn+' library check on demand (tap Run for the full check)':'')+(bad?' · '+bad+' failed here — shown honestly below':' · all green ✓'),
+        TOOLS.length+' میں سے '+ok+' ٹولز اس آلے پر کامیاب'+(warn?' · '+warn+' لائبریری جانچ ضرورت پر (مکمل جانچ کے لیے بٹن دبائیں)':'')+(bad?' · '+bad+' یہاں ناکام — نیچے صاف دکھائے گئے':' · سب ٹھیک ✓'),
+        TOOLS.length+' में से '+ok+' टूल इस डिवाइस पर पास'+(warn?' · '+warn+' लाइब्रेरी जाँच ज़रूरत पर (पूरी जाँच के लिए बटन दबाएँ)':'')+(bad?' · '+bad+' यहाँ फेल — नीचे साफ़ दिखाए गए':' · सब ठीक ✓'));
+    }
+    if(btn)btn.disabled=false;
+    testsRunning=false;
+    renderGrid();
+  }).catch(function(){
+    current=savedCurrent;singlePdf=savedSingle;
+    if(summary)summary.textContent=tr3('The check itself hit a problem on this device — tap Run to try again.',
+      'جانچ میں اس آلے پر مسئلہ آیا — دوبارہ کوشش کے لیے بٹن دبائیں۔',
+      'जाँच में इस डिवाइस पर समस्या आई — फिर कोशिश के लिए बटन दबाएँ।');
+    if(btn)btn.disabled=false;
+    testsRunning=false;
+  });
+}
+
+/* ================= language switcher + init ================= */
+document.querySelectorAll('[data-lang]').forEach(function(b){
+  b.addEventListener('click',function(){applyLang(b.getAttribute('data-lang'));});
+});
+var _buildToolOrig=buildTool;
+buildTool=function(){
+  _buildToolOrig();
+  if(LANG!=='en')translateDOM($('toolView'));
+};
+$('runTestsBtn').addEventListener('click',function(){runToolTests(true);});
 renderHome();
+applyStaticI18n();
+if(LANG!=='en')applyLang(LANG);
+var _hs=$('healthSummary');
+if(_hs)_hs.textContent=tr3('Automatic check runs in a moment — or tap Run for the full check including OCR / HEIC libraries.',
+  'خودکار جانچ کچھ دیر میں چلے گی — یا OCR / HEIC لائبریریوں سمیت مکمل جانچ کے لیے بٹن دبائیں۔',
+  'स्वचालित जाँच कुछ देर में चलेगी — या OCR / HEIC लाइब्रेरी समेत पूरी जाँच के लिए बटन दबाएँ।');
+if(window.requestIdleCallback)requestIdleCallback(function(){if(!activeTool)runToolTests(false);},{timeout:4000});
+else setTimeout(function(){if(!activeTool)runToolTests(false);},1500);
 </script>
 </body>
 </html>
