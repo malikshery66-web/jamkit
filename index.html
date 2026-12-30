@@ -15,7 +15,8 @@
 <meta name="twitter:title" content="EveryFile — Free Online Tools">
 <meta name="twitter:description" content="Free image, PDF, text and utility tools that run entirely in your browser.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"EveryFile","description":"Free online image, PDF, text and utility tools that run in your browser.","potentialAction":{"@type":"SearchAction","target":"?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='2' y='2' width='44' height='44' rx='11' fill='%231c1a17'/%3E%3Cpath d='M18 8h9l7 7v23a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3Z' fill='%23ffffff'/%3E%3Cpath d='M27 8l7 7h-7Z' fill='%23aab4f5'/%3E%3Crect x='19' y='20' width='11' height='3' rx='1.5' fill='%231c1a17'/%3E%3Crect x='19' y='26' width='11' height='3' rx='1.5' fill='%2322a35a'/%3E%3Crect x='19' y='32' width='7' height='3' rx='1.5' fill='%23f5c04e'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='2' y='2' width='44' height='44' rx='11' fill='%231c1a17'/%3E%3Cpath d='M18 8h9l7 7v23a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3Z' fill='%23ffffff'/%3E%3Cpath d='M27 8l7 7h-7Z' fill='%23aab4f5'/%3E%3Crect x='19' y='20' width='11' height='3' rx='1.5' fill='%231c1a17'/%3E%3Crect x='19' y='26' width='11' height='3' rx='1.5' fill='%2322a35a'/%3E%3Crect x='19' y='32' width='7' height='3' rx='1.5' fill='%23f5c04e'/%3E%3C/svg%3E">
 <title>EveryFile — Free Image, PDF, Text &amp; Utility Tools Online</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,16 +42,16 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--lav2);outline-offset:2px;border-radius:6px}
 
 /* ---------- sidebar ---------- */
-.sidebar{position:fixed;inset:0 auto 0 0;width:252px;background:#efe9db;border-right:1px solid var(--line);
+.sidebar{position:fixed;inset:0 auto 0 0;width:272px;background:#efe9db;border-right:1px solid var(--line);
   padding:18px 14px;display:flex;flex-direction:column;gap:4px;overflow-y:auto;z-index:20}
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.04em;font-size:19px;padding:2px 6px 14px;text-decoration:none}
 .logo .mark{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:22px;height:22px}
 .logo .mark i{border-radius:4px}
 .logo .mark i:nth-child(1){background:#f26d6d}.logo .mark i:nth-child(2){background:#f5c04e}
 .logo .mark i:nth-child(3){background:#57b368}.logo .mark i:nth-child(4){background:#5b7ef0}
-.side-search{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:12px}
-.side-search input{border:0;background:none;outline:none;width:100%;font-size:14px;min-height:24px}
-.side-search kbd{font-size:10px;background:#f0ebdd;border:1px solid var(--line);border-radius:4px;padding:2px 5px;color:var(--muted);white-space:nowrap}
+.side-search{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:12px}
+.side-search input{border:0;background:none;outline:none;width:100%;min-width:0;font-size:13.5px;min-height:24px}
+.side-search kbd{font-size:9.5px;background:#f0ebdd;border:1px solid var(--line);border-radius:4px;padding:2px 4px;color:var(--muted);white-space:nowrap}
 .side-label{font-size:12px;color:var(--muted);font-weight:600;margin:14px 8px 6px}
 .side-cat{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:var(--lav2);border:0;border-radius:10px;
   padding:10px 12px;font-weight:700;font-size:15px;min-height:42px}
@@ -64,7 +65,7 @@ a{color:inherit}
 .side-note span{display:block;font-weight:500;color:#5c4d12;margin-top:2px}
 
 /* ---------- main ---------- */
-.main{margin-left:252px;min-height:100vh}
+.main{margin-left:272px;min-height:100vh}
 .topbar{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:14px;padding:12px 28px;
   background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .crumb{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--muted)}
@@ -79,12 +80,17 @@ a{color:inherit}
 .hero{position:relative;overflow:hidden;background:var(--lav);border-radius:20px;padding:44px 46px 40px}
 .hero .cat{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:#4a4a55}
 .hero .cat b{background:#fff;border:1px solid #c9cdf2;border-radius:6px;padding:2px 7px;font-size:12px}
-.hero h1{font-size:clamp(44px,6vw,72px);line-height:1.02;letter-spacing:-.03em;margin:14px 0 12px;font-weight:800}
+.hero h1{font-size:clamp(44px,6vw,72px);line-height:1.02;letter-spacing:-.03em;margin:14px 0 10px;font-weight:800}
 .hero p{font-size:clamp(16px,2vw,20px);margin:0;color:#33333d;max-width:560px;line-height:1.5}
-.hero-private{display:flex;align-items:center;gap:11px;margin-top:22px;background:#fff;border:1.5px solid #9fd8b4;
-  border-radius:13px;padding:14px 18px;max-width:620px;box-shadow:0 10px 26px -18px rgba(20,83,45,.55)}
-.hero-private svg{width:26px;height:26px;flex:none;color:#157347}
-.hero-private b{font-size:clamp(16px,2.1vw,19.5px);line-height:1.4;letter-spacing:-.01em;color:var(--green-ink)}
+.hero .hero-sub{margin-top:20px}
+.hero-slogan{font-size:clamp(27px,4.4vw,44px);font-weight:800;letter-spacing:-.025em;line-height:1.12;
+  margin:4px 0 20px;color:var(--lav-ink)}
+.hero-private{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #9fd8b4;
+  border-radius:15px;padding:19px 23px;max-width:760px;box-shadow:0 14px 32px -18px rgba(20,83,45,.6)}
+.hero-private svg{width:36px;height:36px;flex:none;color:#157347}
+.hero-private b{font-size:clamp(20px,2.9vw,28px);line-height:1.35;letter-spacing:-.015em;color:var(--green-ink)}
+body.lang-ur .hero-slogan{line-height:1.9;font-size:clamp(23px,5vw,36px)}
+body.lang-ur .hero-private b{line-height:1.9}
 .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:26px;font-size:14px;font-weight:600}
 .hero-meta .pill{background:var(--ink);color:#fff;border-radius:8px;padding:7px 13px}
 .hero-meta .dot{display:inline-flex;align-items:center;gap:8px}
@@ -260,6 +266,36 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:22px;color:v
 .side-cat.plain{background:transparent}
 .side-cat.plain:hover{background:#e7e0cd}
 .side-cat .cdot{width:10px;height:10px;border-radius:3px;flex:none}
+.side-cat .count{color:var(--muted)}
+.side-cat .chev{width:16px;height:16px;flex:none;color:var(--muted);transition:transform .25s ease}
+.side-cat[aria-expanded="true"] .chev{transform:rotate(90deg)}
+[dir=rtl] .side-cat .chev{transform:rotate(180deg)}
+[dir=rtl] .side-cat[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.side-tools{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .25s ease,visibility 0s .25s}
+.side-tools.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .25s ease,visibility 0s}
+.side-tools-inner{overflow:hidden;min-height:0;display:flex;flex-direction:column}
+.logo-mark{width:32px;height:32px;flex:none}
+.hero .cat .logo-mark{width:25px;height:25px}
+footer .logo-mark{width:20px;height:20px;vertical-align:-5px;margin-right:6px}
+[dir=rtl] footer .logo-mark{margin-right:0;margin-left:6px}
+.side-menu{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.side-menu-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;
+  border-radius:10px;padding:10px 12px;font-weight:700;font-size:15px;min-height:42px;color:var(--ink)}
+.side-menu-item:hover{background:#e7e0cd}
+.side-menu-item.on{background:var(--ink);color:#fff}
+.side-menu-item svg{width:20px;height:20px;flex:none}
+.side-list{display:flex;flex-direction:column;margin:2px 0 8px}
+.side-list-row{display:flex;align-items:center}
+.side-list-row .side-tool{flex:1;padding-left:43px}
+[dir=rtl] .side-list-row .side-tool{padding-left:12px;padding-right:43px}
+.star-btn{background:none;border:0;width:38px;height:38px;flex:none;border-radius:9px;font-size:18px;line-height:1;color:#c78f06}
+.star-btn:hover{background:#e7e0cd}
+.side-empty{margin:4px 12px 8px 43px;font-size:13px;color:var(--muted);line-height:1.55}
+[dir=rtl] .side-empty{margin:4px 43px 8px 12px}
+.tool-hero-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fav-btn{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #c9cdf2;border-radius:9px;
+  padding:8px 14px;font-weight:700;font-size:14px;min-height:40px}
+.fav-btn.on{background:#fff6d6;border-color:#ecd27a;color:#7a5b00}
 .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .catcard{border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:left;box-shadow:var(--shadow);transition:transform .15s}
 .catcard:hover{transform:translateY(-3px)}
@@ -338,7 +374,7 @@ body.lang-hi{font-family:"Noto Sans Devanagari","Plus Jakarta Sans",system-ui,sa
 body.lang-ur .hero h1{font-size:clamp(34px,8.5vw,58px)}
 body.lang-ur .tool-hero h1{font-size:clamp(28px,6vw,44px)}
 [dir=rtl] .sidebar{left:auto;right:0;border-right:0;border-left:1px solid var(--line)}
-[dir=rtl] .main{margin-left:0;margin-right:252px}
+[dir=rtl] .main{margin-left:0;margin-right:272px}
 [dir=rtl] .side-tool{padding:8px 38px 8px 12px}
 [dir=rtl] .fcard,[dir=rtl] .pcard,[dir=rtl] .gcard,[dir=rtl] .catcard{text-align:right}
 [dir=rtl] .side-cat .count{margin-left:0;margin-right:auto}
@@ -412,12 +448,22 @@ body.lang-ur .tool-hero h1{font-size:clamp(28px,6vw,44px)}
 <body>
 
 <aside class="sidebar" aria-label="Tools">
-  <a class="logo" href="#" id="logoHome"><span class="mark"><i></i><i></i><i></i><i></i></span>EVERYFILE</a>
+  <a class="logo" href="#" id="logoHome"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#1c1a17"/><path d="M18 8h9l7 7v23a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3Z" fill="#fff"/><path d="M27 8l7 7h-7Z" fill="#aab4f5"/><rect x="19" y="20" width="11" height="3" rx="1.5" fill="#1c1a17"/><rect x="19" y="26" width="11" height="3" rx="1.5" fill="#22a35a"/><rect x="19" y="32" width="7" height="3" rx="1.5" fill="#f5c04e"/></svg>EVERYFILE</a>
   <div class="side-search">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="sideSearch" type="search" placeholder="Search tools" aria-label="Search tools">
-    <kbd>Ctrl K</kbd>
+    <input id="sideSearch" type="search" placeholder="Search everything" aria-label="Search everything">
+    <kbd>Ctrl</kbd><kbd>K</kbd>
   </div>
+  <nav class="side-menu" aria-label="Main">
+    <button class="side-menu-item on" data-menu="home" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span data-i18n="menuHome">Home</span></button>
+    <button class="side-menu-item" data-menu="all" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span data-i18n="menuAll">All tools</span></button>
+    <button class="side-menu-item" data-menu="about" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg><span data-i18n="menuAbout">About</span></button>
+    <button class="side-menu-item" data-menu="recent" type="button" aria-expanded="false" aria-controls="sideRecentList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span data-i18n="menuRecent">Recent</span></button>
+    <div class="side-list" id="sideRecentList" hidden></div>
+    <button class="side-menu-item" data-menu="favorites" type="button" aria-expanded="false" aria-controls="sideFavoritesList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/></svg><span data-i18n="menuFavorites">Favorites</span></button>
+    <div class="side-list" id="sideFavoritesList" hidden></div>
+  </nav>
+  <div class="side-label" data-i18n="toolsLabel">Tools</div>
   <div id="sideCats"></div>
   <div class="side-foot">
     <div class="side-note"><span data-i18n="sideNoteT" style="display:inline;font-weight:800;color:inherit;margin:0">100% private, by design</span><span data-i18n="sideNoteP">Files are processed in your browser. Nothing is uploaded to a server.</span></div>
@@ -426,7 +472,7 @@ body.lang-ur .tool-hero h1{font-size:clamp(28px,6vw,44px)}
 
 <div class="main">
   <header class="topbar">
-    <div class="mobile-bar"><a class="logo" href="#" id="logoHomeM"><span class="mark"><i></i><i></i><i></i><i></i></span>EVERYFILE</a></div>
+    <div class="mobile-bar"><a class="logo" href="#" id="logoHomeM"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#1c1a17"/><path d="M18 8h9l7 7v23a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3Z" fill="#fff"/><path d="M27 8l7 7h-7Z" fill="#aab4f5"/><rect x="19" y="20" width="11" height="3" rx="1.5" fill="#1c1a17"/><rect x="19" y="26" width="11" height="3" rx="1.5" fill="#22a35a"/><rect x="19" y="32" width="7" height="3" rx="1.5" fill="#f5c04e"/></svg>EVERYFILE</a></div>
     <div class="crumb">
       <button type="button" id="crumbHome" data-i18n="home">← Home</button>
       <span class="sep"></span>
@@ -443,10 +489,11 @@ body.lang-ur .tool-hero h1{font-size:clamp(28px,6vw,44px)}
   <!-- ============ HOME ============ -->
   <div class="wrap" id="homeView">
     <section class="hero">
-      <span class="cat"><b>EveryFile</b> <span data-i18n="heroCat">Free online tools</span></span>
+      <span class="cat"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#1c1a17"/><path d="M18 8h9l7 7v23a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3Z" fill="#fff"/><path d="M27 8l7 7h-7Z" fill="#aab4f5"/><rect x="19" y="20" width="11" height="3" rx="1.5" fill="#1c1a17"/><rect x="19" y="26" width="11" height="3" rx="1.5" fill="#22a35a"/><rect x="19" y="32" width="7" height="3" rx="1.5" fill="#f5c04e"/></svg><b>EveryFile</b> <span data-i18n="heroCat">Free online tools</span></span>
       <h1 data-i18n-html="heroTitle">Everyday tools,<br>right in your browser</h1>
-      <p data-i18n="heroP">44 free tools for images, PDFs, text and everyday utilities — in English, Urdu and Hindi. No uploads, no ads, no Premium paywall, no sign-up. Your files never leave your device.</p>
+      <div class="hero-slogan" data-i18n="heroSlogan">No upload. No paywall. No waiting.</div>
       <div class="hero-private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6Z"/><path d="m9 12 2 2 4-4"/></svg><b data-i18n="heroPrivate">Your files never leave your device. No upload, no server, 100% private.</b></div>
+      <p class="hero-sub" data-i18n="heroP">44 free tools for images, PDFs, text and everyday utilities — in English, Urdu and Hindi. No uploads, no ads, no Premium paywall, no sign-up. Your files never leave your device.</p>
       <div class="hero-meta">
         <span class="pill" id="toolCountPill">44 tools</span>
         <span class="dot"><i></i><span data-i18n="runsLocally">Everything runs locally</span></span>
@@ -513,7 +560,7 @@ body.lang-ur .tool-hero h1{font-size:clamp(28px,6vw,44px)}
         <div class="good"><span class="tick">✓</span><span data-i18n="cmp6b">Click the text right on the page, type your replacement, download. That is the whole job.</span><br><button class="cmp-link" type="button" data-open="editpdf" data-i18n="cmp6link">Edit PDF text →</button></div></div>
     </section>
 
-    <h2 class="section" data-i18n="why">Why EveryFile</h2>
+    <h2 class="section" id="aboutSection" data-i18n="why">Why EveryFile</h2>
     <div class="why">
       <article><h3 data-i18n="why1T">Private by default</h3><p data-i18n="why1P">Your photos never leave your device. Every tool runs locally in your browser, so there is nothing to upload, store or leak.</p></article>
       <article><h3 data-i18n="why2T">Tested before you trust it</h3><p data-i18n="why2P">Each tool has a built-in check you can run yourself, above. If a tool ever fails on your device, the check says so plainly instead of hiding it.</p></article>
@@ -523,7 +570,7 @@ body.lang-ur .tool-hero h1{font-size:clamp(28px,6vw,44px)}
     <div class="official-strip" data-i18n-html="official"><b>One official name: EveryFile.</b> This is the official EveryFile site (everyfile.site). Similar-looking copy sites are not us — if a site with a look-alike name asks you to upload your files or pay, it is not EveryFile. EveryFile never uploads your files.</div>
 
     <footer>
-      <span><b>EveryFile</b> — <span data-i18n="footer1">free online tools</span></span>
+      <span><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#1c1a17"/><path d="M18 8h9l7 7v23a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3Z" fill="#fff"/><path d="M27 8l7 7h-7Z" fill="#aab4f5"/><rect x="19" y="20" width="11" height="3" rx="1.5" fill="#1c1a17"/><rect x="19" y="26" width="11" height="3" rx="1.5" fill="#22a35a"/><rect x="19" y="32" width="7" height="3" rx="1.5" fill="#f5c04e"/></svg><b>EveryFile</b> — <span data-i18n="footer1">free online tools</span></span>
       <span data-i18n="footer2">Images · PDF · Text · Utilities</span>
       <span data-i18n="footer3">All processing happens in your browser.</span>
       <span data-i18n="footer4">Official site: everyfile.site</span>
@@ -533,7 +580,10 @@ body.lang-ur .tool-hero h1{font-size:clamp(28px,6vw,44px)}
   <!-- ============ TOOL ============ -->
   <div class="wrap" id="toolView" hidden>
     <section class="tool-hero">
-      <button class="back-btn" id="backBtn" type="button" data-i18n="allToolsBack">← All tools</button>
+      <div class="tool-hero-top">
+        <button class="back-btn" id="backBtn" type="button" data-i18n="allToolsBack">← All tools</button>
+        <button class="fav-btn" id="favBtn" type="button" aria-pressed="false">☆ Add to favorites</button>
+      </div>
       <h1 id="toolTitle"></h1>
       <p id="toolDesc"></p>
     </section>
@@ -882,6 +932,7 @@ var UI_I18N={
  heroTitle:['روزمرہ کے ٹولز،<br>آپ کے براؤزر میں','रोज़ के टूल,<br>आपके ब्राउज़र में'],
  heroP:['تصاویر، PDF، متن اور روزمرہ کاموں کے 44 مفت ٹولز — انگریزی، اردو اور ہندی میں۔ تیز، نجی، بغیر سائن اپ۔ آپ کی فائلیں آپ کے آلے سے باہر نہیں جاتیں۔',
         'इमेज, PDF, टेक्स्ट और रोज़ के कामों के 44 मुफ़्त टूल — अंग्रेज़ी, उर्दू और हिंदी में। तेज़, निजी, बिना साइन-अप। आपकी फ़ाइलें आपके डिवाइस से बाहर नहीं जातीं।'],
+ heroSlogan:['نہ اپ لوڈ۔ نہ پے وال۔ نہ انتظار۔','न अपलोड। न पेवॉल। न इंतज़ार।'],
  heroPrivate:['آپ کی فائلیں آپ کے آلے سے باہر نہیں جاتیں۔ نہ اپ لوڈ، نہ سرور، 100% نجی۔','आपकी फ़ाइलें आपके डिवाइस से बाहर नहीं जातीं। न अपलोड, न सर्वर, 100% निजी।'],
  runsLocally:['سب کچھ مقامی طور پر چلتا ہے','सब कुछ स्थानीय रूप से चलता है'],
  noSignup:['بغیر سائن اپ · بغیر واٹر مارک','बिना साइन-अप · बिना वॉटरमार्क'],
@@ -933,6 +984,9 @@ var UI_I18N={
  footer4:['سرکاری سائٹ: everyfile.site','आधिकारिक साइट: everyfile.site'],
  allToolsBack:['← تمام ٹولز','← सभी टूल'], related:['متعلقہ ٹولز','संबंधित टूल'],
  sideNoteT:['100% نجی، ڈیزائن کے مطابق','100% निजी, डिज़ाइन से'],
+ toolsLabel:['ٹولز','टूल'],
+ menuHome:['ہوم','होम'], menuAll:['تمام ٹولز','सभी टूल'], menuAbout:['بارے میں','बारे में'],
+ menuRecent:['حالیہ','हाल के'], menuFavorites:['پسندیدہ','पसंदीदा'],
  sideNoteP:['فائلیں آپ کے براؤزر میں پروسیس ہوتی ہیں۔ سرور پر کچھ اپ لوڈ نہیں ہوتا۔','फ़ाइलें आपके ब्राउज़र में प्रोसेस होती हैं। सर्वर पर कुछ अपलोड नहीं होता।']
 };
 /* common control phrases inside tools: english -> [urdu, hindi] */
@@ -983,7 +1037,8 @@ var PHRASES={
  'Compression level':['کمپریشن سطح','कंप्रेशन स्तर'],
  'Download compressed PDF':['کمپریس شدہ PDF ڈاؤن لوڈ کریں','कंप्रेस PDF डाउनलोड करें'],
  'Open →':['کھولیں ←','खोलें →'],'Featured':['نمایاں','फ़ीचर्ड'],
- 'Search tools':['ٹولز تلاش کریں','टूल खोजें'],'Filter tools':['ٹولز فلٹر کریں','टूल फ़िल्टर करें'],
+ 'Search tools':['ٹولز تلاش کریں','टूल खोजें'],'Search everything':['سب کچھ تلاش کریں','सब कुछ खोजें'],
+ 'Filter tools':['ٹولز فلٹر کریں','टूल फ़िल्टर करें'],
  'All tools':['تمام ٹولز','सभी टूल'],'tools':['ٹولز','टूल'],
  'Frequently asked questions':['اکثر پوچھے گئے سوالات','अक्सर पूछे जाने वाले सवाल'],
  'Private by design':['ڈیزائن کے مطابق نجی','डिज़ाइन से निजी'],
@@ -1031,7 +1086,7 @@ function applyStaticI18n(){
     if(UI_I18N[k])el.innerHTML=UI_I18N[k][LANG==='ur'?0:1];
   });
   var ss=$('sideSearch'),fi=$('filterInput');
-  if(ss)ss.placeholder=translateString('Search tools');
+  if(ss)ss.placeholder=translateString('Search everything');
   if(fi)fi.placeholder=translateString('Filter tools');
 }
 function applyLang(lang){
@@ -1148,6 +1203,8 @@ function bytesContain(bytes,needle){
 
 /* ================= home ================= */
 var filterText='', sortMode='recommended', catFilter='';
+var openCats={};
+var recentTools=[], favoriteTools=[], sideMenuActive='home';
 function featuredArt(id){
   if(id==='compress')return '<svg width="230" height="118" viewBox="0 0 230 118" aria-hidden="true"><rect x="18" y="14" width="86" height="90" rx="8" fill="#fff" stroke="#c9cdf2"/><text x="61" y="86" text-anchor="middle" font-size="15" font-weight="800" fill="#1c1a17">4.2 MB</text><path d="M116 59h26M134 50l9 9-9 9" stroke="#3d47a8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="158" y="38" width="54" height="56" rx="8" fill="#fff" stroke="#c9cdf2"/><text x="185" y="83" text-anchor="middle" font-size="13" font-weight="800" fill="#157347">980 KB</text></svg>';
   if(id==='convert')return '<svg width="230" height="118" viewBox="0 0 230 118" aria-hidden="true"><rect x="14" y="30" width="74" height="58" rx="9" fill="#aab4f5"/><text x="51" y="66" text-anchor="middle" font-size="17" font-weight="800" fill="#232a6e">PNG</text><path d="M98 46h30M120 38l9 8-9 8M132 76H102M110 68l-9 8 9 8" stroke="#3d47a8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="142" y="30" width="74" height="58" rx="9" fill="#fff" stroke="#c9cdf2"/><text x="179" y="66" text-anchor="middle" font-size="17" font-weight="800" fill="#1c1a17">WebP</text></svg>';
@@ -1191,14 +1248,95 @@ function renderGrid(){
 function renderSide(){
   $('sideCats').innerHTML = CATEGORIES.map(function(c){
     var tools=TOOLS.filter(function(t){return t.cat===c.id;});
-    return '<button class="side-cat'+(catFilter===c.id&&!activeTool?'':' plain')+'" data-catgo="'+c.id+'" type="button"'
+    var open=!!openCats[c.id];
+    return '<div class="side-group">'
+      +'<button class="side-cat'+(catFilter===c.id&&!activeTool?'':' plain')+'" data-cattoggle="'+c.id+'" type="button"'
+      +' aria-expanded="'+open+'" aria-controls="sideTools-'+c.id+'"'
       +(catFilter===c.id&&!activeTool?' style="background:'+c.color+'"':'')+'>'
       +'<span class="cdot" style="background:'+c.color+'"></span>'+catName(c)
-      +' <span class="count">'+tools.length+'</span></button>'
+      +' <span class="count">'+tools.length+'</span>'
+      +'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>'
+      +'<div class="side-tools'+(open?' open':'')+'" id="sideTools-'+c.id+'"><div class="side-tools-inner">'
       + tools.map(function(t){
           return '<button class="side-tool'+(activeTool===t.id?' active':'')+'" data-open="'+t.id+'" type="button">'+toolName(t)+'</button>';
-        }).join('');
+        }).join('')
+      +'</div></div></div>';
   }).join('');
+  renderSideLists();
+}
+function toggleSideCat(id){
+  openCats[id]=!openCats[id];
+  var btn=document.querySelector('[data-cattoggle="'+id+'"]');
+  var panel=document.getElementById('sideTools-'+id);
+  if(btn)btn.setAttribute('aria-expanded',openCats[id]?'true':'false');
+  if(panel)panel.classList.toggle('open',!!openCats[id]);
+}
+function sideListHTML(ids,emptyEn,emptyUr,emptyHi){
+  if(!ids.length)return '<p class="side-empty">'+tr3(emptyEn,emptyUr,emptyHi)+'</p>';
+  return ids.map(function(id){
+    var t=toolById(id); if(!t)return '';
+    var fav=favoriteTools.indexOf(id)>-1;
+    return '<div class="side-list-row">'
+      +'<button class="side-tool'+(activeTool===id?' active':'')+'" data-open="'+id+'" type="button">'+toolName(t)+'</button>'
+      +'<button class="star-btn" data-fav="'+id+'" type="button" aria-pressed="'+fav+'" aria-label="'
+      +(fav?tr3('Remove from favorites','پسندیدہ سے ہٹائیں','पसंदीदा से हटाएँ'):tr3('Add to favorites','پسندیدہ میں شامل کریں','पसंदीदा में जोड़ें'))
+      +' — '+toolName(t)+'">'+(fav?'★':'☆')+'</button></div>';
+  }).join('');
+}
+function updateFavBtn(){
+  var b=$('favBtn'); if(!b||!activeTool)return;
+  var fav=favoriteTools.indexOf(activeTool)>-1;
+  b.textContent=(fav?'★ ':'☆ ')+(fav
+    ?tr3('Favorited','پسندیدہ میں ہے','पसंदीदा में है')
+    :tr3('Add to favorites','پسندیدہ میں شامل کریں','पसंदीदा में जोड़ें'));
+  b.classList.toggle('on',fav);
+  b.setAttribute('aria-pressed',fav?'true':'false');
+}
+function renderSideLists(){
+  var r=$('sideRecentList'),f=$('sideFavoritesList');
+  if(!r||!f)return;
+  r.innerHTML=sideListHTML(recentTools,
+    'No recent tools yet. Open a tool and it will show here.',
+    'ابھی کوئی حالیہ ٹول نہیں۔ کوئی ٹول کھولیں، یہاں نظر آئے گا۔',
+    'अभी कोई हाल का टूल नहीं। कोई टूल खोलें, यहाँ दिखेगा।');
+  f.innerHTML=sideListHTML(favoriteTools,
+    'No favorites yet. Tap ☆ beside a tool, or “Add to favorites” on a tool page.',
+    'ابھی کوئی پسندیدہ نہیں۔ ٹول کے ساتھ ☆ دبائیں، یا ٹول صفحے پر ”پسندیدہ میں شامل کریں“۔',
+    'अभी कोई पसंदीदा नहीं। टूल के साथ ☆ दबाएँ, या टूल पेज पर “पसंदीदा में जोड़ें”।');
+  document.querySelectorAll('[data-menu]').forEach(function(b){
+    var m=b.getAttribute('data-menu');
+    b.classList.toggle('on',m===sideMenuActive);
+    if(m==='recent'||m==='favorites')
+      b.setAttribute('aria-expanded',sideMenuActive===m?'true':'false');
+  });
+  r.hidden=sideMenuActive!=='recent';
+  f.hidden=sideMenuActive!=='favorites';
+  updateFavBtn();
+}
+function toggleFavorite(id){
+  var t=toolById(id); if(!t)return;
+  var i=favoriteTools.indexOf(id);
+  if(i>-1){favoriteTools.splice(i,1);
+    toast(tr3(toolName(t)+' removed from favorites',toolName(t)+' پسندیدہ سے ہٹا دیا',toolName(t)+' पसंदीदा से हटाया'));}
+  else{favoriteTools.unshift(id);
+    toast(tr3('★ '+toolName(t)+' saved to favorites','★ '+toolName(t)+' پسندیدہ میں محفوظ','★ '+toolName(t)+' पसंदीदा में सहेजा'));}
+  renderSideLists();
+}
+function menuGo(m){
+  if(m==='recent'||m==='favorites'){
+    sideMenuActive=sideMenuActive===m?'':m;
+    renderSideLists(); return;
+  }
+  sideMenuActive=m;
+  catFilter=''; filterText='';
+  $('filterInput').value=''; $('sideSearch').value='';
+  document.querySelectorAll('#sortRow .chip').forEach(function(c){
+    c.classList.toggle('on',c.getAttribute('data-cat')==='');
+  });
+  goHome();
+  if(m==='all')$('gridTitle').scrollIntoView({behavior:'smooth',block:'start'});
+  if(m==='about'){var a=$('aboutSection');if(a)a.scrollIntoView({behavior:'smooth',block:'start'});}
+  renderSideLists();
 }
 
 /* ================= navigation ================= */
@@ -1267,7 +1405,8 @@ function privacyHTML(t){
 }
 function openTool(id){
   var t=toolById(id); if(!t)return;
-  activeTool=id;
+  activeTool=id; openCats[t.cat]=true;
+  recentTools=[id].concat(recentTools.filter(function(x){return x!==id;})).slice(0,8);
   $('homeView').hidden=true; $('toolView').hidden=false;
   $('toolTitle').textContent=toolName(t);
   $('toolDesc').textContent=toolDesc(t);
@@ -1299,6 +1438,12 @@ function openTool(id){
   window.scrollTo({top:0});
 }
 document.addEventListener('click',function(e){
+  var fv=e.target.closest('[data-fav]');
+  if(fv){toggleFavorite(fv.getAttribute('data-fav'));return;}
+  var mn=e.target.closest('[data-menu]');
+  if(mn){menuGo(mn.getAttribute('data-menu'));return;}
+  var tg=e.target.closest('[data-cattoggle]');
+  if(tg){toggleSideCat(tg.getAttribute('data-cattoggle'));return;}
   var cg=e.target.closest('[data-catgo]');
   if(cg){setCategory(cg.getAttribute('data-catgo'));return;}
   var b=e.target.closest('[data-open]');
@@ -1306,6 +1451,7 @@ document.addEventListener('click',function(e){
 });
 function setCategory(cat){
   catFilter=cat; sortMode='recommended';
+  if(cat)openCats[cat]=true;
   document.querySelectorAll('#sortRow .chip').forEach(function(c){
     c.classList.toggle('on',c.getAttribute('data-cat')===cat);
   });
@@ -1313,6 +1459,7 @@ function setCategory(cat){
   var g=$('gridTitle'); if(g)g.scrollIntoView({behavior:'smooth',block:'start'});
 }
 $('backBtn').addEventListener('click',goHome);
+$('favBtn').addEventListener('click',function(){if(activeTool)toggleFavorite(activeTool);});
 $('crumbHome').addEventListener('click',goHome);
 /* sidebar categories are rendered dynamically */
 ['logoHome','logoHomeM'].forEach(function(id){$(id).addEventListener('click',function(e){e.preventDefault();goHome();});});
@@ -1320,7 +1467,9 @@ function setFilter(v){filterText=v;$('filterInput').value=v;$('sideSearch').valu
 $('filterInput').addEventListener('input',function(){setFilter(this.value);});
 $('sideSearch').addEventListener('input',function(){setFilter(this.value);if(activeTool)goHome();});
 document.addEventListener('keydown',function(e){
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(activeTool)goHome();setTimeout(function(){$('filterInput').focus();},30);}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();
+    if($('sideSearch').offsetParent){$('sideSearch').focus();$('sideSearch').select();}
+    else{if(activeTool)goHome();setTimeout(function(){$('filterInput').focus();},30);}}
 });
 $('sortRow').addEventListener('click',function(e){
   var b=e.target.closest('button'); if(!b)return;
