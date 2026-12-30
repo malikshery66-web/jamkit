@@ -399,19 +399,63 @@ body.lang-ur .tool-hero h1{font-size:clamp(28px,6vw,44px)}
 .official-strip{margin-top:18px;background:var(--lav);border:1px solid #c9cdf2;border-radius:var(--radius);
   padding:20px 24px;font-size:15px;line-height:1.65}
 .official-strip b{font-size:16.5px}
-.contact-strip{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-  box-shadow:var(--shadow);padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px}
-.contact-icon{width:52px;height:52px;flex:none;background:var(--lav);border-radius:14px;
-  display:flex;align-items:center;justify-content:center;color:var(--lav-ink)}
-.contact-icon svg{width:26px;height:26px}
-.contact-text{flex:1 1 260px;min-width:0}
-.contact-text h3{margin:0 0 5px;font-size:19px;letter-spacing:-.01em}
-.contact-text p{margin:0;color:var(--muted);line-height:1.6;font-size:14.5px}
-.contact-mail{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
-  font-weight:800;font-size:16.5px;padding:14px 20px;border-radius:12px;min-height:52px;
+.contact-strip{position:relative;overflow:hidden;margin-top:22px;border-radius:20px;color:#fff;
+  border:1px solid #3b2a7a;padding:34px 36px;display:flex;flex-wrap:wrap;align-items:center;gap:22px 28px;
+  background:radial-gradient(440px 270px at 90% -45%,rgba(219,39,119,.40),transparent 65%),
+    radial-gradient(400px 250px at -8% 125%,rgba(37,99,235,.45),transparent 65%),
+    linear-gradient(120deg,#171239 0%,#2a1a63 55%,#4c1749 100%);
+  box-shadow:0 26px 50px -26px rgba(42,26,99,.65)}
+.contact-strip::before{content:"";position:absolute;inset:0 0 auto;height:3px;
+  background:linear-gradient(90deg,#2563eb,#7c3aed,#db2777,#ffb020)}
+.contact-strip::after{content:"";position:absolute;right:-72px;top:-118px;width:258px;height:258px;
+  border:1px solid rgba(255,255,255,.16);border-radius:50%;
+  outline:1px solid rgba(255,255,255,.08);outline-offset:38px;pointer-events:none}
+.contact-strip>*{position:relative;z-index:1}
+.contact-icon{position:relative;width:66px;height:66px;flex:none;border-radius:19px;color:#fff;
+  background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#db2777);
+  border:1px solid rgba(255,255,255,.35);box-shadow:0 16px 30px -14px rgba(124,58,237,.85),inset 0 1px 0 rgba(255,255,255,.35);
+  display:flex;align-items:center;justify-content:center}
+.contact-icon::after{content:"";position:absolute;top:-5px;right:-5px;width:15px;height:15px;border-radius:50%;
+  background:#ffb020;border:3px solid #241757}
+.contact-icon svg{width:31px;height:31px}
+.contact-text{flex:1 1 280px;min-width:0}
+.contact-text h3{margin:0 0 7px;font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.contact-text p{margin:0;color:#d9d6f2;line-height:1.65;font-size:15px;max-width:520px}
+.contact-action{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-left:auto}
+[dir=rtl] .contact-action{margin-left:0;margin-right:auto}
+.contact-mail{display:inline-flex;align-items:center;gap:14px;color:#fff;text-decoration:none;
+  background:linear-gradient(120deg,#2563eb,#7c3aed 55%,#db2777);
+  border:1px solid rgba(255,255,255,.4);border-radius:15px;padding:14px 20px 14px 15px;min-height:66px;
+  box-shadow:0 18px 34px -16px rgba(219,39,119,.75),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .18s,box-shadow .18s,filter .18s}
+.contact-mail:hover{transform:translateY(-2px);filter:brightness(1.07);
+  box-shadow:0 24px 40px -16px rgba(219,39,119,.85),inset 0 1px 0 rgba(255,255,255,.35)}
+.contact-mail:active{transform:translateY(0)}
+.contact-mail:focus-visible{outline:3px solid #ffb020;outline-offset:3px}
+.contact-mail-icon{width:42px;height:42px;flex:none;border-radius:12px;background:rgba(255,255,255,.20);
+  border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
+.contact-mail-icon svg{width:21px;height:21px}
+.contact-mail-text{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;text-align:left}
+.contact-mail-text small{font-size:12px;font-weight:700;color:rgba(255,255,255,.85);line-height:1.35}
+.contact-mail-text b{font-size:clamp(15.5px,4.4vw,18px);font-weight:800;letter-spacing:-.01em;line-height:1.3;
   unicode-bidi:isolate;word-break:break-all}
-.contact-mail:hover{background:#33302a}
-.contact-mail svg{width:19px;height:19px;flex:none}
+.contact-arrow{width:20px;height:20px;flex:none;margin-left:2px;transition:transform .18s}
+.contact-mail:hover .contact-arrow{transform:translateX(3px)}
+[dir=rtl] .contact-mail{padding:14px 15px 14px 20px}
+[dir=rtl] .contact-arrow{transform:scaleX(-1)}
+[dir=rtl] .contact-mail:hover .contact-arrow{transform:scaleX(-1) translateX(3px)}
+.contact-note{margin:0;text-align:center;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.68);line-height:1.5}
+body.lang-ur .contact-mail-text small,body.lang-ur .contact-note{line-height:1.9}
+@media(max-width:640px){
+  .contact-strip{padding:27px 22px;gap:18px;border-radius:18px}
+  .contact-icon{width:56px;height:56px;border-radius:16px}
+  .contact-icon svg{width:27px;height:27px}
+  .contact-text h3{font-size:23px}
+  .contact-action{width:100%;margin-left:0}
+  [dir=rtl] .contact-action{margin-right:0}
+  .contact-mail{width:100%;justify-content:flex-start}
+  .contact-arrow{margin-left:auto}
+}
 .footer-mail{color:var(--lav-ink);font-weight:800;text-decoration:underline;text-underline-offset:3px;
   unicode-bidi:isolate;word-break:break-all;padding:6px 2px;margin:-6px -2px}
 .footer-mail:hover{color:var(--ink)}
@@ -658,7 +702,14 @@ footer .logo-mark{width:24px;height:24px;vertical-align:-7px}
         <h3 data-i18n="contactT">Contact us</h3>
         <p data-i18n="contactP">Questions, feedback, or a tool that isn't working? Email us and we'll get back to you.</p>
       </div>
-      <a class="contact-mail" href="mailto:support@everyfile.site" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>support@everyfile.site</a>
+      <div class="contact-action">
+        <a class="contact-mail" href="mailto:support@everyfile.site" aria-label="Email EveryFile support at support@everyfile.site">
+          <span class="contact-mail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <span class="contact-mail-text"><small data-i18n="contactBtn">Email us at</small><b dir="ltr">support@everyfile.site</b></span>
+          <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <p class="contact-note" data-i18n="contactNote">Tap to open your email app</p>
+      </div>
     </section>
 
     <footer>
@@ -1079,6 +1130,8 @@ var UI_I18N={
  contactT:['رابطہ کریں','संपर्क करें'],
  contactP:['سوال، رائے یا کوئی ٹول کام نہیں کر رہا؟ ہمیں ای میل کریں، ہم جواب دیں گے۔',
            'सवाल, सुझाव या कोई टूल काम नहीं कर रहा? हमें ईमेल करें, हम जवाब देंगे।'],
+ contactBtn:['ہمیں ای میل کریں','हमें ईमेल करें'],
+ contactNote:['ای میل ایپ کھولنے کے لیے دبائیں','ईमेल ऐप खोलने के लिए दबाएँ'],
  footerContact:['رابطہ:','संपर्क:'],
  allToolsBack:['← تمام ٹولز','← सभी टूल'], related:['متعلقہ ٹولز','संबंधित टूल'],
  sideNoteT:['100% نجی، ڈیزائن کے مطابق','100% निजी, डिज़ाइन से'],
