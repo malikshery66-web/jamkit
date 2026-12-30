@@ -6,15 +6,37 @@
 <meta name="color-scheme" content="light">
 <meta name="description" content="EveryFile — 44 free online tools for images, PDFs, text and everyday utilities in English, Urdu and Hindi. Compress, convert HEIC, merge and unlock PDFs, edit PDF text, convert PDF to Word and PDF/A, OCR scanned documents and count words. No uploads, no ads, no Premium paywall — everything runs in your browser and your files never leave your device.">
 <meta name="author" content="EveryFile">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<!-- SEO foundation (domain not bought yet — canonicals already point at the planned
+     official domain so nothing needs rewriting when it goes live):
+     * Clean URLs: /image-compressor, /merge-pdf, /blog/... (no #hash routes).
+       assets/_redirects is prepared with one rule per clean URL
+       (/merge-pdf  /index.html  200) — copy it to the site root on
+       Cloudflare Pages so direct visits/refreshes serve this page; the
+       router below then opens the right tool / blog post and sets its own
+       title, description + canonical. Regenerate it any time with
+       window.EveryFileSEO.redirects().
+     * Canonicals stay relative (href="/merge-pdf") until the site is actually
+       served from everyfile.site, then switch to absolute automatically —
+       so search engines are never pointed at a domain that is not live yet.
+     * Sitemap + robots are prepared in assets/sitemap.xml and assets/robots.txt
+       and can be regenerated any time from window.EveryFileSEO.sitemap() /
+       .robots() in the code. On the live domain, copy both files to the site
+       root (/sitemap.xml, /robots.txt) and submit the sitemap in Google
+       Search Console.
+     * Every tool's slug, Google title and description live in the TOOL_SEO
+       registry in the script — one place to edit, and the same registry can
+       prerender one static HTML page per tool later for even stronger SEO. -->
+<link rel="canonical" id="canonicalLink" href="/">
 <meta property="og:type" content="website">
+<meta property="og:url" id="ogUrl" content="/">
 <meta property="og:site_name" content="EveryFile">
 <meta property="og:title" content="EveryFile — Free Image, PDF, Text &amp; Utility Tools">
 <meta property="og:description" content="44 free browser tools in English, Urdu and Hindi: PDF text editor, PDF to Word, PDF/A, free OCR, image compressor and HEIC converter. No uploads, no ads, no Premium, no sign-up.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="EveryFile — Free Online Tools">
 <meta name="twitter:description" content="Free image, PDF, text and utility tools that run entirely in your browser.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"EveryFile","description":"Free online image, PDF, text and utility tools that run in your browser.","potentialAction":{"@type":"SearchAction","target":"?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script type="application/ld+json" id="ldJson">{"@context":"https://schema.org","@type":"WebSite","name":"EveryFile","url":"/","description":"Free online image, PDF, text and utility tools that run in your browser.","potentialAction":{"@type":"SearchAction","target":"/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%2048%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%232563eb%27%2F%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%237c3aed%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23db2777%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2744%27%20height%3D%2744%27%20rx%3D%2713%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Crect%20x%3D%273.6%27%20y%3D%273.6%27%20width%3D%2740.8%27%20height%3D%2740.8%27%20rx%3D%2711.4%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.35%27%20stroke-width%3D%271.2%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%2712.5%27%20width%3D%276%27%20height%3D%2723%27%20rx%3D%272%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%2712.5%27%20width%3D%2718.5%27%20height%3D%275.5%27%20rx%3D%272.75%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%2730%27%20width%3D%2718.5%27%20height%3D%275.5%27%20rx%3D%272.75%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%2721.25%27%20width%3D%2714.5%27%20height%3D%275.5%27%20rx%3D%272.75%27%20fill%3D%27%23ffb020%27%2F%3E%3C%2Fsvg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%2048%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%232563eb%27%2F%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%237c3aed%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23db2777%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2744%27%20height%3D%2744%27%20rx%3D%2713%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Crect%20x%3D%273.6%27%20y%3D%273.6%27%20width%3D%2740.8%27%20height%3D%2740.8%27%20rx%3D%2711.4%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.35%27%20stroke-width%3D%271.2%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%2712.5%27%20width%3D%276%27%20height%3D%2723%27%20rx%3D%272%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%2712.5%27%20width%3D%2718.5%27%20height%3D%275.5%27%20rx%3D%272.75%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%2730%27%20width%3D%2718.5%27%20height%3D%275.5%27%20rx%3D%272.75%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%2721.25%27%20width%3D%2714.5%27%20height%3D%275.5%27%20rx%3D%272.75%27%20fill%3D%27%23ffb020%27%2F%3E%3C%2Fsvg%3E">
 <title>EveryFile — Free Image, PDF, Text &amp; Utility Tools Online</title>
@@ -77,12 +99,14 @@ a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:22px 28px 70px}
 
 /* hero */
-.hero{position:relative;overflow:hidden;background:var(--lav);border-radius:16px;padding:24px 32px 22px}
+.hero{position:relative;overflow:hidden;background:var(--lav);border-radius:16px;padding:20px 32px 20px}
 .hero .cat{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#4a4a55}
 .hero .cat b{background:#fff;border:1px solid #c9cdf2;border-radius:6px;padding:2px 7px;font-size:12px}
 .hero h1{font-size:clamp(30px,3.8vw,44px);line-height:1.05;letter-spacing:-.03em;margin:8px 0 6px;font-weight:800}
 .hero p{font-size:clamp(14px,1.5vw,15.5px);margin:0;color:#33333d;max-width:640px;line-height:1.45}
-.hero .hero-sub{margin-top:12px}
+.hero .hero-sub{margin-top:14px;font-size:clamp(17px,1.95vw,19.5px);font-weight:700;
+  color:#20242e;max-width:900px;line-height:1.5;letter-spacing:-.012em}
+body.lang-ur .hero .hero-sub{line-height:1.95;font-size:clamp(16px,2vw,18.5px)}
 .hero-slogan{font-size:clamp(20px,2.7vw,29px);font-weight:800;letter-spacing:-.025em;line-height:1.15;
   margin:2px 0 12px;color:var(--lav-ink)}
 .hero-private{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #9fd8b4;
@@ -91,10 +115,12 @@ a{color:inherit}
 .hero-private b{font-size:clamp(16px,2vw,19px);line-height:1.35;letter-spacing:-.015em;color:var(--green-ink)}
 body.lang-ur .hero-slogan{line-height:1.9;font-size:clamp(18px,3.4vw,25px)}
 body.lang-ur .hero-private b{line-height:1.9}
-.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px;font-size:13px;font-weight:600}
-.hero-meta .pill{background:var(--ink);color:#fff;border-radius:7px;padding:5px 10px}
-.hero-meta .dot{display:inline-flex;align-items:center;gap:8px}
-.hero-meta .dot i{width:9px;height:9px;border-radius:50%;background:#4cc38a}
+.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:16px;
+  font-size:clamp(15.5px,1.7vw,17.5px);font-weight:800;color:#20242e;letter-spacing:-.01em;line-height:1.35}
+.hero-meta .pill{background:var(--ink);color:#fff;border-radius:9px;padding:7px 14px;font-size:1.02em;line-height:1.25}
+.hero-meta .dot{display:inline-flex;align-items:center;gap:9px}
+.hero-meta .dot i{width:11px;height:11px;flex:none;border-radius:50%;background:#22a35a}
+body.lang-ur .hero-meta{line-height:1.9}
 .hero-art{position:absolute;right:-22px;bottom:-34px;width:180px;height:180px;opacity:.16;pointer-events:none}
 
 h2.section{font-size:27px;letter-spacing:-.02em;margin:44px 0 18px;display:flex;align-items:center;gap:18px}
@@ -537,13 +563,48 @@ footer .logo-mark{width:24px;height:24px;vertical-align:-7px}
   .lang-seg{margin-left:auto}
   [dir=rtl] .lang-seg{margin-left:0;margin-right:auto}
 }
+/* ===== SEO clean-URL links + blog ===== */
+a.fcard,a.pcard,a.gcard,a.catcard,a.side-tool,a.cmp-link{text-decoration:none;color:inherit}
+a.cmp-link{color:var(--lav-ink)}
+.blog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.bcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  text-decoration:none;color:inherit;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;
+  transition:transform .15s,border-color .15s}
+.bcard:hover{transform:translateY(-3px);border-color:#cfc7ae}
+.bcard .bmeta{font-size:12.5px;color:var(--muted);font-weight:700}
+.bcard h3{margin:0;font-size:19px;letter-spacing:-.01em;line-height:1.3}
+.bcard p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;flex:1}
+.bcard .open{font-weight:800;font-size:14.5px;color:var(--lav-ink)}
+.blog-all{display:inline-block;margin-top:16px;font-weight:800;color:var(--lav-ink);text-decoration:none;
+  padding:8px 2px;min-height:40px}
+.blog-all:hover{text-decoration:underline}
+.blog-hero{background:var(--lav);border-radius:20px;padding:34px 40px}
+.blog-hero h1{font-size:clamp(32px,4.4vw,48px);letter-spacing:-.03em;margin:12px 0 8px;line-height:1.08}
+.blog-hero p{margin:0;font-size:16.5px;color:#33333d;max-width:640px;line-height:1.55}
+.blog-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
+.article{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:30px 34px;margin-top:20px;box-shadow:var(--shadow);max-width:820px}
+.article h2{font-size:22px;letter-spacing:-.01em;margin:28px 0 10px}
+.article h2:first-child{margin-top:0}
+.article p,.article li{color:#3d3a32;line-height:1.75;font-size:15.5px}
+.article p{margin:0 0 14px}
+.article ol,.article ul{margin:0 0 14px;padding-left:22px}
+.article .lead{font-size:17px;color:var(--ink)}
+.article-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:var(--green);
+  border:1px solid #9fd8b4;border-radius:var(--radius);padding:18px 22px;margin-top:26px;color:var(--green-ink)}
+.article-cta b{font-size:16px}
+.article-cta .btn{margin-left:auto}
+[dir=rtl] .article-cta .btn{margin-left:0;margin-right:auto}
+@media(max-width:820px){.blog-grid,.blog-list{grid-template-columns:1fr}
+  .blog-hero{padding:26px 22px}.article{padding:24px 20px}
+  .article-cta .btn{margin-left:0;width:100%}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="efGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs></svg>
 
 <aside class="sidebar" id="sidebar" aria-label="Tools">
-  <div class="logo-row"><a class="logo" href="#" id="logoHome"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#efGrad)"/><rect x="3.6" y="3.6" width="40.8" height="40.8" rx="11.4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><rect x="15" y="12.5" width="6" height="23" rx="2" fill="#fff"/><rect x="15" y="12.5" width="18.5" height="5.5" rx="2.75" fill="#fff"/><rect x="15" y="30" width="18.5" height="5.5" rx="2.75" fill="#fff"/><rect x="15" y="21.25" width="14.5" height="5.5" rx="2.75" fill="#ffb020"/></svg>EVERYFILE</a><button class="side-close" id="sideClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="logo-row"><a class="logo" href="/" id="logoHome"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#efGrad)"/><rect x="3.6" y="3.6" width="40.8" height="40.8" rx="11.4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><rect x="15" y="12.5" width="6" height="23" rx="2" fill="#fff"/><rect x="15" y="12.5" width="18.5" height="5.5" rx="2.75" fill="#fff"/><rect x="15" y="30" width="18.5" height="5.5" rx="2.75" fill="#fff"/><rect x="15" y="21.25" width="14.5" height="5.5" rx="2.75" fill="#ffb020"/></svg>EVERYFILE</a><button class="side-close" id="sideClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="side-search">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="sideSearch" type="search" placeholder="Search everything" aria-label="Search everything">
@@ -568,7 +629,7 @@ footer .logo-mark{width:24px;height:24px;vertical-align:-7px}
 
 <div class="main">
   <header class="topbar">
-    <div class="mobile-bar"><button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="logo" href="#" id="logoHomeM"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#efGrad)"/><rect x="3.6" y="3.6" width="40.8" height="40.8" rx="11.4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><rect x="15" y="12.5" width="6" height="23" rx="2" fill="#fff"/><rect x="15" y="12.5" width="18.5" height="5.5" rx="2.75" fill="#fff"/><rect x="15" y="30" width="18.5" height="5.5" rx="2.75" fill="#fff"/><rect x="15" y="21.25" width="14.5" height="5.5" rx="2.75" fill="#ffb020"/></svg>EVERYFILE</a></div>
+    <div class="mobile-bar"><button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="logo" href="/" id="logoHomeM"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#efGrad)"/><rect x="3.6" y="3.6" width="40.8" height="40.8" rx="11.4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><rect x="15" y="12.5" width="6" height="23" rx="2" fill="#fff"/><rect x="15" y="12.5" width="18.5" height="5.5" rx="2.75" fill="#fff"/><rect x="15" y="30" width="18.5" height="5.5" rx="2.75" fill="#fff"/><rect x="15" y="21.25" width="14.5" height="5.5" rx="2.75" fill="#ffb020"/></svg>EVERYFILE</a></div>
     <div class="crumb">
       <button type="button" id="crumbHome" data-i18n="home">← Home</button>
       <span class="sep"></span>
@@ -646,15 +707,15 @@ footer .logo-mark{width:24px;height:24px;vertical-align:-7px}
       <div class="cmp-row"><div class="bad"><span class="x">✕</span><span data-i18n="cmp1a">Your file is uploaded to their server and kept there for hours. Private documents feel risky.</span></div>
         <div class="good"><span class="tick">✓</span><span data-i18n="cmp1b">Your file is never uploaded — 0 bytes leave your device, so there is no server copy to worry about, ever.</span></div></div>
       <div class="cmp-row"><div class="bad"><span class="x">✕</span><span data-i18n="cmp2a">Free use is capped: OCR and Word conversion stop at 15 MB, and compress allows only 2 files.</span></div>
-        <div class="good"><span class="tick">✓</span><span data-i18n="cmp2b">No 15 MB paywall and no 2-file cap. OCR and PDF to Word take files up to your device limit, and Compress PDF batches as many files as your device can handle.</span><br><button class="cmp-link" type="button" data-open="compresspdf" data-i18n="cmp2link">Compress many PDFs at once →</button></div></div>
+        <div class="good"><span class="tick">✓</span><span data-i18n="cmp2b">No 15 MB paywall and no 2-file cap. OCR and PDF to Word take files up to your device limit, and Compress PDF batches as many files as your device can handle.</span><br><a class="cmp-link" href="/compress-pdf" data-open="compresspdf" data-i18n="cmp2link">Compress many PDFs at once →</a></div></div>
       <div class="cmp-row"><div class="bad"><span class="x">✕</span><span data-i18n="cmp3a">Free use means ads everywhere and constant “buy Premium” nagging.</span></div>
         <div class="good"><span class="tick">✓</span><span data-i18n="cmp3b">No ads, no Premium upsell, no account, no watermark. Every tool is simply free.</span></div></div>
       <div class="cmp-row"><div class="bad"><span class="x">✕</span><span data-i18n="cmp4a">Upload, wait, process, download — slow and painful on a slow connection.</span></div>
         <div class="good"><span class="tick">✓</span><span data-i18n="cmp4b">Work starts the moment you pick a file — there is no upload or download queue, so slow internet barely matters.</span></div></div>
       <div class="cmp-row"><div class="bad"><span class="x">✕</span><span data-i18n="cmp5a">The good stuff is paid only: proper OCR and PDF/A archiving sit behind Premium.</span></div>
-        <div class="good"><span class="tick">✓</span><span data-i18n="cmp5b">OCR in English, Urdu and Hindi and PDF/A archive copies are free here — no paid tier.</span><br><button class="cmp-link" type="button" data-open="ocr" data-i18n="cmp5link">Run free OCR →</button> <button class="cmp-link" type="button" data-open="pdfa" data-i18n="cmp5link2">Make a free PDF/A →</button></div></div>
+        <div class="good"><span class="tick">✓</span><span data-i18n="cmp5b">OCR in English, Urdu and Hindi and PDF/A archive copies are free here — no paid tier.</span><br><a class="cmp-link" href="/ocr-scanned-pdf-to-text" data-open="ocr" data-i18n="cmp5link">Run free OCR →</a> <a class="cmp-link" href="/pdf-to-pdf-a" data-open="pdfa" data-i18n="cmp5link2">Make a free PDF/A →</a></div></div>
       <div class="cmp-row"><div class="bad"><span class="x">✕</span><span data-i18n="cmp6a">Editing text inside a PDF is fiddly, limited, or locked away.</span></div>
-        <div class="good"><span class="tick">✓</span><span data-i18n="cmp6b">Click the text right on the page, type your replacement, download. That is the whole job.</span><br><button class="cmp-link" type="button" data-open="editpdf" data-i18n="cmp6link">Edit PDF text →</button></div></div>
+        <div class="good"><span class="tick">✓</span><span data-i18n="cmp6b">Click the text right on the page, type your replacement, download. That is the whole job.</span><br><a class="cmp-link" href="/edit-pdf-text" data-open="editpdf" data-i18n="cmp6link">Edit PDF text →</a></div></div>
     </section>
 
     <h2 class="section" id="aboutSection" data-i18n="why">Why EveryFile</h2>
@@ -665,6 +726,10 @@ footer .logo-mark{width:24px;height:24px;vertical-align:-7px}
       <article><h3 data-i18n="why4T">English, Urdu &amp; Hindi</h3><p data-i18n="why4P">Use EveryFile in English, اردو or हिन्दी — including OCR that reads scanned Urdu, Hindi and English documents.</p></article>
     </div>
     <div class="official-strip" data-i18n-html="official"><b>One official name: EveryFile.</b> This is the official EveryFile site (everyfile.site). Similar-looking copy sites are not us — if a site with a look-alike name asks you to upload your files or pay, it is not EveryFile. EveryFile never uploads your files.</div>
+
+    <h2 class="section" data-i18n="blogSection">Guides &amp; blog</h2>
+    <div class="blog-grid" id="blogGrid"></div>
+    <a class="blog-all" href="/blog" data-blog data-i18n="blogAll">View all guides →</a>
 
     <section class="contact-strip" aria-label="Contact EveryFile">
       <div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
@@ -685,6 +750,7 @@ footer .logo-mark{width:24px;height:24px;vertical-align:-7px}
       <span data-i18n="footer2">Images · PDF · Text · Utilities</span>
       <span data-i18n="footer3">All processing happens in your browser.</span>
       <span data-i18n="footer4">Official site: everyfile.site</span>
+      <span><a class="footer-mail" href="/blog" data-blog data-i18n="blogFooter">Blog</a></span>
       <span><span data-i18n="footerContact">Contact:</span> <a class="footer-mail" href="mailto:support@everyfile.site" dir="ltr">support@everyfile.site</a></span>
     </footer>
   </div>
@@ -721,7 +787,15 @@ footer .logo-mark{width:24px;height:24px;vertical-align:-7px}
     <h2 class="section" data-i18n="related">Related tools</h2>
     <div class="more-tools" id="moreTools"></div>
   </div>
+
+  <!-- ============ BLOG ============ -->
+  <div class="wrap" id="blogView" hidden>
+    <div id="blogContent"></div>
+  </div>
 </div>
+
+<noscript><nav aria-label="All EveryFile tools" style="max-width:1180px;margin:0 auto;padding:24px 28px;line-height:2">
+<b>EveryFile free tools:</b> <a href="/image-compressor">Image Compressor</a> · <a href="/image-converter">Image Converter</a> · <a href="/image-resizer">Image Resizer</a> · <a href="/image-cropper">Image Cropper</a> · <a href="/photo-editor">Photo Editor</a> · <a href="/rotate-image">Rotate &amp; Flip</a> · <a href="/blur-image">Blur &amp; Pixelate</a> · <a href="/image-watermark">Image Watermark</a> · <a href="/color-palette-extractor">Color Palette Extractor</a> · <a href="/grayscale-converter">Grayscale Converter</a> · <a href="/sepia-filter">Sepia Filter</a> · <a href="/invert-colors">Invert Colors</a> · <a href="/add-text-to-image">Add Text to Image</a> · <a href="/meme-generator">Meme Generator</a> · <a href="/circle-crop">Circle Crop</a> · <a href="/favicon-generator">Favicon Generator</a> · <a href="/images-to-pdf">Images to PDF</a> · <a href="/merge-pdf">Merge PDF</a> · <a href="/split-pdf">Split PDF</a> · <a href="/compress-pdf">Compress PDF</a> · <a href="/pdf-to-image">PDF to Image</a> · <a href="/rotate-pdf">Rotate PDF</a> · <a href="/delete-pdf-pages">Delete PDF Pages</a> · <a href="/extract-text-from-pdf">Extract Text from PDF</a> · <a href="/ocr-scanned-pdf-to-text">OCR — Scanned PDF to Text</a> · <a href="/unlock-pdf">Unlock PDF</a> · <a href="/edit-pdf-text">Edit PDF Text</a> · <a href="/pdf-to-word">PDF to Word</a> · <a href="/pdf-to-pdf-a">PDF to PDF/A</a> · <a href="/word-counter">Word Counter</a> · <a href="/case-converter">Case Converter</a> · <a href="/remove-duplicate-lines">Remove Duplicate Lines</a> · <a href="/slug-generator">Slug Generator</a> · <a href="/password-generator">Password Generator</a> · <a href="/qr-code-generator">QR Code Generator</a> · <a href="/unit-converter">Unit Converter</a> · <a href="/age-calculator">Age Calculator</a> · <a href="/percentage-calculator">Percentage Calculator</a> · <a href="/color-picker">Color Picker</a> · <a href="/gradient-generator">Gradient Generator</a> · <a href="/json-formatter">JSON Formatter</a> · <a href="/base64-encoder-decoder">Base64 Encoder / Decoder</a> · <a href="/uuid-generator">UUID Generator</a> · <a href="/hash-generator">Hash Generator</a> · <a href="/blog">Blog</a></nav></noscript>
 
 <input type="file" id="fileInput" accept="image/*,.heic,.heif" hidden>
 <input type="file" id="ocrImageInput" accept="image/*,.heic,.heif" hidden>
@@ -974,6 +1048,147 @@ var CATEGORIES=[
 function catById(id){for(var i=0;i<CATEGORIES.length;i++)if(CATEGORIES[i].id===id)return CATEGORIES[i];return CATEGORIES[0];}
 function catCount(id){return TOOLS.filter(function(t){return t.cat===id;}).length;}
 
+/* ================= SEO registry: clean URLs, titles, descriptions =================
+   One place for every page's slug + Google title + description.
+   Clean URLs look like /image-compressor and /merge-pdf (no #hash).
+   Canonicals point at the planned official domain; change SITE_ORIGIN here
+   and every canonical, sitemap entry and robots line follows. */
+var SITE_ORIGIN='https://everyfile.site';
+var TOOL_SEO={
+ compress:{slug:'image-compressor',title:'Image Compressor Online Free — No Upload | EveryFile',desc:'Compress JPG, PNG and WebP images free with a live quality preview. No upload, no sign-up, no watermark — your image never leaves your device.'},
+ convert:{slug:'image-converter',title:'Image Converter Online Free — PNG, JPG, WebP, HEIC | EveryFile',desc:'Convert PNG, JPEG and WebP images free, and turn iPhone HEIC photos into JPG, PNG or WebP. Runs in your browser — nothing is uploaded.'},
+ resize:{slug:'image-resizer',title:'Image Resizer Online Free — Resize by Pixels or % | EveryFile',desc:'Resize images by pixels or percentage with aspect-ratio lock and one-tap presets. Free, private and no sign-up — resizing happens on your device.'},
+ crop:{slug:'image-cropper',title:'Image Cropper Online Free — Any Aspect Ratio | EveryFile',desc:'Crop photos to square, 16:9, 9:16 or any aspect ratio and download instantly. Free online cropper with no upload and no watermark.'},
+ editor:{slug:'photo-editor',title:'Photo Editor Online Free — Filters & Adjustments | EveryFile',desc:'Adjust brightness, contrast, saturation and hue, or apply one-tap photo looks. Free browser photo editor — your photos are never uploaded.'},
+ rotate:{slug:'rotate-image',title:'Rotate & Flip Image Online Free | EveryFile',desc:'Rotate, flip and straighten images online — fix sideways photos and tilted horizons in seconds. Free, no upload, no sign-up.'},
+ blur:{slug:'blur-image',title:'Blur Image Online Free — Blur & Pixelate | EveryFile',desc:'Blur or pixelate an image before sharing to hide sensitive details or soften a background. Free and private — processing stays on your device.'},
+ watermark:{slug:'image-watermark',title:'Add Watermark to Image Online Free | EveryFile',desc:'Stamp your name or brand text on an image, in one corner or tiled across the whole picture. Free watermark tool with no upload.'},
+ palette:{slug:'color-palette-extractor',title:'Color Palette Extractor — Get Colors from Image | EveryFile',desc:'Extract the dominant colours from any image as hex codes you can copy into your designs. Free palette extractor that runs in your browser.'},
+ grayscale:{slug:'grayscale-converter',title:'Grayscale Converter — Photo to Black & White | EveryFile',desc:'Convert a colour photo to black and white with an intensity slider, from soft faded to full monochrome. Free, private, no sign-up.'},
+ sepia:{slug:'sepia-filter',title:'Sepia Filter Online Free — Vintage Photo Effect | EveryFile',desc:'Give photos a warm vintage sepia tone with adjustable strength, like an old printed photograph. Free sepia filter, no upload needed.'},
+ invert:{slug:'invert-colors',title:'Invert Colors Online Free — Negative Effect | EveryFile',desc:'Invert every colour in an image to create a negative effect for diagrams, scans and creative edits. Free and fully private.'},
+ addtext:{slug:'add-text-to-image',title:'Add Text to Image Online Free | EveryFile',desc:'Write a caption, title or label on any image — choose text, size, colour and position, then download. Free, no watermark, no upload.'},
+ meme:{slug:'meme-generator',title:'Meme Generator Online Free — Top & Bottom Text | EveryFile',desc:'Make a classic meme with bold outlined top and bottom text that reads on any photo. Free meme maker in your browser, no sign-up.'},
+ circlecrop:{slug:'circle-crop',title:'Circle Crop Online Free — Round Profile Picture | EveryFile',desc:'Crop an image into a perfect circle with a transparent background — ideal for profile pictures and logos. Free and private.'},
+ favicon:{slug:'favicon-generator',title:'Favicon Generator — ICO & PNG Icons Free | EveryFile',desc:'Turn any image into website favicons: a multi-size .ico file plus PNG icons for browsers, Apple and Android, with the HTML snippet included.'},
+ pdf:{slug:'images-to-pdf',title:'Images to PDF Online Free — JPG to PDF | EveryFile',desc:'Combine multiple images into a single PDF, one image per page, in the order you add them. Free JPG to PDF converter with no upload.'},
+ mergepdf:{slug:'merge-pdf',title:'Merge PDF Online Free — Combine PDF Files | EveryFile',desc:'Combine two or more PDF files into one document in the order you add them. Free and private — merging happens in your browser, no upload.'},
+ splitpdf:{slug:'split-pdf',title:'Split PDF Online Free — Extract Pages | EveryFile',desc:'Extract selected pages from a PDF or split every page into its own file. Free PDF splitter with no upload and no sign-up.'},
+ compresspdf:{slug:'compress-pdf',title:'Compress PDF Online Free — Batch, No File Cap | EveryFile',desc:'Shrink PDF file sizes for email and uploads. Batch many files at once with no 2-file cap and no Premium — download singly or as a ZIP.'},
+ pdftoimage:{slug:'pdf-to-image',title:'PDF to Image Online Free — PDF to JPG & PNG | EveryFile',desc:'Turn every PDF page into a PNG or JPEG image and download pages one by one or all together as a ZIP. Free, private, no upload.'},
+ rotatepdf:{slug:'rotate-pdf',title:'Rotate PDF Online Free — Fix Sideways Pages | EveryFile',desc:'Rotate every PDF page, or only the pages you choose, by 90, 180 or 270 degrees. Fix sideways scans in seconds, free and private.'},
+ deletepages:{slug:'delete-pdf-pages',title:'Delete PDF Pages Online Free | EveryFile',desc:'Remove unwanted pages from a PDF and download a clean copy with only the pages you want to keep. Free, no upload, no sign-up.'},
+ extracttext:{slug:'extract-text-from-pdf',title:'Extract Text from PDF Online Free | EveryFile',desc:'Pull the readable text out of a PDF page by page, then copy it or download a .txt file. Scanned PDFs hand over to free OCR automatically.'},
+ ocr:{slug:'ocr-scanned-pdf-to-text',title:'OCR Online Free — Scanned PDF to Text | EveryFile',desc:'Read text from scanned PDFs and photos with free OCR in English, Urdu and Hindi. No 15 MB paywall — your scan never leaves your device.'},
+ unlockpdf:{slug:'unlock-pdf',title:'Unlock PDF Online Free — Remove Password | EveryFile',desc:'Open a password-protected PDF with its password and download a copy without the password. The password is checked only in your browser.'},
+ editpdf:{slug:'edit-pdf-text',title:'Edit PDF Text Online Free — Click & Replace | EveryFile',desc:'Fix a name, date or price inside a PDF: click the text on the page, type your replacement, download. English, Urdu and Hindi all work.'},
+ pdftoword:{slug:'pdf-to-word',title:'PDF to Word Online Free — Editable DOCX | EveryFile',desc:'Convert a PDF into an editable Word .docx file with headings and bold text kept. No 15 MB paywall and no upload — conversion is in-browser.'},
+ pdfa:{slug:'pdf-to-pdf-a',title:'PDF to PDF/A Online Free — Archive Copy | EveryFile',desc:'Make a free PDF/A-2b archive copy for long-term keeping, the format offices and courts ask for. No Premium, no upload, done on your device.'},
+ wordcounter:{slug:'word-counter',title:'Word Counter Online Free — Words & Characters | EveryFile',desc:'Count words, characters, sentences and paragraphs instantly, with reading time and your most-used keywords. Free and private.'},
+ caseconverter:{slug:'case-converter',title:'Case Converter Online Free — UPPER, lower, Title | EveryFile',desc:'Convert text between UPPERCASE, lowercase, Title Case, Sentence case and more in one click. Free case converter, nothing is uploaded.'},
+ duplicates:{slug:'remove-duplicate-lines',title:'Remove Duplicate Lines Online Free | EveryFile',desc:'Clean a list by removing repeated lines or words, keeping the first occurrence of each, with case options. Free and instant.'},
+ slug:{slug:'slug-generator',title:'Slug Generator — SEO-Friendly URL Slugs Free | EveryFile',desc:'Turn any title into a clean, SEO-friendly URL slug — lowercase words joined by hyphens, no special characters. Free and instant.'},
+ password:{slug:'password-generator',title:'Password Generator — Strong Random Passwords | EveryFile',desc:'Generate strong random passwords on your device with a secure random generator and strength meter. Nothing is sent anywhere.'},
+ qr:{slug:'qr-code-generator',title:'QR Code Generator Online Free | EveryFile',desc:'Create a QR code for a link, Wi-Fi, phone number or any text and download it as a PNG. Free QR generator with custom size and colours.'},
+ unit:{slug:'unit-converter',title:'Unit Converter Online Free — Length, Weight & More | EveryFile',desc:'Convert length, weight, temperature, volume, area, speed and data units instantly. Free unit converter that works offline after loading.'},
+ age:{slug:'age-calculator',title:'Age Calculator — Exact Age from Date of Birth | EveryFile',desc:'Work out an exact age in years, months and days from a date of birth, plus total days lived and the next birthday. Free and instant.'},
+ percentage:{slug:'percentage-calculator',title:'Percentage Calculator Online Free | EveryFile',desc:'Percent of a number, what percent one number is of another, and percentage change — three everyday calculators in one, free.'},
+ colorpicker:{slug:'color-picker',title:'Color Picker — HEX, RGB & HSL Codes Free | EveryFile',desc:'Pick any colour and get its HEX, RGB and HSL codes, plus matching tints and shades to copy into your design. Free color picker.'},
+ gradient:{slug:'gradient-generator',title:'Gradient Generator — CSS Gradients Free | EveryFile',desc:'Design a CSS colour gradient with two or three colours, copy the CSS code, or download it as a wallpaper image. Free and instant.'},
+ json:{slug:'json-formatter',title:'JSON Formatter Online Free — Beautify & Validate | EveryFile',desc:'Format, beautify, minify and validate JSON with clear error messages. Pasted data never leaves your browser — free and private.'},
+ base64:{slug:'base64-encoder-decoder',title:'Base64 Encoder / Decoder Online Free | EveryFile',desc:'Encode text to Base64 or decode Base64 back to readable text, with full support for Urdu, emoji and other Unicode. Free and instant.'},
+ uuid:{slug:'uuid-generator',title:'UUID Generator — Random UUID v4 in Bulk | EveryFile',desc:'Generate random version 4 UUIDs in bulk with your device secure random generator — copy one, copy all, or download as a text file.'},
+ hash:{slug:'hash-generator',title:'Hash Generator — SHA-256, SHA-512 & More Free | EveryFile',desc:'Create SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text instantly, computed locally with Web Crypto. Nothing is sent to a server.'}
+};
+var CATEGORY_SEO={
+ images:{slug:'image-tools',title:'Free Image Tools Online — Compress, Convert, Edit | EveryFile',desc:'Free online image tools: compressor, converter with HEIC support, resizer, cropper, photo editor, meme maker and favicon generator. No uploads, no sign-up.'},
+ pdf:{slug:'pdf-tools',title:'Free PDF Tools Online — Merge, Edit, OCR, Convert | EveryFile',desc:'Free online PDF tools: merge, split, compress, edit text, PDF to Word, PDF/A, unlock and OCR in English, Urdu and Hindi. No uploads, no Premium.'},
+ text:{slug:'text-tools',title:'Free Text Tools Online — Word Counter, Case & Slugs | EveryFile',desc:'Free online text tools: word counter with reading time, case converter, duplicate line remover and SEO slug generator. Instant and private.'},
+ utilities:{slug:'utility-tools',title:'Free Utility Tools Online — QR, Password, JSON & More | EveryFile',desc:'Free everyday utilities: password and QR code generators, unit, age and percentage calculators, color picker, JSON formatter, Base64, UUID and hashes.'}
+};
+function toolSlug(t){var s=TOOL_SEO[t.id];return s?s.slug:t.id;}
+function toolPath(t){return '/'+toolSlug(t);}
+function toolBySlug(slug){for(var i=0;i<TOOLS.length;i++)if(toolSlug(TOOLS[i])===slug)return TOOLS[i];return null;}
+function categoryBySlug(slug){for(var k in CATEGORY_SEO)if(CATEGORY_SEO[k].slug===slug)return k;return null;}
+var ON_OFFICIAL_DOMAIN=(function(){try{return /(^|\.)everyfile\.site$/i.test(location.hostname);}catch(e){return false;}})();
+function canonicalFor(path){
+  var clean=(!path||path==='/')?'/':'/'+String(path).replace(/^\/+|\/+$/g,'');
+  return ON_OFFICIAL_DOMAIN?SITE_ORIGIN+clean:clean;
+}
+
+/* ================= blog: foundation posts =================
+   Add a post here and it appears on the home page, at /blog and at
+   /blog/<slug>, with its own title, description, canonical and sitemap entry. */
+var BLOG_POSTS=[
+ {slug:'how-to-compress-images-without-losing-quality',tool:'compress',cat:'Images',date:'2026-12-30',read:4,
+  title:'How to Compress Images Without Losing Quality',
+  desc:'Shrink JPG, PNG and WebP images for websites, email and uploads while keeping them sharp — the quality settings that work, and when to resize instead.',
+  intro:'A photo straight from a phone can be 4–8 MB. Most websites, email forms and upload boxes want far less — and a heavy image also makes pages load slowly. The good news: you can usually cut an image to a fifth of its size and nobody can see the difference. Here is how.',
+  sections:[
+   {h:'Quality 75–85 is the sweet spot',p:'JPEG and WebP compression throws away detail your eyes barely notice. Between quality 75 and 85 the file shrinks a lot while the picture still looks clean. Below 60 you start to see blocky patches around edges and text. Open the Image Compressor, drag the quality slider, and watch the output size and preview update live — stop where the preview still looks sharp.'},
+   {h:'Resize first, then compress',p:'If the image will only ever be shown 1200 pixels wide, sending a 4000-pixel original is wasted bytes. Set a maximum width in the compressor (1200 for web pages, 800 for email) and the file gets smaller again before quality even comes into it. Resizing plus quality 80 often turns a 5 MB photo into under 300 KB.'},
+   {h:'Pick the right format',p:'Photos compress best as JPEG or WebP. Logos, screenshots and anything with sharp text or transparency should stay PNG — or WebP, which handles both. If your PNG photo is huge, converting it to JPEG usually saves more than any quality slider.'},
+   {h:'Your image never leaves your device',p:'Many compressor sites upload your photo to their server and keep it there for hours. EveryFile compresses in your browser, so private photos stay private — and it is fast even on slow internet because there is no upload to wait for.'}]},
+ {slug:'how-to-merge-pdf-files-online-free',tool:'mergepdf',cat:'PDF',date:'2026-12-30',read:3,
+  title:'How to Merge PDF Files Online for Free',
+  desc:'Combine two or more PDFs into one document in the right order — free, with no upload, no sign-up and no page limit. Step by step, plus ordering tips.',
+  intro:'Job applications, visa forms, invoices, scanned chapters — sooner or later someone asks for “one PDF file” and you have five. Merging them takes under a minute, and you do not need to upload private documents to a stranger’s server to do it.',
+  sections:[
+   {h:'The 30-second method',p:'Open Merge PDF, add your files, check they are in the order you want — files merge top to bottom — then tap Merge PDFs. The combined document downloads straight to your device. That is the whole job; there is no account, no watermark and no “2 files free” cap.'},
+   {h:'Get the order right before you merge',p:'Rename files with numbers first (01-cover, 02-cv, 03-certificates) so they sort correctly when you add them, and glance at the list before merging. If one document has pages in the wrong place, split it first and merge the pieces back in the right sequence.'},
+   {h:'Merged file too big to send?',p:'Scanned pages are usually the heavy part. Run the merged PDF through Compress PDF afterwards — it batches files and shrinks scans a lot, which helps when an email or portal has a size limit.'},
+   {h:'Why “no upload” matters for PDFs',p:'PDFs are often the most private files we have: ID scans, bank statements, contracts. A merge tool that runs in your browser never sees them. With EveryFile the files stay on your device from start to finish.'}]},
+ {slug:'heic-to-jpg-iphone-photos',tool:'convert',cat:'Images',date:'2026-12-30',read:3,
+  title:'HEIC to JPG: Open iPhone Photos Anywhere',
+  desc:'iPhone photos are saved as HEIC, which many Windows PCs, websites and forms cannot open. Convert HEIC to JPG, PNG or WebP free, right in your browser.',
+  intro:'You take a photo on your iPhone, send it to a Windows laptop or upload it to a form — and it will not open. The file ends in .heic. Nothing is broken: Apple saves photos in HEIC format to save space, but plenty of software still cannot read it. Converting to JPG fixes it everywhere.',
+  sections:[
+   {h:'Convert in one step',p:'Open the Image Converter and drop in the HEIC photo. EveryFile reads it in your browser and lets you download it as JPG, PNG or WebP. Choose JPG for sharing and forms, PNG if you need perfect quality, WebP for websites.'},
+   {h:'Stop the problem at the source (optional)',p:'On your iPhone, Settings → Camera → Formats → Most Compatible makes the camera save JPG instead of HEIC. The trade-off is bigger files, so many people keep HEIC on the phone and convert only the photos they need to share.'},
+   {h:'Private by default',p:'Family photos are personal. Because conversion happens on your device, the photo is never uploaded to a server — there is no copy sitting on someone else’s computer waiting to be deleted.'}]},
+ {slug:'extract-text-from-scanned-pdf-ocr',tool:'ocr',cat:'PDF',date:'2026-12-30',read:4,
+  title:'How to Extract Text from a Scanned PDF with OCR',
+  desc:'A scanned PDF is just pictures of pages — you cannot copy its text. Free OCR reads English, Urdu and Hindi scans and turns them into editable text or Word.',
+  intro:'You open a PDF, try to select a paragraph, and nothing highlights. That PDF is a scan: each page is a photo, not text. OCR (optical character recognition) reads those page images and gives you real, copyable text back.',
+  sections:[
+   {h:'Run OCR in three steps',p:'Open the OCR tool, choose the scanned PDF (or a photo of a document), pick the document language — English, Urdu or Hindi — and tap Run OCR. Progress shows page by page. When it finishes, copy the text or download it as a .txt or Word .docx file.'},
+   {h:'Sharper scan, better text',p:'OCR accuracy depends on the scan. Straight, well-lit pages at 200–300 DPI read best. EveryFile cleans up contrast automatically before reading, which helps with grey, faded scans — but a blurry photo of a page at an angle will still produce mistakes, so proofread names and numbers.'},
+   {h:'No 15 MB paywall',p:'Several big PDF sites stop free OCR at 15 MB and push Premium. EveryFile has no such cap: files up to your device limit work, and the scan never leaves your device, which matters for ID documents, certificates and legal papers.'},
+   {h:'Text PDF or scanned PDF?',p:'If you can select text in the PDF, you do not need OCR — Extract Text from PDF pulls it out instantly and exactly. OCR is for scans and photos where there is no text layer to extract.'}]}
+];
+function blogBySlug(slug){for(var i=0;i<BLOG_POSTS.length;i++)if(BLOG_POSTS[i].slug===slug)return BLOG_POSTS[i];return null;}
+
+/* Every public route, for the sitemap + future prerendering. */
+function allRoutes(){
+  var routes=[{path:'/',priority:'1.0',changefreq:'weekly'}];
+  for(var k in CATEGORY_SEO)routes.push({path:'/'+CATEGORY_SEO[k].slug,priority:'0.8',changefreq:'weekly'});
+  TOOLS.forEach(function(t){routes.push({path:toolPath(t),priority:t.popular?'0.9':'0.7',changefreq:'monthly'});});
+  routes.push({path:'/blog',priority:'0.8',changefreq:'weekly'});
+  BLOG_POSTS.forEach(function(post){routes.push({path:'/blog/'+post.slug,priority:'0.6',changefreq:'monthly',lastmod:post.date});});
+  return routes;
+}
+function xmlEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function sitemapXML(){
+  var today=new Date().toISOString().slice(0,10);
+  var urls=allRoutes().map(function(r){
+    return '  <url>\n    <loc>'+xmlEsc(SITE_ORIGIN+(r.path==='/'?'/':r.path))+'</loc>\n'
+      +'    <lastmod>'+(r.lastmod||today)+'</lastmod>\n'
+      +'    <changefreq>'+r.changefreq+'</changefreq>\n'
+      +'    <priority>'+r.priority+'</priority>\n  </url>';
+  }).join('\n');
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls+'\n</urlset>\n';
+}
+function robotsTXT(){
+  return 'User-agent: *\nAllow: /\n\nSitemap: '+SITE_ORIGIN+'/sitemap.xml\n';
+}
+function redirectsTXT(){
+  return allRoutes().filter(function(r){return r.path!=='/';})
+    .map(function(r){return r.path+'  /index.html  200';}).join('\n')+'\n';
+}
+window.EveryFileSEO={origin:SITE_ORIGIN,tools:TOOL_SEO,categories:CATEGORY_SEO,blog:BLOG_POSTS,
+  routes:allRoutes,sitemap:sitemapXML,robots:robotsTXT,redirects:redirectsTXT,canonicalFor:canonicalFor};
+
+
 /* ================= languages: English / Urdu / Hindi ================= */
 var LANG=(function(){var l=(navigator.language||'en').toLowerCase();
   return l.indexOf('ur')===0?'ur':l.indexOf('hi')===0?'hi':'en';})();
@@ -1076,6 +1291,9 @@ var UI_I18N={
  cmp6a:['PDF کے اندر متن بدلنا مشکل، محدود یا بند ہوتا ہے۔','PDF के अंदर टेक्स्ट बदलना मुश्किल, सीमित या बंद होता है।'],
  cmp6b:['صفحے پر موجود متن پر کلک کریں، نیا متن لکھیں، ڈاؤن لوڈ کریں۔ بس اتنا ہی کام ہے۔','पेज पर मौजूद टेक्स्ट पर क्लिक करें, नया टेक्स्ट लिखें, डाउनलोड करें। बस इतना ही काम है।'],
  cmp6link:['PDF متن بدلیں ←','PDF टेक्स्ट बदलें →'],
+ blogSection:['رہنمائی اور بلاگ','गाइड और ब्लॉग'],
+ blogAll:['تمام رہنمائیاں دیکھیں ←','सभी गाइड देखें →'],
+ blogFooter:['بلاگ','ब्लॉग'],
  why:['EveryFile کیوں؟','EveryFile क्यों?'],
  why1T:['پہلے پرائیویسی','पहले गोपनीयता'],
  why1P:['آپ کی تصاویر آپ کے آلے سے باہر نہیں جاتیں۔ ہر ٹول براؤزر میں مقامی طور پر چلتا ہے، اس لیے اپ لوڈ، ذخیرہ یا لیک ہونے کو کچھ نہیں۔',
@@ -1218,7 +1436,8 @@ function applyLang(lang){
     b.classList.toggle('on',b.getAttribute('data-lang')===lang);
   });
   applyStaticI18n();
-  if(activeTool)openTool(activeTool);
+  if(activeBlog)openBlog(activeBlog==='list'?'':activeBlog,{push:false});
+  else if(activeTool)openTool(activeTool,{push:false});
   else{renderHome();$('crumbText').textContent=translateString('All tools')+' · '+TOOLS.length+' '+tr3('free tools','مفت ٹولز','मुफ़्त टूल');}
 }
 
@@ -1230,6 +1449,7 @@ var pdfItems = [];           /* [{img,url,name,w,h}] */
 var mergeFiles = [];         /* File objects for Merge PDF */
 var singlePdf = null;        /* {file,bytes,pages} for split/compress/pdf-to-image */
 var activeTool = null;
+var activeBlog = null; /* null | 'list' | post slug */
 var S = {
   compress:{quality:75, format:'image/jpeg', maxWidth:0},
   convert:{format:'image/png', quality:90, bg:'#ffffff'},
@@ -1332,19 +1552,20 @@ function featuredArt(id){
 function renderHome(){
   $('toolCountPill').textContent=TOOLS.length+' '+tr3('tools','ٹولز','टूल');
   $('catGrid').innerHTML=CATEGORIES.map(function(c){
-    return '<button class="catcard" data-catgo="'+c.id+'" type="button" style="background:'+c.bg+'">'
+    return '<a class="catcard" href="/'+CATEGORY_SEO[c.id].slug+'" data-catgo="'+c.id+'" style="background:'+c.bg+'">'
       +'<span class="ccount">'+catCount(c.id)+' '+tr3('tools','ٹولز','टूल')+'</span><h3>'+catName(c)+'</h3><p>'+catBlurb(c)+'</p>'
-      +'<p style="margin-top:12px;font-weight:800">'+tr3('Browse ','دیکھیں ','देखें ')+catName(c)+(LANG==='ur'?' ←':' →')+'</p></button>';
+      +'<p style="margin-top:12px;font-weight:800">'+tr3('Browse ','دیکھیں ','देखें ')+catName(c)+(LANG==='ur'?' ←':' →')+'</p></a>';
   }).join('');
   $('featured').innerHTML = TOOLS.filter(function(t){return t.featured;}).map(function(t){
-    return '<button class="fcard" data-open="'+t.id+'" type="button"><span class="fhead"><span>'+catName(catById(t.cat))+'</span><span>'+tr3('Featured','نمایاں','फ़ीचर्ड')+'</span></span>'
+    return '<a class="fcard" href="'+toolPath(t)+'" data-open="'+t.id+'"><span class="fhead"><span>'+catName(catById(t.cat))+'</span><span>'+tr3('Featured','نمایاں','फ़ीचर्ड')+'</span></span>'
       +'<span class="fart">'+featuredArt(t.id)+'</span><span class="fbody"><h3><span class="ticon">'+icon(t.icon)+'</span>'+toolName(t)+'</h3>'
-      +'<p>'+toolShort(t)+'</p><span class="open">'+tr3('Open →','کھولیں ←','खोलें →')+'</span></span></button>';
+      +'<p>'+toolShort(t)+'</p><span class="open">'+tr3('Open →','کھولیں ←','खोलें →')+'</span></span></a>';
   }).join('');
   $('popular').innerHTML = TOOLS.filter(function(t){return t.popular;}).map(function(t){
-    return '<button class="pcard" data-open="'+t.id+'" type="button"><span class="ticon">'+icon(t.icon)+'</span>'
-      +'<span><h3>'+toolName(t)+'</h3><p>'+toolShort(t)+'</p></span></button>';
+    return '<a class="pcard" href="'+toolPath(t)+'" data-open="'+t.id+'"><span class="ticon">'+icon(t.icon)+'</span>'
+      +'<span><h3>'+toolName(t)+'</h3><p>'+toolShort(t)+'</p></span></a>';
   }).join('');
+  renderBlogCards();
   renderGrid(); renderSide();
   if(LANG!=='en')translateDOM($('homeView'));
 }
@@ -1358,9 +1579,9 @@ function renderGrid(){
   if(sortMode==='az') list = list.slice().sort(function(a,b){return a.name.localeCompare(b.name);});
   $('gridTitle').textContent = catFilter ? catName(catById(catFilter))+' '+tr3('tools','ٹولز','टूल') : tr3('All tools','تمام ٹولز','सभी टूल');
   $('toolGrid').innerHTML = list.length ? list.map(function(t){
-    return '<button class="gcard" data-open="'+t.id+'" type="button"><span class="grow"><span class="ticon">'+icon(t.icon)+'</span>'
+    return '<a class="gcard" href="'+toolPath(t)+'" data-open="'+t.id+'"><span class="grow"><span class="ticon">'+icon(t.icon)+'</span>'
       +(TESTED[t.id]?'<span class="tested-badge">✓ '+tr3('Tested','جانچا گیا','जाँचा गया')+'</span>':'')
-      +'<span class="tag">'+catName(catById(t.cat))+'</span></span><h3>'+toolName(t)+'</h3><p>'+toolShort(t)+'</p></button>';
+      +'<span class="tag">'+catName(catById(t.cat))+'</span></span><h3>'+toolName(t)+'</h3><p>'+toolShort(t)+'</p></a>';
   }).join('') : '<p class="no-results">'+tr3('No tools match','کوئی ٹول نہیں ملا','कोई टूल नहीं मिला')+' “'+esc(filterText)+'”.</p>';
   if(LANG!=='en'&&$('toolGrid'))translateDOM($('toolGrid'));
 }
@@ -1376,7 +1597,7 @@ function renderSide(){
       +'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>'
       +'<div class="side-tools'+(open?' open':'')+'" id="sideTools-'+c.id+'"><div class="side-tools-inner">'
       + tools.map(function(t){
-          return '<button class="side-tool'+(activeTool===t.id?' active':'')+'" data-open="'+t.id+'" type="button">'+toolName(t)+'</button>';
+          return '<a class="side-tool'+(activeTool===t.id?' active':'')+'" href="'+toolPath(t)+'" data-open="'+t.id+'">'+toolName(t)+'</a>';
         }).join('')
       +'</div></div></div>';
   }).join('');
@@ -1395,7 +1616,7 @@ function sideListHTML(ids,emptyEn,emptyUr,emptyHi){
     var t=toolById(id); if(!t)return '';
     var fav=favoriteTools.indexOf(id)>-1;
     return '<div class="side-list-row">'
-      +'<button class="side-tool'+(activeTool===id?' active':'')+'" data-open="'+id+'" type="button">'+toolName(t)+'</button>'
+      +'<a class="side-tool'+(activeTool===id?' active':'')+'" href="'+toolPath(t)+'" data-open="'+id+'">'+toolName(t)+'</a>'
       +'<button class="star-btn" data-fav="'+id+'" type="button" aria-pressed="'+fav+'" aria-label="'
       +(fav?tr3('Remove from favorites','پسندیدہ سے ہٹائیں','पसंदीदा से हटाएँ'):tr3('Add to favorites','پسندیدہ میں شامل کریں','पसंदीदा में जोड़ें'))
       +' — '+toolName(t)+'">'+(fav?'★':'☆')+'</button></div>';
@@ -1446,6 +1667,7 @@ function menuGo(m){
     renderSideLists(); return;
   }
   sideMenuActive=m;
+  activeBlog=null;
   catFilter=''; filterText='';
   $('filterInput').value=''; $('sideSearch').value='';
   document.querySelectorAll('#sortRow .chip').forEach(function(c){
@@ -1457,18 +1679,189 @@ function menuGo(m){
   renderSideLists();
 }
 
-/* ================= navigation ================= */
-function setMeta(desc,title){
-  var m=document.querySelector('meta[name="description"]'); if(m)m.setAttribute('content',desc);
-  var og=document.querySelector('meta[property="og:description"]'); if(og)og.setAttribute('content',desc);
-  var ot=document.querySelector('meta[property="og:title"]'); if(ot&&title)ot.setAttribute('content',title);
+/* ================= navigation + clean-URL router =================
+   Routes: /  ·  /image-compressor (one per tool)  ·  /image-tools (category)
+           /blog  ·  /blog/<post-slug>
+   SITE_BASE is '' path prefix detection: on the live domain the base is '/',
+   inside a preview sub-path the same clean routes hang under that prefix, so
+   links, back/forward and refreshes keep working in both places. */
+function isKnownRouteSegment(seg){
+  return seg==='blog'||!!toolBySlug(seg)||!!categoryBySlug(seg);
 }
-function goHome(){
-  activeTool=null;
-  $('toolView').hidden=true; $('homeView').hidden=false;
-  $('crumbText').textContent=tr3('All tools','تمام ٹولز','सभी टूल')+' · '+TOOLS.length+' '+tr3('free tools','مفت ٹولز','मुफ़्त टूल');
-  document.title='EveryFile — Free Image, PDF, Text & Utility Tools Online';
-  setMeta('EveryFile — free online tools for images, PDFs, text and everyday utilities. Everything runs in your browser — your files never leave your device.','EveryFile — Free Image, PDF, Text & Utility Tools');
+var SITE_BASE=(function(){
+  try{
+    var seg=decodeURIComponent(location.pathname||'/').split('/').filter(Boolean);
+    var last=seg[seg.length-1]||'';
+    if(last==='index.html')seg.pop();
+    else if(seg.length>=2&&seg[seg.length-2]==='blog')seg=seg.slice(0,-2);
+    else if(isKnownRouteSegment(last))seg.pop();
+    return '/'+(seg.length?seg.join('/')+'/':'');
+  }catch(e){return '/';}
+})();
+var currentRoute='__none__';
+function navigate(path,replace){
+  var clean=String(path||'').replace(/^\/+|\/+$/g,'');
+  if(clean===currentRoute&&!replace)return;
+  currentRoute=clean;
+  try{
+    var url=SITE_BASE+clean;
+    if(replace)history.replaceState({route:clean},'',url);
+    else history.pushState({route:clean},'',url);
+  }catch(e){/* sandboxed preview: view still changes, URL just stays */}
+}
+function routeFromLocation(){
+  var path='';
+  try{path=decodeURIComponent(location.pathname||'/');}catch(e){path='/';}
+  if(path.indexOf(SITE_BASE)===0)path=path.slice(SITE_BASE.length);
+  path=path.replace(/^\/+|\/+$/g,'');
+  if(path==='index.html')path='';
+  if(path)return path;
+  /* legacy links: #compress, #/image-compressor, #blog/<slug>, ?tool=compress */
+  var hash=(location.hash||'').replace(/^#\/?/,'').replace(/\/+$/,'');
+  if(hash){
+    if(toolById(hash))return toolSlug(toolById(hash));
+    if(hash.indexOf('tool=')===0){var ht=toolById(hash.slice(5));if(ht)return toolSlug(ht);}
+    return hash;
+  }
+  try{
+    var q=new URLSearchParams(location.search);
+    var qt=q.get('tool');
+    if(qt){var t=toolById(qt)||toolBySlug(qt);if(t)return toolSlug(t);}
+    var term=q.get('q');
+    if(term)return '?q='+term;
+  }catch(e){}
+  return '';
+}
+function applyRoute(route){
+  route=String(route||'').replace(/^\/+|\/+$/g,'');
+  currentRoute=route;
+  if(route.indexOf('?q=')===0){
+    goHome({push:false});
+    setFilter(route.slice(3));
+    return;
+  }
+  if(!route){catFilter='';goHome({push:false});renderGrid();return;}
+  if(route==='blog'){openBlog('',{push:false});return;}
+  if(route.indexOf('blog/')===0&&blogBySlug(route.slice(5))){
+    openBlog(route.slice(5),{push:false});return;
+  }
+  var t=toolBySlug(route);
+  if(t){openTool(t.id,{push:false});return;}
+  var cat=categoryBySlug(route);
+  if(cat){setCategory(cat,{push:false,scroll:false});return;}
+  /* unknown clean URL: land on home, keep the URL honest */
+  catFilter='';goHome({push:false});renderGrid();
+  navigate('',true);
+}
+window.addEventListener('popstate',function(){var _initialRoute=routeFromLocation();
+applyRoute(_initialRoute);
+if(_initialRoute.indexOf('?')!==0)navigate(_initialRoute,true); /* legacy #hash -> clean URL */});
+
+/* One setter for title + description + canonical + Open Graph + Twitter. */
+function setSEO(o){
+  document.title=o.title;
+  var canonical=canonicalFor(o.path||'/');
+  function set(sel,attr,val){var el=document.querySelector(sel);if(el)el.setAttribute(attr,val);}
+  set('meta[name="description"]','content',o.desc);
+  set('#canonicalLink','href',canonical);
+  set('meta[property="og:title"]','content',o.title);
+  set('meta[property="og:description"]','content',o.desc);
+  set('#ogUrl','content',canonical);
+  set('meta[property="og:type"]','content',o.type||'website');
+  set('meta[name="twitter:title"]','content',o.title);
+  set('meta[name="twitter:description"]','content',o.desc);
+  if(o.jsonld){var ld=$('ldJson');if(ld)ld.textContent=JSON.stringify(o.jsonld);}
+}
+var HOME_SEO={path:'/',title:'EveryFile — Free Image, PDF, Text & Utility Tools Online',
+  desc:'EveryFile — 44 free online tools for images, PDFs, text and everyday utilities in English, Urdu and Hindi. No uploads, no ads, no Premium paywall — everything runs in your browser.'};
+function homeJsonLd(){
+  return {'@context':'https://schema.org','@graph':[
+    {'@type':'WebSite',name:'EveryFile',url:canonicalFor('/'),description:HOME_SEO.desc,
+     potentialAction:{'@type':'SearchAction',target:canonicalFor('/')+'?q={search_term_string}',
+       'query-input':'required name=search_term_string'}},
+    {'@type':'ItemList',name:'EveryFile free tools',
+     itemListElement:TOOLS.map(function(t,i){return{'@type':'ListItem',position:i+1,
+       name:t.name,url:canonicalFor(toolPath(t))};})}
+  ]};
+}
+function goHome(opts){
+  var push=!opts||opts.push!==false;
+  activeTool=null; activeBlog=null;
+  $('toolView').hidden=true; $('blogView').hidden=true; $('homeView').hidden=false;
+  $('crumbText').textContent=tr3('All tools','تمام ٹولز','सभी टूल')+' · '+TOOLS.length+' '+tr3('free tools','مفت ٹولز','مुफ़्त टूल');
+  var seo=HOME_SEO;
+  if(catFilter&&CATEGORY_SEO[catFilter]){
+    var c=CATEGORY_SEO[catFilter];
+    seo={path:'/'+c.slug,title:c.title,desc:c.desc};
+  }
+  setSEO({path:seo.path,title:seo.title,desc:seo.desc,jsonld:homeJsonLd()});
+  if(push)navigate(catFilter&&CATEGORY_SEO[catFilter]?CATEGORY_SEO[catFilter].slug:'');
+  renderSide(); window.scrollTo({top:0});
+}
+
+/* ================= blog views ================= */
+function blogCardHTML(post){
+  return '<a class="bcard" href="/blog/'+post.slug+'" data-blog-post="'+post.slug+'">'
+    +'<span class="bmeta">'+esc(post.cat)+' · '+post.read+' min read</span>'
+    +'<h3>'+esc(post.title)+'</h3><p>'+esc(post.desc)+'</p>'
+    +'<span class="open">'+tr3('Read guide →','رہنمائی پڑھیں ←','गाइड पढ़ें →')+'</span></a>';
+}
+function renderBlogCards(){
+  var g=$('blogGrid'); if(!g)return;
+  g.innerHTML=BLOG_POSTS.slice(0,4).map(blogCardHTML).join('');
+}
+function openBlog(slug,opts){
+  var push=!opts||opts.push!==false;
+  var post=slug?blogBySlug(slug):null;
+  activeTool=null; activeBlog=post?post.slug:'list';
+  $('homeView').hidden=true; $('toolView').hidden=true; $('blogView').hidden=false;
+  var box=$('blogContent');
+  if(!post){
+    $('crumbText').textContent=tr3('Blog','بلاگ','ब्लॉग');
+    box.innerHTML='<section class="blog-hero"><button class="back-btn" type="button" data-go-home>'
+      +tr3('← All tools','← تمام ٹولز','← सभी टूल')+'</button>'
+      +'<h1>'+tr3('Guides & blog','رہنمائی اور بلاگ','गाइड और ब्लॉग')+'</h1>'
+      +'<p>'+tr3('Short, practical guides to getting everyday file jobs done — compressing images, merging PDFs, reading scanned documents and more. Every guide links to the free tool that does the job, right in your browser.',
+                 'روزمرہ فائل کاموں کی مختصر عملی رہنمائیاں — ہر رہنمائی اس مفت ٹول سے جڑی ہے جو کام آپ کے براؤزر میں کرتا ہے۔',
+                 'रोज़ के फ़ाइल कामों की छोटी व्यावहारिक गाइड — हर गाइड उस मुफ़्त टूल से जुड़ी है जो काम आपके ब्राउज़र में करता है।')+'</p></section>'
+      +'<div class="blog-list">'+BLOG_POSTS.map(blogCardHTML).join('')+'</div>';
+    setSEO({path:'/blog',title:'EveryFile Blog — Image, PDF & File Guides',
+      desc:'Practical guides to compressing images, merging PDFs, converting HEIC photos and extracting text from scanned PDFs with free OCR — no uploads, no paywalls.',
+      jsonld:{'@context':'https://schema.org','@type':'Blog',name:'EveryFile Blog',
+        url:canonicalFor('/blog'),
+        blogPost:BLOG_POSTS.map(function(p){return{'@type':'BlogPosting',headline:p.title,
+          url:canonicalFor('/blog/'+p.slug),datePublished:p.date};})}});
+    if(push)navigate('blog');
+  }else{
+    var t=toolById(post.tool);
+    $('crumbText').textContent=tr3('Blog','بلاگ','ब्लॉग')+' · '+post.cat;
+    box.innerHTML='<section class="blog-hero"><button class="back-btn" type="button" data-blog>'
+      +tr3('← All guides','← تمام رہنمائیاں','← सभी गाइड')+'</button>'
+      +'<h1>'+esc(post.title)+'</h1><p>'+esc(post.desc)+'</p></section>'
+      +'<article class="article"><p class="lead">'+esc(post.intro)+'</p>'
+      +post.sections.map(function(sec){
+          return '<h2>'+esc(sec.h)+'</h2><p>'+esc(sec.p)+'</p>';
+        }).join('')
+      +(t?'<div class="article-cta"><b>'+esc(t.name)+' — free, no upload</b>'
+          +'<a class="btn" href="'+toolPath(t)+'" data-open="'+t.id+'">'
+          +tr3('Open the tool →','ٹول کھولیں ←','टूल खोलें →')+'</a></div>':'')
+      +'</article>'
+      +'<h2 class="section">'+tr3('More guides','مزید رہنمائیاں','और गाइड')+'</h2>'
+      +'<div class="blog-list">'+BLOG_POSTS.filter(function(p){return p.slug!==post.slug;})
+          .slice(0,2).map(blogCardHTML).join('')+'</div>';
+    setSEO({path:'/blog/'+post.slug,title:post.title+' | EveryFile Blog',desc:post.desc,type:'article',
+      jsonld:{'@context':'https://schema.org','@graph':[
+        {'@type':'BlogPosting',headline:post.title,description:post.desc,
+         datePublished:post.date,url:canonicalFor('/blog/'+post.slug),
+         author:{'@type':'Organization',name:'EveryFile'},
+         publisher:{'@type':'Organization',name:'EveryFile'}},
+        {'@type':'BreadcrumbList',itemListElement:[
+          {'@type':'ListItem',position:1,name:'EveryFile',url:canonicalFor('/')},
+          {'@type':'ListItem',position:2,name:'Blog',url:canonicalFor('/blog')},
+          {'@type':'ListItem',position:3,name:post.title,url:canonicalFor('/blog/'+post.slug)}]}
+      ]}});
+    if(push)navigate('blog/'+post.slug);
+  }
   renderSide(); window.scrollTo({top:0});
 }
 var TESTED={};
@@ -1521,19 +1914,19 @@ function privacyHTML(t){
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
     +'<div><b>Private by design</b><p>'+what+'</p></div>';
 }
-function openTool(id){
+function openTool(id,opts){
   var t=toolById(id); if(!t)return;
-  activeTool=id; openCats[t.cat]=true;
+  var push=!opts||opts.push!==false;
+  activeTool=id; activeBlog=null; openCats[t.cat]=true;
   recentTools=[id].concat(recentTools.filter(function(x){return x!==id;})).slice(0,8);
-  $('homeView').hidden=true; $('toolView').hidden=false;
+  $('homeView').hidden=true; $('blogView').hidden=true; $('toolView').hidden=false;
   var th=$('toolHero'), tc=catById(t.cat);
   th.style.setProperty('--tool-bg',tc.bg);
   th.style.setProperty('--tool-border',tc.color);
   $('toolTitle').textContent=toolName(t);
   $('toolDesc').textContent=toolDesc(t);
   $('crumbText').textContent=catName(catById(t.cat))+' · '+toolName(t);
-  document.title=t.name+' Online Free — EveryFile';
-  setMeta(t.desc+' Free on EveryFile, no sign-up, files stay on your device.',t.name+' Online Free — EveryFile');
+  var seo=TOOL_SEO[t.id]||{title:t.name+' Online Free — EveryFile',desc:t.desc};
   $('howTitle').textContent=LANG==='en'?'How to use the '+t.name:tr3('',toolName(t)+' کیسے استعمال کریں',toolName(t)+' कैसे इस्तेमाल करें');
   $('howSteps').innerHTML=(LANG==='en'?t.steps:genericSteps(t)).map(function(s){return '<li>'+esc(s)+'</li>';}).join('');
   $('faqTitle').textContent=toolName(t)+' — FAQ';
@@ -1542,23 +1935,37 @@ function openTool(id){
     return '<details'+(i===0?' open':'')+'><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>';
   }).join('');
   $('privacyNote').innerHTML=privacyHTML(t);
-  var ld=document.querySelector('script[type="application/ld+json"]');
-  if(ld)ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':[
-    {'@type':'WebApplication',name:t.name+' — EveryFile',applicationCategory:'UtilitiesApplication',
-     operatingSystem:'Any',description:t.desc,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}},
+  setSEO({path:toolPath(t),title:seo.title,desc:seo.desc,
+    jsonld:{'@context':'https://schema.org','@graph':[
+    {'@type':'WebApplication',name:t.name+' — EveryFile',url:canonicalFor(toolPath(t)),
+     applicationCategory:'UtilitiesApplication',operatingSystem:'Any',description:seo.desc,
+     offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}},
     {'@type':'FAQPage',mainEntity:faqs.map(function(f){
-      return{'@type':'Question',name:f[0],acceptedAnswer:{'@type':'Answer',text:f[1]}};})}
-  ]});
+      return{'@type':'Question',name:f[0],acceptedAnswer:{'@type':'Answer',text:f[1]}};})},
+    {'@type':'BreadcrumbList',itemListElement:[
+      {'@type':'ListItem',position:1,name:'EveryFile',url:canonicalFor('/')},
+      {'@type':'ListItem',position:2,name:catById(t.cat).name+' tools',
+       url:canonicalFor('/'+CATEGORY_SEO[t.cat].slug)},
+      {'@type':'ListItem',position:3,name:t.name,url:canonicalFor(toolPath(t))}]}
+  ]}});
+  if(push)navigate(toolSlug(t));
   $('moreTools').innerHTML=TOOLS.filter(function(x){return x.id!==id;})
     .sort(function(a,b){return (b.cat===t.cat)-(a.cat===t.cat);}).slice(0,4).map(function(x){
-    return '<button class="pcard" data-open="'+x.id+'" type="button"><span class="ticon">'+icon(x.icon)+'</span>'
-      +'<span><h3>'+toolName(x)+'</h3><p>'+toolShort(x)+'</p></span></button>';
+    return '<a class="pcard" href="'+toolPath(x)+'" data-open="'+x.id+'"><span class="ticon">'+icon(x.icon)+'</span>'
+      +'<span><h3>'+toolName(x)+'</h3><p>'+toolShort(x)+'</p></span></a>';
   }).join('');
   renderSide(); buildTool();
   if(LANG!=='en')translateDOM($('toolView'));
   window.scrollTo({top:0});
 }
 document.addEventListener('click',function(e){
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return; /* let real links open in new tabs */
+  var bp=e.target.closest('[data-blog-post]');
+  if(bp){e.preventDefault();closeSide();openBlog(bp.getAttribute('data-blog-post'));return;}
+  var bl=e.target.closest('[data-blog]');
+  if(bl){e.preventDefault();closeSide();openBlog('');return;}
+  var gh=e.target.closest('[data-go-home]');
+  if(gh){e.preventDefault();closeSide();catFilter='';goHome();renderGrid();return;}
   var fv=e.target.closest('[data-fav]');
   if(fv){toggleFavorite(fv.getAttribute('data-fav'));return;}
   var mn=e.target.closest('[data-menu]');
@@ -1567,18 +1974,29 @@ document.addEventListener('click',function(e){
   var tg=e.target.closest('[data-cattoggle]');
   if(tg){toggleSideCat(tg.getAttribute('data-cattoggle'));return;}
   var cg=e.target.closest('[data-catgo]');
-  if(cg){setCategory(cg.getAttribute('data-catgo'));return;}
+  if(cg){e.preventDefault();setCategory(cg.getAttribute('data-catgo'));return;}
   var b=e.target.closest('[data-open]');
-  if(b){closeSide();openTool(b.getAttribute('data-open'));}
+  if(b){e.preventDefault();closeSide();openTool(b.getAttribute('data-open'));}
 });
-function setCategory(cat){
+function setCategory(cat,opts){
+  var push=!opts||opts.push!==false;
   catFilter=cat; sortMode='recommended';
   if(cat)openCats[cat]=true;
   document.querySelectorAll('#sortRow .chip').forEach(function(c){
     c.classList.toggle('on',c.getAttribute('data-cat')===cat);
   });
-  if(activeTool)goHome(); else {renderGrid();renderSide();}
-  var g=$('gridTitle'); if(g)g.scrollIntoView({behavior:'smooth',block:'start'});
+  if(activeTool||activeBlog)goHome({push:false});
+  else{
+    var seo=cat&&CATEGORY_SEO[cat]
+      ? {path:'/'+CATEGORY_SEO[cat].slug,title:CATEGORY_SEO[cat].title,desc:CATEGORY_SEO[cat].desc}
+      : HOME_SEO;
+    setSEO({path:seo.path,title:seo.title,desc:seo.desc,jsonld:homeJsonLd()});
+    renderGrid();renderSide();
+  }
+  if(push)navigate(cat&&CATEGORY_SEO[cat]?CATEGORY_SEO[cat].slug:'');
+  if(!opts||opts.scroll!==false){
+    var g=$('gridTitle'); if(g)g.scrollIntoView({behavior:'smooth',block:'start'});
+  }
 }
 $('backBtn').addEventListener('click',goHome);
 $('favBtn').addEventListener('click',function(){if(activeTool)toggleFavorite(activeTool);});
@@ -1589,10 +2007,10 @@ function closeSide(){document.body.classList.remove('side-open');var b=$('menuBt
 $('menuBtn').addEventListener('click',openSide);
 $('sideClose').addEventListener('click',closeSide);
 $('sideOverlay').addEventListener('click',closeSide);
-['logoHome','logoHomeM'].forEach(function(id){$(id).addEventListener('click',function(e){e.preventDefault();closeSide();goHome();});});
+['logoHome','logoHomeM'].forEach(function(id){$(id).addEventListener('click',function(e){e.preventDefault();closeSide();catFilter='';goHome();renderGrid();});});
 function setFilter(v){filterText=v;$('filterInput').value=v;$('sideSearch').value=v;renderGrid();}
 $('filterInput').addEventListener('input',function(){setFilter(this.value);});
-$('sideSearch').addEventListener('input',function(){setFilter(this.value);if(activeTool)goHome();});
+$('sideSearch').addEventListener('input',function(){setFilter(this.value);if(activeTool||activeBlog)goHome();});
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){closeSide();return;}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();
@@ -5178,6 +5596,9 @@ $('runTestsBtn').addEventListener('click',function(){runToolTests(true);});
 renderHome();
 applyStaticI18n();
 if(LANG!=='en')applyLang(LANG);
+var _initialRoute=routeFromLocation();
+applyRoute(_initialRoute);
+if(_initialRoute.indexOf('?')!==0)navigate(_initialRoute,true); /* legacy #hash -> clean URL */
 var _hs=$('healthSummary');
 if(_hs)_hs.textContent=tr3('Automatic check runs in a moment — or tap Run for the full check including OCR / HEIC libraries.',
   'خودکار جانچ کچھ دیر میں چلے گی — یا OCR / HEIC لائبریریوں سمیت مکمل جانچ کے لیے بٹن دبائیں۔',

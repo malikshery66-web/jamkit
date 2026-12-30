@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jamkit-5xw.pages.dev/sitemap.xml
