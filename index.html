@@ -1,0 +1,2963 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="JamKit — free online tools for images, PDFs, text and everyday utilities. Compress, convert, merge, split, count words, generate passwords and QR codes. Everything runs in your browser — your files never leave your device.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JamKit">
+<meta property="og:title" content="JamKit — Free Image, PDF, Text &amp; Utility Tools">
+<meta property="og:description" content="39 free browser tools: image compressor, PDF merge &amp; split, word counter, password and QR generators. No sign-up, no uploads.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="JamKit — Free Online Tools">
+<meta name="twitter:description" content="Free image, PDF, text and utility tools that run entirely in your browser.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"JamKit","description":"Free online image, PDF, text and utility tools that run in your browser.","potentialAction":{"@type":"SearchAction","target":"?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<link rel="icon" href="data:,">
+<title>JamKit — Free Image, PDF, Text &amp; Utility Tools Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --bg:#f6f3ec; --panel:#fffdf8; --ink:#1c1a17; --muted:#6f6a5f; --line:#e5e0d2;
+  --lav:#dfe3fb; --lav2:#aab4f5; --lav-ink:#3d47a8; --green:#bfe8cf; --green-ink:#14532d;
+  --yellow:#ffe08a; --radius:16px; --shadow:0 1px 2px rgba(28,26,23,.05),0 8px 24px -18px rgba(28,26,23,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lav2);outline-offset:2px;border-radius:6px}
+
+/* ---------- sidebar ---------- */
+.sidebar{position:fixed;inset:0 auto 0 0;width:252px;background:#efe9db;border-right:1px solid var(--line);
+  padding:18px 14px;display:flex;flex-direction:column;gap:4px;overflow-y:auto;z-index:20}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.04em;font-size:19px;padding:2px 6px 14px;text-decoration:none}
+.logo .mark{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:22px;height:22px}
+.logo .mark i{border-radius:4px}
+.logo .mark i:nth-child(1){background:#f26d6d}.logo .mark i:nth-child(2){background:#f5c04e}
+.logo .mark i:nth-child(3){background:#57b368}.logo .mark i:nth-child(4){background:#5b7ef0}
+.side-search{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:12px}
+.side-search input{border:0;background:none;outline:none;width:100%;font-size:14px;min-height:24px}
+.side-search kbd{font-size:10px;background:#f0ebdd;border:1px solid var(--line);border-radius:4px;padding:2px 5px;color:var(--muted);white-space:nowrap}
+.side-label{font-size:12px;color:var(--muted);font-weight:600;margin:14px 8px 6px}
+.side-cat{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:var(--lav2);border:0;border-radius:10px;
+  padding:10px 12px;font-weight:700;font-size:15px;min-height:42px}
+.side-cat .count{margin-left:auto;font-size:13px;font-weight:600}
+.side-tool{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:none;border:0;border-radius:9px;
+  padding:8px 12px 8px 38px;font-size:14px;font-weight:600;color:#3a372f;min-height:38px}
+.side-tool:hover{background:#e7e0cd}
+.side-tool.active{background:#fff;box-shadow:var(--shadow)}
+.side-foot{margin-top:auto;padding-top:16px}
+.side-note{background:var(--yellow);border:1px solid #ecd27a;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:700;line-height:1.45}
+.side-note span{display:block;font-weight:500;color:#5c4d12;margin-top:2px}
+
+/* ---------- main ---------- */
+.main{margin-left:252px;min-height:100vh}
+.topbar{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:14px;padding:12px 28px;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.crumb{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--muted)}
+.crumb button{background:none;border:0;font-weight:700;padding:6px 4px;min-height:36px}
+.crumb .sep{width:1px;height:18px;background:var(--line)}
+.local-badge{margin-left:auto;display:inline-flex;align-items:center;gap:7px;background:var(--green);color:var(--green-ink);
+  border:1px solid #9fd8b4;border-radius:9px;padding:7px 13px;font-size:13.5px;font-weight:700}
+.local-badge i{width:8px;height:8px;border-radius:50%;background:#22a35a}
+.wrap{max-width:1180px;margin:0 auto;padding:34px 28px 70px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--lav);border-radius:20px;padding:44px 46px 40px}
+.hero .cat{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:#4a4a55}
+.hero .cat b{background:#fff;border:1px solid #c9cdf2;border-radius:6px;padding:2px 7px;font-size:12px}
+.hero h1{font-size:clamp(44px,6vw,72px);line-height:1.02;letter-spacing:-.03em;margin:14px 0 12px;font-weight:800}
+.hero p{font-size:clamp(16px,2vw,20px);margin:0;color:#33333d;max-width:560px;line-height:1.5}
+.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:26px;font-size:14px;font-weight:600}
+.hero-meta .pill{background:var(--ink);color:#fff;border-radius:8px;padding:7px 13px}
+.hero-meta .dot{display:inline-flex;align-items:center;gap:8px}
+.hero-meta .dot i{width:9px;height:9px;border-radius:50%;background:#4cc38a}
+.hero-art{position:absolute;right:-30px;bottom:-46px;width:300px;height:300px;opacity:.16;pointer-events:none}
+
+h2.section{font-size:27px;letter-spacing:-.02em;margin:44px 0 18px;display:flex;align-items:center;gap:18px}
+h2.section::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* featured */
+.featured{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:left;
+  padding:0;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.fcard:hover{transform:translateY(-3px);border-color:#cfc7ae}
+.fcard .fhead{display:flex;justify-content:space-between;padding:12px 16px;font-size:12.5px;color:var(--muted);font-weight:600}
+.fcard .fart{height:150px;background:repeating-linear-gradient(45deg,#e8ebfd 0 10px,#eef0fe 10px 20px);
+  display:flex;align-items:center;justify-content:center;padding:16px}
+.fcard .fbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.fcard h3{margin:0;font-size:20px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.fcard p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5;flex:1}
+.fcard .open{align-self:flex-end;font-weight:700;font-size:14.5px}
+.ticon{width:38px;height:38px;flex:none;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--lav2);border-radius:10px;color:#232a6e}
+.ticon svg{width:20px;height:20px}
+
+/* popular + grid */
+.popular{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pcard{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:15px;text-align:left;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.pcard:hover{transform:translateY(-2px);border-color:#cfc7ae}
+.pcard h3{margin:1px 0 4px;font-size:15.5px}
+.pcard p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+.grid-head{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:44px 0 6px}
+.grid-head h2{font-size:27px;letter-spacing:-.02em;margin:0}
+.filter{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);
+  border-radius:11px;padding:9px 13px;min-width:min(320px,100%)}
+.filter input{border:0;background:none;outline:none;width:100%;font-size:14.5px;min-height:24px}
+.sortrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 18px;font-size:14px;color:var(--muted)}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;min-height:38px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:left;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px;transition:transform .15s,border-color .15s;min-height:168px}
+.gcard:hover{transform:translateY(-3px);border-color:#cfc7ae}
+.gcard .grow{display:flex;justify-content:space-between;align-items:flex-start}
+.gcard .tag{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-weight:600}
+.gcard h3{margin:4px 0 0;font-size:17.5px;letter-spacing:-.01em}
+.gcard p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.no-results{grid-column:1/-1;text-align:center;color:var(--muted);padding:44px 0;font-size:16px}
+
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.why article{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.why h3{margin:0 0 8px;font-size:17px}
+.why p{margin:0;color:var(--muted);line-height:1.6;font-size:14.5px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding-top:22px;color:var(--muted);font-size:13.5px;
+  display:flex;flex-wrap:wrap;gap:10px 26px}
+
+/* ---------- tool view ---------- */
+.tool-hero{background:var(--lav);border-radius:20px;padding:34px 40px;position:relative;overflow:hidden}
+.tool-hero h1{font-size:clamp(34px,4.6vw,52px);letter-spacing:-.03em;margin:10px 0 8px;line-height:1.05}
+.tool-hero p{margin:0;font-size:17px;color:#33333d;max-width:620px;line-height:1.55}
+.back-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #c9cdf2;border-radius:9px;
+  padding:8px 14px;font-weight:700;font-size:14px;min-height:40px}
+.workbench{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;margin-top:20px;align-items:start}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-height:420px}
+.dropzone{border:2px dashed #c4bda4;border-radius:14px;padding:52px 24px;text-align:center;background:#fbf8ef;transition:border-color .15s,background .15s}
+.dropzone.drag{border-color:var(--lav-ink);background:#eef0fe}
+.dropzone .dz-icon{width:64px;height:64px;margin:0 auto 16px;background:var(--lav);border-radius:16px;display:flex;align-items:center;justify-content:center;color:var(--lav-ink)}
+.dropzone .dz-icon svg{width:30px;height:30px}
+.dropzone h3{margin:0 0 6px;font-size:20px}
+.dropzone p{margin:0 0 20px;color:var(--muted);font-size:14.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:11px;border:1px solid var(--ink);
+  background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:12px 22px;min-height:48px;text-decoration:none}
+.btn:hover{background:#33302a}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:#bdb49a;background:#fbf8ef}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.wide{width:100%}
+.btn svg{width:18px;height:18px;flex:none}
+.filebar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:16px;font-size:13.5px;color:var(--muted)}
+.filebar b{color:var(--ink);font-size:14.5px;word-break:break-all}
+.filebar .spacer{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.small-btn{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 14px;font-weight:700;font-size:13.5px;min-height:38px}
+.small-btn:hover{border-color:#bdb49a}
+.preview-box{background:repeating-conic-gradient(#e9e4d4 0% 25%,#f7f3e8 0% 50%) 0 0/22px 22px;border:1px solid var(--line);
+  border-radius:12px;display:flex;align-items:center;justify-content:center;padding:14px;min-height:300px}
+.preview-box canvas,.preview-box img{max-width:100%;max-height:560px;width:auto;height:auto;border-radius:6px;box-shadow:0 10px 30px -14px rgba(0,0,0,.4)}
+.outbar{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px;color:var(--muted)}
+.outbar b{color:var(--ink)}
+.outbar .saved{color:#157347;font-weight:800}
+
+.controls{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);
+  position:sticky;top:76px;display:flex;flex-direction:column;gap:18px}
+.controls h3{margin:0;font-size:16px;letter-spacing:-.01em}
+.ctrl label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-bottom:8px}
+.ctrl label output{color:var(--lav-ink);font-weight:800}
+.ctrl input[type=range]{width:100%;accent-color:var(--lav-ink);height:36px;margin:0}
+.ctrl input[type=text],.ctrl input[type=number],.ctrl select{width:100%;border:1px solid var(--line);border-radius:10px;
+  padding:11px 12px;background:#fff;font-size:15px;min-height:46px}
+.ctrl input[type=color]{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:4px;cursor:pointer}
+.seg{display:flex;flex-wrap:wrap;gap:7px}
+.seg button{flex:1 1 auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+  font-weight:700;font-size:14px;min-height:44px;white-space:nowrap}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:13px;color:var(--muted);line-height:1.55;margin:0}
+.checkline{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;min-height:40px;cursor:pointer}
+.checkline input{width:20px;height:20px;accent-color:var(--lav-ink)}
+.posgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.posgrid button{height:44px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.posgrid button.on{background:var(--lav2);border-color:var(--lav-ink)}
+
+/* crop */
+.crop-wrap{position:relative;display:inline-block;max-width:100%;line-height:0;touch-action:none;user-select:none}
+.crop-wrap img{max-width:100%;max-height:560px;border-radius:6px}
+.crop-box{position:absolute;border:2px solid #fff;outline:1px solid rgba(0,0,0,.55);box-shadow:0 0 0 9999px rgba(20,18,14,.55);cursor:move}
+.crop-box::before,.crop-box::after{content:"";position:absolute;background:rgba(255,255,255,.55)}
+.crop-box::before{left:33.33%;right:33.33%;top:0;bottom:0;border-left:1px solid rgba(255,255,255,.55);border-right:1px solid rgba(255,255,255,.55);background:none}
+.crop-box::after{top:33.33%;bottom:33.33%;left:0;right:0;border-top:1px solid rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.55);background:none}
+.crop-handle{position:absolute;width:26px;height:26px;background:#fff;border:2px solid var(--lav-ink);border-radius:50%;z-index:2}
+.crop-handle[data-h=nw]{left:-14px;top:-14px;cursor:nwse-resize}
+.crop-handle[data-h=ne]{right:-14px;top:-14px;cursor:nesw-resize}
+.crop-handle[data-h=sw]{left:-14px;bottom:-14px;cursor:nesw-resize}
+.crop-handle[data-h=se]{right:-14px;bottom:-14px;cursor:nwse-resize}
+
+/* palette + pdf */
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.swatch{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;text-align:left;padding:0;min-height:44px}
+.swatch i{display:block;height:64px}
+.swatch span{display:block;padding:9px 11px;font-size:13px;font-weight:700}
+.swatch small{display:block;padding:0 11px 9px;color:var(--muted);font-size:12px}
+.pdf-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin-top:6px}
+.pdf-item{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.pdf-item img{width:100%;height:110px;object-fit:cover;display:block}
+.pdf-item .pi-foot{display:flex;align-items:center;gap:6px;padding:8px;font-size:12px;color:var(--muted)}
+.pdf-item .pi-foot b{color:var(--ink)}
+.pdf-item button{margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:7px;width:36px;height:36px;font-weight:800}
+
+.howto{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px}
+.howto h2{margin:0 0 14px;font-size:21px;letter-spacing:-.01em}
+.howto ol{margin:0;padding-left:22px;color:#454138;line-height:1.75;font-size:15px}
+.more-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);background:var(--ink);color:#fff;border-radius:12px;padding:13px 20px;font-weight:700;
+  font-size:14.5px;z-index:50;transition:transform .25s;box-shadow:0 16px 40px -12px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+[hidden]{display:none!important}
+
+/* mobile */
+.mobile-bar{display:none}
+@media(max-width:1080px){.grid,.popular,.more-tools{grid-template-columns:repeat(2,1fr)}.featured{grid-template-columns:1fr 1fr}}
+@media(max-width:920px){
+  .sidebar{display:none}.main{margin-left:0}
+  .mobile-bar{display:flex;align-items:center;gap:10px}
+  .mobile-bar .logo{padding:0;font-size:17px}
+  .topbar{padding:10px 16px}
+  .crumb .crumb-text{display:none}
+  .wrap{padding:20px 16px 60px}
+  .hero{padding:30px 24px}.hero-art{width:190px;height:190px;right:-50px;bottom:-60px}
+  .workbench{grid-template-columns:1fr}
+  .controls{position:static}
+  .tool-hero{padding:26px 22px}
+  .why{grid-template-columns:1fr}
+  .stage{padding:14px;min-height:0}
+}
+@media(max-width:560px){
+  .featured,.grid,.popular,.more-tools{grid-template-columns:1fr}
+  .swatches{grid-template-columns:repeat(2,1fr)}
+  .filter{min-width:100%}
+  .local-badge{padding:6px 10px;font-size:12.5px}
+}
+.side-cat{margin-top:6px}
+.side-cat.plain{background:transparent}
+.side-cat.plain:hover{background:#e7e0cd}
+.side-cat .cdot{width:10px;height:10px;border-radius:3px;flex:none}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.catcard{border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:left;box-shadow:var(--shadow);transition:transform .15s}
+.catcard:hover{transform:translateY(-3px)}
+.catcard h3{margin:10px 0 6px;font-size:19px}
+.catcard p{margin:0;color:#454138;font-size:14px;line-height:1.5}
+.catcard .ccount{font-weight:800;font-size:13px}
+textarea.big{width:100%;min-height:260px;border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;font-size:16px;line-height:1.6;resize:vertical}
+textarea.big:focus{outline:3px solid var(--lav2);outline-offset:1px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.stat{background:#fbf8ef;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:700}
+.result-box{background:#fbf8ef;border:1px solid var(--line);border-radius:12px;padding:18px;word-break:break-all}
+.result-box .big-out{font-size:clamp(20px,3vw,30px);font-weight:800;letter-spacing:.01em;line-height:1.35}
+.meter{height:10px;background:#e9e4d4;border-radius:99px;overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;background:#e05252;border-radius:99px;transition:width .2s,background .2s}
+.file-list{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.file-row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.file-row b{word-break:break-all}
+.file-row .fmeta{color:var(--muted);white-space:nowrap}
+.file-row button{margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:8px;min-width:38px;height:38px;font-weight:800;flex:none}
+.thumb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:16px}
+.thumb{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;text-align:center}
+.thumb img{width:100%;height:170px;object-fit:contain;background:#f4f0e2;display:block}
+.thumb .tfoot{padding:9px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;justify-content:space-between}
+.thumb .tfoot button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-weight:700;min-height:36px}
+.qr-stage{display:flex;align-items:center;justify-content:center;min-height:320px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}
+.qr-stage img,.qr-stage canvas{max-width:100%;height:auto}
+.kw-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.kw{background:var(--lav);border:1px solid #c9cdf2;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.pw-list{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.pw-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-family:ui-monospace,Menlo,monospace;font-size:14.5px;word-break:break-all}
+.pw-row button{margin-left:auto;flex:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-weight:700;font-family:inherit;min-height:36px}
+@media(max-width:1080px){.cat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cat-grid{grid-template-columns:1fr}.statgrid{grid-template-columns:repeat(2,1fr)}}
+.tool-info{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px;align-items:start}
+.tool-info .howto{margin-top:0}
+.faq{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px}
+.faq h2{margin:0 0 8px;font-size:21px;letter-spacing:-.01em}
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:12px 2px;list-style:none;display:flex;justify-content:space-between;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:19px;color:var(--muted);flex:none}
+.faq details[open ] summary::after{content:"–"}
+.faq details p{margin:0 0 14px;color:#454138;line-height:1.65;font-size:14.5px}
+.privacy-note{display:flex;gap:14px;align-items:flex-start;background:var(--green);border:1px solid #9fd8b4;border-radius:var(--radius);padding:18px 22px;margin-top:18px;color:var(--green-ink)}
+.privacy-note svg{width:24px;height:24px;flex:none;margin-top:1px}
+.privacy-note b{display:block;font-size:15.5px;margin-bottom:2px}
+.privacy-note p{margin:0;font-size:14px;line-height:1.55}
+.calc-card{background:#fbf8ef;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.calc-card h3{margin:0 0 12px;font-size:16px}
+.calc-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.calc-row input[type=number],.calc-row input[type=date]{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;font-size:15px;min-height:46px;width:130px}
+.calc-row input[type=date]{width:auto}
+.calc-result{font-size:20px;font-weight:800;color:var(--lav-ink);word-break:break-word}
+.big-preview{height:300px;border:1px solid var(--line);border-radius:12px;display:flex;align-items:flex-end;padding:18px;color:#fff;font-weight:800;font-size:20px;text-shadow:0 1px 8px rgba(0,0,0,.35);word-break:break-all}
+.mono-out{font-family:ui-monospace,Menlo,monospace;font-size:14px;word-break:break-all;line-height:1.6}
+.shade-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.shade{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;padding:0;text-align:left;min-height:44px}
+.shade i{display:block;height:46px}
+.shade span{display:block;padding:7px 9px;font-size:12px;font-weight:700}
+.status-ok{color:#157347;font-weight:800}
+.status-err{color:#b42318;font-weight:800}
+@media(max-width:920px){.tool-info{grid-template-columns:1fr}}
+@media(max-width:560px){.two{grid-template-columns:1fr}.shade-row{grid-template-columns:repeat(2,1fr)}.calc-row input[type=number]{width:104px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar" aria-label="Tools">
+  <a class="logo" href="#" id="logoHome"><span class="mark"><i></i><i></i><i></i><i></i></span>JAMKIT</a>
+  <div class="side-search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="sideSearch" type="search" placeholder="Search tools" aria-label="Search tools">
+    <kbd>Ctrl K</kbd>
+  </div>
+  <div id="sideCats"></div>
+  <div class="side-foot">
+    <div class="side-note">100% private, by design<span>Files are processed in your browser. Nothing is uploaded to a server.</span></div>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div class="mobile-bar"><a class="logo" href="#" id="logoHomeM"><span class="mark"><i></i><i></i><i></i><i></i></span>JAMKIT</a></div>
+    <div class="crumb">
+      <button type="button" id="crumbHome">← Home</button>
+      <span class="sep"></span>
+      <span class="crumb-text" id="crumbText">All tools</span>
+    </div>
+    <span class="local-badge"><i></i>Local</span>
+  </header>
+
+  <!-- ============ HOME ============ -->
+  <div class="wrap" id="homeView">
+    <section class="hero">
+      <span class="cat"><b>JamKit</b> Free online tools</span>
+      <h1>Everyday tools,<br>right in your browser</h1>
+      <p>39 free tools for images, PDFs, text and everyday utilities — fast, private, no sign-up. Your files never leave your device.</p>
+      <div class="hero-meta">
+        <span class="pill" id="toolCountPill">39 tools</span>
+        <span class="dot"><i></i>Everything runs locally</span>
+        <span>No sign-up · No watermarks</span>
+      </div>
+      <svg class="hero-art" viewBox="0 0 24 24" fill="none" stroke="#3d47a8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+    </section>
+
+    <h2 class="section">Categories</h2>
+    <div class="cat-grid" id="catGrid"></div>
+
+    <h2 class="section">Featured</h2>
+    <div class="featured" id="featured"></div>
+
+    <h2 class="section">Popular</h2>
+    <div class="popular" id="popular"></div>
+
+    <div class="grid-head">
+      <h2 id="gridTitle">All tools</h2>
+      <div class="filter">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="filterInput" type="search" placeholder="Filter tools" aria-label="Filter tools">
+      </div>
+    </div>
+    <div class="sortrow" id="sortRow">
+      <span>Category</span>
+      <button class="chip on" data-cat="" type="button">All</button>
+      <button class="chip" data-cat="images" type="button">Images</button>
+      <button class="chip" data-cat="pdf" type="button">PDF</button>
+      <button class="chip" data-cat="text" type="button">Text</button>
+      <button class="chip" data-cat="utilities" type="button">Utilities</button>
+      <span style="margin-left:8px">Sort</span>
+      <button class="chip" data-sort="az" type="button">A–Z</button>
+    </div>
+    <div class="grid" id="toolGrid"></div>
+
+    <h2 class="section">Why JamKit</h2>
+    <div class="why">
+      <article><h3>Private by default</h3><p>Your photos never leave your device. Every tool runs locally in your browser, so there is nothing to upload, store or leak.</p></article>
+      <article><h3>Free, with no catch</h3><p>No accounts, no watermarks on your downloads and no daily limits. Open a tool, drop an image, download the result.</p></article>
+      <article><h3>Fast on any device</h3><p>Tools work on phone, tablet and desktop. One image can move from tool to tool — compress it, then resize it, without re-uploading. PDFs and text stay on your device too.</p></article>
+    </div>
+
+    <footer>
+      <span><b>JamKit</b> — free online tools</span>
+      <span>Images · PDF · Text · Utilities</span>
+      <span>All processing happens in your browser.</span>
+    </footer>
+  </div>
+
+  <!-- ============ TOOL ============ -->
+  <div class="wrap" id="toolView" hidden>
+    <section class="tool-hero">
+      <button class="back-btn" id="backBtn" type="button">← All tools</button>
+      <h1 id="toolTitle"></h1>
+      <p id="toolDesc"></p>
+    </section>
+
+    <div class="workbench">
+      <section class="stage" id="stage" aria-live="polite"></section>
+      <aside class="controls" id="controls"></aside>
+    </div>
+
+    <div class="tool-info">
+      <section class="howto">
+        <h2 id="howTitle"></h2>
+        <ol id="howSteps"></ol>
+      </section>
+      <section class="faq">
+        <h2 id="faqTitle">Frequently asked questions</h2>
+        <div id="faqList"></div>
+      </section>
+    </div>
+
+    <div class="privacy-note" id="privacyNote"></div>
+
+    <h2 class="section">Related tools</h2>
+    <div class="more-tools" id="moreTools"></div>
+  </div>
+</div>
+
+<input type="file" id="fileInput" accept="image/*" hidden>
+<input type="file" id="multiInput" accept="image/*" multiple hidden>
+<input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple hidden>
+<input type="file" id="pdfSingleInput" accept="application/pdf,.pdf" hidden>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================= icons ================= */
+var ICONS = {
+  compress:'<path d="M8 3v5a2 2 0 0 1-2 2H3"/><path d="M21 8h-5a2 2 0 0 1-2-2V3"/><path d="M3 16h5a2 2 0 0 1 2 2v5"/><path d="M16 21v-5a2 2 0 0 1 2-2h5"/>',
+  convert:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  resize:'<path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/>',
+  crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',
+  rotate:'<path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/>',
+  editor:'<path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/>',
+  blur:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><path d="m4 4 16 16"/>',
+  watermark:'<path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/>',
+  palette:'<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2a4 4 0 0 0 4-4"/>',
+  pdf:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h2"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/>',
+  merge:'<path d="M8 6H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="M16 6h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M12 2v13"/><path d="m7 10 5 5 5-5"/>',
+  split:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/>',
+  pdfimg:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><circle cx="10" cy="13" r="1.6"/><path d="m20 18-3.5-3.5L9 22"/>',
+  word:'<path d="M4 7V5h16v2"/><path d="M9 20h6"/><path d="M12 5v15"/>',
+  case:'<path d="m4 20 5-14 5 14"/><path d="M6.5 14h5"/><path d="M16 20v-6a2.5 2.5 0 0 1 5 0v6"/><path d="M16 17h5"/>',
+  lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.4" fill="currentColor"/>',
+  qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/>',
+  unit:'<path d="M3 17 17 3l4 4L7 21H3v-4Z"/><path d="m13 7 2 2M10 10l2 2M7 13l2 2"/>',
+  text:'<path d="M5 4h14"/><path d="M5 9h14"/><path d="M5 14h9"/><path d="M5 19h11"/>',
+  grayscale:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/>',
+  sepia:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/><path d="M3 18h18"/>',
+  invert:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/>',
+  addtext:'<path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M8 21h8"/><path d="M17 15l4 6M21 15l-4 6"/>',
+  meme:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 7h10"/><path d="M7 17h10"/><circle cx="12" cy="12" r="2.4"/>',
+  circle:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/>',
+  favicon:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="m12 7 1.6 3.4L17 12l-3.4 1.6L12 17l-1.6-3.4L7 12l3.4-1.6Z"/>',
+  rotatepdf:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16.5 15a3.5 3.5 0 1 1-1-2.4"/><path d="M16.5 9v3.5H13"/>',
+  deletepages:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="m10 12 5 5M15 12l-5 5"/>',
+  extracttext:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/>',
+  duplicates:'<path d="M8 8h12v12H8Z"/><path d="M4 16V4h12"/><path d="m11 13 4 4M15 13l-4 4"/>',
+  slug:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 1 0-6-6l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 1 0 6 6L12.5 17.5"/>',
+  age:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15h3"/>',
+  percent:'<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/>',
+  colorpicker:'<path d="m14 4 6 6L9 21H4v-5L14 4Z"/><path d="m12 6 6 6"/><circle cx="19" cy="19" r="2.4"/>',
+  gradient:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15c4-6 8 2 12-4l6-6v16H3Z" fill="currentColor" stroke="none" opacity=".45"/>',
+  json:'<path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/>',
+  base64:'<path d="m8 6-5 6 5 6"/><path d="m16 6 5 6-5 6"/><path d="m13 4-2 16"/>',
+  uuid:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10v4M11 10v4M15 10v4M18 10v4"/>',
+  hash:'<path d="M10 3 8 21M16 3l-2 18M4 9h17M3 15h17"/>',
+  download:'<path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/>'
+};
+function icon(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||ICONS.image)+'</svg>';}
+
+/* ================= tool catalogue ================= */
+var TOOLS = [
+ {id:'compress', cat:'images', name:'Image Compressor', icon:'compress', tag:'optimize', featured:true, popular:true,
+  desc:'Make images smaller with a live quality preview — perfect for websites, email and uploads with size limits.',
+  short:'Shrink file size with a live quality preview',
+  steps:['Drop your image into the tool (or tap to browse).','Drag the quality slider and watch the output size update live.','Optionally limit the maximum width for even smaller files.','Download the compressed image.']},
+ {id:'convert', cat:'images', name:'Image Converter', icon:'convert', tag:'convert', featured:true, popular:true,
+  desc:'Convert between PNG, JPEG and WebP in one click, with quality control for the formats that support it.',
+  short:'Convert between PNG, JPEG and WebP',
+  steps:['Drop your image into the tool.','Pick the output format: PNG, JPEG or WebP.','Adjust quality if you chose JPEG or WebP.','Download the converted image.']},
+ {id:'resize', cat:'images', name:'Image Resizer', icon:'resize', tag:'edit', popular:true,
+  desc:'Resize by pixels or percentage with aspect-ratio lock, plus one-tap presets for common sizes.',
+  short:'Resize by pixels or percentage with aspect lock',
+  steps:['Drop your image into the tool.','Type a width or height, drag the percentage slider, or tap a preset.','Keep aspect lock on to avoid stretching.','Download the resized image.']},
+ {id:'crop', cat:'images', name:'Image Cropper', icon:'crop', tag:'edit', popular:true,
+  desc:'Crop to any aspect ratio — square for profiles, 16:9 for video, 9:16 for stories — then export.',
+  short:'Crop to any aspect ratio, then export',
+  steps:['Drop your image into the tool.','Choose an aspect ratio, or crop freely.','Drag the box to move it, drag a corner to resize it.','Download the cropped image.']},
+ {id:'editor', cat:'images', name:'Photo Editor', icon:'editor', tag:'edit', featured:true,
+  desc:'Adjust brightness, contrast, saturation and hue, or apply one-tap looks like Noir, Warm and Vivid.',
+  short:'Adjust, filter and fine-tune your photos',
+  steps:['Drop your photo into the tool.','Tap a look, or fine-tune with the sliders.','Compare with the original using the reset button.','Download your edited photo.']},
+ {id:'rotate', cat:'images', name:'Rotate & Flip', icon:'rotate', tag:'edit',
+  desc:'Rotate, flip and straighten images — fix sideways photos and tilted horizons in seconds.',
+  short:'Rotate, flip and straighten images',
+  steps:['Drop your image into the tool.','Use the 90° buttons for sideways photos, or the slider to straighten.','Flip horizontally or vertically if needed.','Download the corrected image.']},
+ {id:'blur', cat:'images', name:'Blur & Pixelate', icon:'blur', tag:'edit',
+  desc:'Blur or pixelate an image before sharing — hide sensitive details or create a soft background.',
+  short:'Hide details or soften a background',
+  steps:['Drop your image into the tool.','Choose Blur or Pixelate.','Drag the strength slider until details are hidden.','Download the result.']},
+ {id:'watermark', cat:'images', name:'Image Watermark', icon:'watermark', tag:'edit',
+  desc:'Stamp your name or brand text across an image, in one corner or tiled over the whole picture.',
+  short:'Stamp text across your images',
+  steps:['Drop your image into the tool.','Type your watermark text.','Set the size, opacity, colour and position — or tile it.','Download the watermarked image.']},
+ {id:'palette', cat:'images', name:'Color Palette Extractor', icon:'palette', tag:'convert',
+  desc:'Pull the dominant colours out of any image as hex codes you can copy into your designs.',
+  short:'Pull the dominant colours from a photo',
+  steps:['Drop your image into the tool.','The main colours appear below the image.','Tap any colour to copy its hex code.','Or download the palette as an image, or copy it as CSS.']},
+ {id:'grayscale', cat:'images', name:'Grayscale Converter', icon:'grayscale', tag:'edit',
+  desc:'Convert a colour photo to black and white with an intensity slider — full monochrome or a soft faded look.',
+  short:'Convert photos to black & white',
+  steps:['Drop your image into the tool.','Drag the intensity slider — 100% is full black and white.','Check the live preview.','Download the grayscale image.']},
+ {id:'sepia', cat:'images', name:'Sepia Filter', icon:'sepia', tag:'edit',
+  desc:'Give photos a warm, vintage sepia tone with adjustable strength, like an old printed photograph.',
+  short:'Warm vintage sepia tone for photos',
+  steps:['Drop your image into the tool.','Drag the strength slider to taste.','Check the live preview.','Download the sepia image.']},
+ {id:'invert', cat:'images', name:'Invert Colors', icon:'invert', tag:'edit',
+  desc:'Invert every colour in an image to create a negative effect — useful for diagrams, scans and creative edits.',
+  short:'Create a colour-negative effect',
+  steps:['Drop your image into the tool.','Drag the intensity slider — 100% is a full negative.','Check the live preview.','Download the inverted image.']},
+ {id:'addtext', cat:'images', name:'Add Text to Image', icon:'addtext', tag:'edit', popular:true,
+  desc:'Write a caption, title or label on any image. Choose the text, size, colour and position, then download.',
+  short:'Write captions & titles on images',
+  steps:['Drop your image into the tool.','Type your text.','Set the size, colour and position.','Download the finished image.']},
+ {id:'meme', cat:'images', name:'Meme Generator', icon:'meme', tag:'edit', popular:true,
+  desc:'Make a classic meme with bold top and bottom text in the Impact style, outlined so it reads on any photo.',
+  short:'Classic top & bottom meme text',
+  steps:['Drop your image into the tool (or try the sample).','Type the top text and the bottom text.','Adjust the text size if needed.','Download your meme.']},
+ {id:'circlecrop', cat:'images', name:'Circle Crop', icon:'circle', tag:'edit',
+  desc:'Crop an image into a perfect circle with a transparent background — ideal for profile pictures and logos.',
+  short:'Round profile pictures with transparency',
+  steps:['Drop your image into the tool.','Drag the zoom slider to frame the subject.','Choose a transparent or solid background.','Download the circular PNG.']},
+ {id:'favicon', cat:'images', name:'Favicon Generator', icon:'favicon', tag:'convert',
+  desc:'Turn any image into website favicons: a multi-size .ico file plus PNG icons for browsers, Apple and Android.',
+  short:'Create .ico & PNG website icons',
+  steps:['Drop your logo or image — square works best.','Preview the icon at real favicon sizes.','Download the .ico file, or the full PNG pack as a ZIP.','Copy the HTML snippet into your website head.']},
+ {id:'pdf', cat:'pdf', name:'Images to PDF', icon:'pdf', tag:'convert',
+  desc:'Combine multiple images into a single PDF — one image per page, in the order you add them.',
+  short:'Combine images into a single PDF',
+  steps:['Add one or more images.','Remove any you do not need, and pick a page size.','Tap Create PDF.','The PDF downloads straight to your device.']},
+ {id:'mergepdf', cat:'pdf', name:'Merge PDF', icon:'merge', tag:'pdf', popular:true,
+  desc:'Combine two or more PDF files into one document, in the order you add them — free and private, right in your browser.',
+  short:'Combine multiple PDFs into one file',
+  steps:['Add two or more PDF files.','Check the order — files merge top to bottom.','Tap Merge PDFs.','The combined PDF downloads to your device.']},
+ {id:'splitpdf', cat:'pdf', name:'Split PDF', icon:'split', tag:'pdf',
+  desc:'Extract selected pages from a PDF, or split every page into its own file — no upload, no sign-up.',
+  short:'Extract pages or split every page',
+  steps:['Choose a PDF file.','Type the pages you want, like 1-3, 5 — or split every page.','Tap Split PDF.','Download the extracted PDF or a ZIP of single pages.']},
+ {id:'compresspdf', cat:'pdf', name:'Compress PDF', icon:'compress', tag:'pdf',
+  desc:'Shrink a PDF file size for email and uploads. See the original size and page count, then download a smaller copy.',
+  short:'Reduce PDF file size for email & uploads',
+  steps:['Choose a PDF file and check its size and pages.','Pick a compression level.','Tap Compress PDF.','Compare the new size and download.']},
+ {id:'pdftoimage', cat:'pdf', name:'PDF to Image', icon:'pdfimg', tag:'pdf',
+  desc:'Turn every PDF page into a PNG or JPEG image you can download one by one or all together as a ZIP.',
+  short:'Convert PDF pages to PNG or JPEG',
+  steps:['Choose a PDF file.','Pick PNG or JPEG and the image quality.','Tap Convert pages.','Download single pages or all of them as a ZIP.']},
+ {id:'rotatepdf', cat:'pdf', name:'Rotate PDF', icon:'rotatepdf', tag:'pdf',
+  desc:'Rotate every page of a PDF, or only the pages you choose, by 90, 180 or 270 degrees — fix sideways scans in seconds.',
+  short:'Fix sideways PDF pages',
+  steps:['Choose a PDF file.','Pick 90°, 180° or 270°.','Leave pages blank for all pages, or type pages like 1, 3-5.','Download the rotated PDF.']},
+ {id:'deletepages', cat:'pdf', name:'Delete PDF Pages', icon:'deletepages', tag:'pdf',
+  desc:'Remove unwanted pages from a PDF and download a clean copy with only the pages you want to keep.',
+  short:'Remove unwanted pages from a PDF',
+  steps:['Choose a PDF file and check its page count.','Type the pages to delete, like 2, 5-7.','Tap Delete pages.','Download the cleaned PDF.']},
+ {id:'extracttext', cat:'pdf', name:'Extract Text from PDF', icon:'extracttext', tag:'pdf', popular:true,
+  desc:'Pull the readable text out of a PDF, page by page, then copy it or download it as a plain text file.',
+  short:'Copy the text out of any PDF',
+  steps:['Choose a PDF file.','Tap Extract text.','Read the text in the box, page by page.','Copy it, or download it as a .txt file.']},
+ {id:'wordcounter', cat:'text', name:'Word Counter', icon:'word', tag:'text', popular:true,
+  desc:'Count words, characters, sentences and paragraphs instantly, with reading time and your most-used keywords.',
+  short:'Count words, characters & reading time',
+  steps:['Paste or type your text.','Counts update instantly as you type.','Check reading time and top keywords below.','Copy or clear the text when you are done.']},
+ {id:'caseconverter', cat:'text', name:'Case Converter', icon:'case', tag:'text',
+  desc:'Convert text between UPPERCASE, lowercase, Title Case, Sentence case and more in one click.',
+  short:'UPPER, lower, Title & Sentence case',
+  steps:['Paste or type your text.','Tap a case style to convert it.','Copy the result or download it as a text file.']},
+ {id:'duplicates', cat:'text', name:'Remove Duplicate Lines', icon:'duplicates', tag:'text',
+  desc:'Clean a list by removing repeated lines or words, keeping the first occurrence of each — with case options.',
+  short:'Deduplicate lists & repeated words',
+  steps:['Paste your list or text.','Choose lines or words, and whether case matters.','Duplicates are removed instantly, with a count.','Copy or download the cleaned text.']},
+ {id:'slug', cat:'text', name:'Slug Generator', icon:'slug', tag:'text',
+  desc:'Turn any title into a clean, SEO-friendly URL slug — lowercase words joined by hyphens, no special characters.',
+  short:'SEO-friendly URL slugs from titles',
+  steps:['Type or paste your title.','Pick a separator: hyphen or underscore.','The slug updates instantly.','Copy it into your URL.']},
+ {id:'password', cat:'utilities', name:'Password Generator', icon:'lock', tag:'utilities', popular:true,
+  desc:'Generate strong, random passwords on your device with a secure random generator — nothing is sent anywhere.',
+  short:'Strong random passwords, generated locally',
+  steps:['Choose a length and which characters to include.','Tap Generate for a fresh set of passwords.','Check the strength meter.','Copy the password you want.']},
+ {id:'qr', cat:'utilities', name:'QR Code Generator', icon:'qr', tag:'utilities', popular:true,
+  desc:'Create a QR code for a link, Wi-Fi, phone number or any text, then download it as a PNG image.',
+  short:'Make QR codes for links & text',
+  steps:['Type or paste your link or text.','Pick a size and colours.','The QR code updates instantly.','Download it as a PNG.']},
+ {id:'unit', cat:'utilities', name:'Unit Converter', icon:'unit', tag:'utilities',
+  desc:'Convert length, weight, temperature, volume, area, speed and data units instantly.',
+  short:'Length, weight, temperature & more',
+  steps:['Pick a category, like Length or Weight.','Type a value and choose the units.','The result updates instantly.','Tap Swap to reverse the conversion.']},
+ {id:'age', cat:'utilities', name:'Age Calculator', icon:'age', tag:'utilities',
+  desc:'Work out an exact age in years, months and days from a date of birth, plus total days lived and the next birthday.',
+  short:'Exact age from date of birth',
+  steps:['Enter the date of birth.','Optionally change the "age at" date.','See exact age, total days and next birthday.','Copy the result if you need it.']},
+ {id:'percentage', cat:'utilities', name:'Percentage Calculator', icon:'percent', tag:'utilities',
+  desc:'Three everyday percentage calculators in one: percent of a number, what percent one number is of another, and percentage change.',
+  short:'Percent of, percent change & more',
+  steps:['Pick the calculation you need.','Type the two numbers.','The answer updates instantly.','Copy the result.']},
+ {id:'colorpicker', cat:'utilities', name:'Color Picker', icon:'colorpicker', tag:'utilities',
+  desc:'Pick any colour and get its HEX, RGB and HSL codes, plus matching tints and shades you can copy into your design.',
+  short:'HEX, RGB & HSL codes with shades',
+  steps:['Pick a colour, or type a hex code.','Read the HEX, RGB and HSL values.','Tap any tint or shade to copy it.','Copy the codes into your project.']},
+ {id:'gradient', cat:'utilities', name:'Gradient Generator', icon:'gradient', tag:'utilities',
+  desc:'Design a CSS colour gradient with two or three colours, copy the CSS code, or download it as a wallpaper image.',
+  short:'CSS gradients with copy-ready code',
+  steps:['Choose your gradient colours.','Set the angle, or switch to radial.','Copy the CSS code for your website.','Or download the gradient as a PNG image.']},
+ {id:'json', cat:'utilities', name:'JSON Formatter', icon:'json', tag:'utilities', popular:true,
+  desc:'Format, beautify, minify and validate JSON with clear error messages — pasted data never leaves your browser.',
+  short:'Beautify, minify & validate JSON',
+  steps:['Paste your JSON.','Tap Format to beautify it, or Minify to compress it.','Errors are highlighted with a message.','Copy or download the result.']},
+ {id:'base64', cat:'utilities', name:'Base64 Encoder / Decoder', icon:'base64', tag:'utilities',
+  desc:'Encode text to Base64 or decode Base64 back to readable text, with full support for Urdu, emoji and other Unicode.',
+  short:'Encode & decode Base64 text',
+  steps:['Paste your text or Base64 string.','Choose Encode or Decode.','The result appears instantly.','Copy the result.']},
+ {id:'uuid', cat:'utilities', name:'UUID Generator', icon:'uuid', tag:'utilities',
+  desc:'Generate random version 4 UUIDs in bulk using your device’s secure random generator — copy one or download them all.',
+  short:'Bulk random UUID v4 identifiers',
+  steps:['Choose how many UUIDs you need.','Tap Generate for a fresh set.','Copy a single UUID, or copy all.','Or download them as a text file.']},
+ {id:'hash', cat:'utilities', name:'Hash Generator', icon:'hash', tag:'utilities',
+  desc:'Create SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text instantly, computed locally with Web Crypto.',
+  short:'SHA-1, SHA-256, SHA-384 & SHA-512',
+  steps:['Type or paste your text.','All four hashes update instantly.','Tap Copy beside the hash you need.','Nothing is sent to a server.']}
+];
+function toolById(id){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].id===id)return TOOLS[i];return null;}
+var CATEGORIES=[
+ {id:'images',name:'Images',color:'#aab4f5',bg:'#dfe3fb',blurb:'Compress, convert, crop, meme, favicon and edit photos.'},
+ {id:'pdf',name:'PDF',color:'#f2a0a0',bg:'#fde3e3',blurb:'Merge, split, rotate, compress and extract PDF text.'},
+ {id:'text',name:'Text',color:'#f5c04e',bg:'#fff0cf',blurb:'Word count, case, duplicates and URL slugs.'},
+ {id:'utilities',name:'Utilities',color:'#8fd6a8',bg:'#dcf3e4',blurb:'Passwords, QR, JSON, Base64, hashes and calculators.'}
+];
+function catById(id){for(var i=0;i<CATEGORIES.length;i++)if(CATEGORIES[i].id===id)return CATEGORIES[i];return CATEGORIES[0];}
+function catCount(id){return TOOLS.filter(function(t){return t.cat===id;}).length;}
+if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
+
+/* ================= shared state ================= */
+var current = null;          /* {img,url,name,size,type,w,h} — shared across tools */
+var pdfItems = [];           /* [{img,url,name,w,h}] */
+var mergeFiles = [];         /* File objects for Merge PDF */
+var singlePdf = null;        /* {file,bytes,pages} for split/compress/pdf-to-image */
+var activeTool = null;
+var S = {
+  compress:{quality:75, format:'image/jpeg', maxWidth:0},
+  convert:{format:'image/png', quality:90, bg:'#ffffff'},
+  resize:{w:0,h:0,lock:true},
+  crop:{ratio:0, box:{x:.1,y:.1,w:.8,h:.8}},
+  editor:{preset:'Normal',brightness:100,contrast:100,saturation:100,hue:0,gray:0,sepia:0,invert:0},
+  rotate:{angle:0,flipH:false,flipV:false},
+  blur:{mode:'blur',amount:12},
+  watermark:{text:'© Your Name',size:5,opacity:55,color:'#ffffff',pos:'br',tile:false},
+  palette:{colors:[]},
+  pdf:{page:'a4',margin:36},
+  grayscale:{amount:100},
+  sepia:{amount:100},
+  invert:{amount:100},
+  addtext:{text:'Your text here',size:7,color:'#ffffff',pos:'bc',outline:true},
+  meme:{top:'TOP TEXT',bottom:'BOTTOM TEXT',size:9},
+  circlecrop:{zoom:100,bg:'transparent'}
+};
+var $ = function(id){return document.getElementById(id);};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fmtBytes(n){if(!n&&n!==0)return'—';if(n<1024)return n+' B';if(n<1024*1024)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(2)+' MB';}
+var toastTimer=null;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},2600);}
+
+/* ================= home ================= */
+var filterText='', sortMode='recommended', catFilter='';
+function featuredArt(id){
+  if(id==='compress')return '<svg width="230" height="118" viewBox="0 0 230 118" aria-hidden="true"><rect x="18" y="14" width="86" height="90" rx="8" fill="#fff" stroke="#c9cdf2"/><text x="61" y="86" text-anchor="middle" font-size="15" font-weight="800" fill="#1c1a17">4.2 MB</text><path d="M116 59h26M134 50l9 9-9 9" stroke="#3d47a8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="158" y="38" width="54" height="56" rx="8" fill="#fff" stroke="#c9cdf2"/><text x="185" y="83" text-anchor="middle" font-size="13" font-weight="800" fill="#157347">980 KB</text></svg>';
+  if(id==='convert')return '<svg width="230" height="118" viewBox="0 0 230 118" aria-hidden="true"><rect x="14" y="30" width="74" height="58" rx="9" fill="#aab4f5"/><text x="51" y="66" text-anchor="middle" font-size="17" font-weight="800" fill="#232a6e">PNG</text><path d="M98 46h30M120 38l9 8-9 8M132 76H102M110 68l-9 8 9 8" stroke="#3d47a8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="142" y="30" width="74" height="58" rx="9" fill="#fff" stroke="#c9cdf2"/><text x="179" y="66" text-anchor="middle" font-size="17" font-weight="800" fill="#1c1a17">WebP</text></svg>';
+  return '<svg width="250" height="118" viewBox="0 0 250 118" aria-hidden="true"><rect x="8" y="12" width="140" height="94" rx="9" fill="#aab4f5"/><circle cx="112" cy="38" r="13" fill="#ffe08a"/><path d="M8 106 52 62l30 26 24-18 42 36Z" fill="#fff" stroke="#1c1a17" stroke-width="2.5" stroke-linejoin="round"/><g stroke="#c9cdf2" stroke-width="5" stroke-linecap="round"><path d="M166 34h74"/><path d="M166 59h74"/><path d="M166 84h74"/></g><g fill="#aab4f5" stroke="#3d47a8" stroke-width="1.5"><rect x="214" y="27" width="13" height="14" rx="3"/><rect x="188" y="52" width="13" height="14" rx="3"/><rect x="222" y="77" width="13" height="14" rx="3"/></g></svg>';
+}
+function renderHome(){
+  $('toolCountPill').textContent=TOOLS.length+' tools';
+  $('catGrid').innerHTML=CATEGORIES.map(function(c){
+    return '<button class="catcard" data-catgo="'+c.id+'" type="button" style="background:'+c.bg+'">'
+      +'<span class="ccount">'+catCount(c.id)+' tools</span><h3>'+c.name+'</h3><p>'+c.blurb+'</p>'
+      +'<p style="margin-top:12px;font-weight:800">Browse '+c.name+' →</p></button>';
+  }).join('');
+  $('featured').innerHTML = TOOLS.filter(function(t){return t.featured;}).map(function(t){
+    return '<button class="fcard" data-open="'+t.id+'" type="button"><span class="fhead"><span>'+catById(t.cat).name+'</span><span>Featured</span></span>'
+      +'<span class="fart">'+featuredArt(t.id)+'</span><span class="fbody"><h3><span class="ticon">'+icon(t.icon)+'</span>'+t.name+'</h3>'
+      +'<p>'+t.short+'</p><span class="open">Open →</span></span></button>';
+  }).join('');
+  $('popular').innerHTML = TOOLS.filter(function(t){return t.popular;}).map(function(t){
+    return '<button class="pcard" data-open="'+t.id+'" type="button"><span class="ticon">'+icon(t.icon)+'</span>'
+      +'<span><h3>'+t.name+'</h3><p>'+t.short+'</p></span></button>';
+  }).join('');
+  renderGrid(); renderSide();
+}
+function renderGrid(){
+  var list = TOOLS.filter(function(t){
+    var q = filterText.trim().toLowerCase();
+    var matchQ = !q || (t.name+' '+t.short+' '+t.desc).toLowerCase().indexOf(q)>-1;
+    var matchT = !catFilter || t.cat===catFilter;
+    return matchQ && matchT;
+  });
+  if(sortMode==='az') list = list.slice().sort(function(a,b){return a.name.localeCompare(b.name);});
+  $('gridTitle').textContent = catFilter ? catById(catFilter).name+' tools' : 'All tools';
+  $('toolGrid').innerHTML = list.length ? list.map(function(t){
+    return '<button class="gcard" data-open="'+t.id+'" type="button"><span class="grow"><span class="ticon">'+icon(t.icon)+'</span>'
+      +'<span class="tag">'+catById(t.cat).name+'</span></span><h3>'+t.name+'</h3><p>'+t.short+'</p></button>';
+  }).join('') : '<p class="no-results">No tools match “'+esc(filterText)+'”. Try “compress” or “crop”.</p>';
+}
+function renderSide(){
+  $('sideCats').innerHTML = CATEGORIES.map(function(c){
+    var tools=TOOLS.filter(function(t){return t.cat===c.id;});
+    return '<button class="side-cat'+(catFilter===c.id&&!activeTool?'':' plain')+'" data-catgo="'+c.id+'" type="button"'
+      +(catFilter===c.id&&!activeTool?' style="background:'+c.color+'"':'')+'>'
+      +'<span class="cdot" style="background:'+c.color+'"></span>'+c.name
+      +' <span class="count">'+tools.length+'</span></button>'
+      + tools.map(function(t){
+          return '<button class="side-tool'+(activeTool===t.id?' active':'')+'" data-open="'+t.id+'" type="button">'+t.name+'</button>';
+        }).join('');
+  }).join('');
+}
+
+/* ================= navigation ================= */
+function setMeta(desc,title){
+  var m=document.querySelector('meta[name="description"]'); if(m)m.setAttribute('content',desc);
+  var og=document.querySelector('meta[property="og:description"]'); if(og)og.setAttribute('content',desc);
+  var ot=document.querySelector('meta[property="og:title"]'); if(ot&&title)ot.setAttribute('content',title);
+}
+function goHome(){
+  activeTool=null;
+  $('toolView').hidden=true; $('homeView').hidden=false;
+  $('crumbText').textContent='All tools · '+TOOLS.length+' free tools';
+  document.title='JamKit — Free Image, PDF, Text & Utility Tools Online';
+  setMeta('JamKit — free online tools for images, PDFs, text and everyday utilities. Everything runs in your browser — your files never leave your device.','JamKit — Free Image, PDF, Text & Utility Tools');
+  renderSide(); window.scrollTo({top:0});
+}
+function faqFor(t){
+  var catNote={
+    images:'PNG, JPEG, WebP and GIF images are supported. For the sharpest result, start from the highest-quality original you have.',
+    pdf:'Standard PDFs work best. Password-protected or encrypted PDFs cannot be opened by any browser tool, including this one.',
+    text:'There is no length limit imposed by JamKit — very long documents are limited only by your device’s memory.',
+    utilities:'Results are calculated instantly on your device, so they work even if your connection drops after the page loads.'
+  }[t.cat];
+  var fileNote = (t.cat==='images'||t.cat==='pdf')
+    ? 'No. Your file is processed entirely in your browser and is never uploaded to a server, so it stays private on your device.'
+    : 'No. Everything you type is processed in your browser only — nothing is sent to or stored on a server.';
+  return [
+    ['Is the '+t.name+' free to use?','Yes. Every JamKit tool is completely free, with no daily limits, no watermarks and no paid plan needed.'],
+    ['Are my files or text uploaded anywhere?',fileNote],
+    ['Do I need an account or to install anything?','No sign-up and no installation. Open the tool, use it, and download or copy your result. It works on phone, tablet and desktop browsers.'],
+    ['Anything else I should know?',catNote]
+  ];
+}
+function privacyHTML(t){
+  var what = t.cat==='images' ? 'Your image never leaves this device. The '+t.name+' runs entirely in your browser — there is no upload, no server copy and nothing to delete afterwards.'
+    : t.cat==='pdf' ? 'Your PDF never leaves this device. The '+t.name+' runs entirely in your browser — there is no upload, no server copy and nothing to delete afterwards.'
+    : 'What you type never leaves this device. The '+t.name+' runs entirely in your browser — nothing is sent, logged or stored.';
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+    +'<div><b>Private by design</b><p>'+what+'</p></div>';
+}
+function openTool(id){
+  var t=toolById(id); if(!t)return;
+  activeTool=id;
+  $('homeView').hidden=true; $('toolView').hidden=false;
+  $('toolTitle').textContent=t.name;
+  $('toolDesc').textContent=t.desc;
+  $('crumbText').textContent=catById(t.cat).name+' · '+t.name;
+  document.title=t.name+' Online Free — JamKit';
+  setMeta(t.desc+' Free on JamKit, no sign-up, files stay on your device.',t.name+' Online Free — JamKit');
+  $('howTitle').textContent='How to use the '+t.name;
+  $('howSteps').innerHTML=t.steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join('');
+  $('faqTitle').textContent=t.name+' — FAQ';
+  var faqs=faqFor(t);
+  $('faqList').innerHTML=faqs.map(function(f,i){
+    return '<details'+(i===0?' open':'')+'><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>';
+  }).join('');
+  $('privacyNote').innerHTML=privacyHTML(t);
+  var ld=document.querySelector('script[type="application/ld+json"]');
+  if(ld)ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':[
+    {'@type':'WebApplication',name:t.name+' — JamKit',applicationCategory:'UtilitiesApplication',
+     operatingSystem:'Any',description:t.desc,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}},
+    {'@type':'FAQPage',mainEntity:faqs.map(function(f){
+      return{'@type':'Question',name:f[0],acceptedAnswer:{'@type':'Answer',text:f[1]}};})}
+  ]});
+  $('moreTools').innerHTML=TOOLS.filter(function(x){return x.id!==id;})
+    .sort(function(a,b){return (b.cat===t.cat)-(a.cat===t.cat);}).slice(0,4).map(function(x){
+    return '<button class="pcard" data-open="'+x.id+'" type="button"><span class="ticon">'+icon(x.icon)+'</span>'
+      +'<span><h3>'+x.name+'</h3><p>'+x.short+'</p></span></button>';
+  }).join('');
+  renderSide(); buildTool(); window.scrollTo({top:0});
+}
+document.addEventListener('click',function(e){
+  var cg=e.target.closest('[data-catgo]');
+  if(cg){setCategory(cg.getAttribute('data-catgo'));return;}
+  var b=e.target.closest('[data-open]');
+  if(b){openTool(b.getAttribute('data-open'));}
+});
+function setCategory(cat){
+  catFilter=cat; sortMode='recommended';
+  document.querySelectorAll('#sortRow .chip').forEach(function(c){
+    c.classList.toggle('on',c.getAttribute('data-cat')===cat);
+  });
+  if(activeTool)goHome(); else {renderGrid();renderSide();}
+  var g=$('gridTitle'); if(g)g.scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('backBtn').addEventListener('click',goHome);
+$('crumbHome').addEventListener('click',goHome);
+/* sidebar categories are rendered dynamically */
+['logoHome','logoHomeM'].forEach(function(id){$(id).addEventListener('click',function(e){e.preventDefault();goHome();});});
+function setFilter(v){filterText=v;$('filterInput').value=v;$('sideSearch').value=v;renderGrid();}
+$('filterInput').addEventListener('input',function(){setFilter(this.value);});
+$('sideSearch').addEventListener('input',function(){setFilter(this.value);if(activeTool)goHome();});
+document.addEventListener('keydown',function(e){
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(activeTool)goHome();setTimeout(function(){$('filterInput').focus();},30);}
+});
+$('sortRow').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b)return;
+  if(b.hasAttribute('data-cat')){setCategory(b.getAttribute('data-cat'));return;}
+  sortMode = sortMode==='az' ? 'recommended' : 'az';
+  b.classList.toggle('on',sortMode==='az');
+  renderGrid();
+});
+
+/* ================= image loading ================= */
+function loadImageFile(file,cb){
+  if(!file||!/^image\//.test(file.type)){toast('Please choose an image file.');return;}
+  var url=URL.createObjectURL(file), img=new Image();
+  img.onload=function(){cb({img:img,url:url,name:file.name,size:file.size,type:file.type,w:img.naturalWidth,h:img.naturalHeight});};
+  img.onerror=function(){toast('That image could not be read. Try PNG or JPEG.');};
+  img.src=url;
+}
+function setCurrent(data){
+  current=data;
+  S.resize.w=data.w; S.resize.h=data.h;
+  S.crop.box={x:.08,y:.08,w:.84,h:.84};
+  if(activeTool)buildTool();
+  toast(data.name+' loaded — '+data.w+' × '+data.h);
+}
+function sampleImage(){
+  var c=document.createElement('canvas');c.width=1600;c.height=1067;
+  var x=c.getContext('2d');
+  var sky=x.createLinearGradient(0,0,0,1067);
+  sky.addColorStop(0,'#7fb2e8');sky.addColorStop(.55,'#cfe4f7');sky.addColorStop(1,'#f7e3bd');
+  x.fillStyle=sky;x.fillRect(0,0,1600,1067);
+  x.fillStyle='#ffd66e';x.beginPath();x.arc(1260,240,105,0,7);x.fill();
+  x.fillStyle='rgba(255,255,255,.9)';
+  [[300,190,150],[430,170,110],[950,140,120]].forEach(function(cl){
+    x.beginPath();x.ellipse(cl[0],cl[1],cl[2],cl[2]*.36,0,0,7);x.fill();
+  });
+  function ridge(points,color){x.fillStyle=color;x.beginPath();x.moveTo(0,1067);points.forEach(function(p){x.lineTo(p[0],p[1]);});x.lineTo(1600,1067);x.closePath();x.fill();}
+  ridge([[0,640],[300,430],[560,600],[860,400],[1150,590],[1600,470]],'#6d87b8');
+  ridge([[0,820],[260,640],[620,800],[980,620],[1300,790],[1600,690]],'#46639b');
+  x.fillStyle='#fff';
+  [[860,400],[300,430]].forEach(function(p){x.beginPath();x.moveTo(p[0]-62,p[1]+58);x.lineTo(p[0],p[1]);x.lineTo(p[0]+62,p[1]+58);x.lineTo(p[0]+24,p[1]+42);x.lineTo(p[0],p[1]+62);x.lineTo(p[0]-26,p[1]+40);x.closePath();x.fill();});
+  ridge([[0,1067],[0,950],[420,880],[900,960],[1600,900],[1600,1067]],'#2f5d46');
+  x.fillStyle='#1e402f';
+  for(var i=0;i<46;i++){var tx=30+((i*173)%1540),ty=920+((i*97)%120),th=44+((i*53)%52);
+    x.beginPath();x.moveTo(tx,ty-th);x.lineTo(tx-15,ty);x.lineTo(tx+15,ty);x.closePath();x.fill();}
+  c.toBlob(function(blob){
+    var url=URL.createObjectURL(blob),img=new Image();
+    img.onload=function(){setCurrent({img:img,url:url,name:'sample-mountains.jpg',size:blob.size,type:'image/jpeg',w:1600,h:1067});};
+    img.src=url;
+  },'image/jpeg',.92);
+}
+
+/* ================= canvas helpers ================= */
+function makeCanvas(w,h){var c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;}
+function scaledDims(w,h,maxDim){
+  if(!maxDim||Math.max(w,h)<=maxDim)return{w:w,h:h,scale:1};
+  var s=maxDim/Math.max(w,h);return{w:Math.round(w*s),h:Math.round(h*s),scale:s};
+}
+/* Each renderer draws the tool result onto a canvas. maxDim caps preview size. */
+var RENDER = {
+  compress:function(maxDim){
+    var st=S.compress, w=current.w, h=current.h;
+    if(st.maxWidth&&w>st.maxWidth){h=Math.round(h*st.maxWidth/w);w=st.maxWidth;}
+    var d=scaledDims(w,h,maxDim), c=makeCanvas(d.w,d.h), x=c.getContext('2d');
+    if(st.format==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,d.w,d.h);}
+    x.imageSmoothingQuality='high';x.drawImage(current.img,0,0,d.w,d.h);
+    return c;
+  },
+  convert:function(maxDim){
+    var st=S.convert, d=scaledDims(current.w,current.h,maxDim), c=makeCanvas(d.w,d.h), x=c.getContext('2d');
+    if(st.format==='image/jpeg'){x.fillStyle=st.bg;x.fillRect(0,0,d.w,d.h);}
+    x.imageSmoothingQuality='high';x.drawImage(current.img,0,0,d.w,d.h);
+    return c;
+  },
+  resize:function(maxDim){
+    var st=S.resize, d=scaledDims(st.w||current.w,st.h||current.h,maxDim), c=makeCanvas(d.w,d.h), x=c.getContext('2d');
+    x.imageSmoothingQuality='high';x.drawImage(current.img,0,0,d.w,d.h);
+    return c;
+  },
+  crop:function(maxDim){
+    var b=S.crop.box, sx=b.x*current.w, sy=b.y*current.h, sw=b.w*current.w, sh=b.h*current.h;
+    var d=scaledDims(sw,sh,maxDim), c=makeCanvas(d.w,d.h), x=c.getContext('2d');
+    x.imageSmoothingQuality='high';x.drawImage(current.img,sx,sy,sw,sh,0,0,d.w,d.h);
+    return c;
+  },
+  editor:function(maxDim){
+    var st=S.editor, d=scaledDims(current.w,current.h,maxDim), c=makeCanvas(d.w,d.h), x=c.getContext('2d');
+    x.filter='brightness('+st.brightness+'%) contrast('+st.contrast+'%) saturate('+st.saturation+'%) hue-rotate('+st.hue+'deg) grayscale('+st.gray+'%) sepia('+st.sepia+'%) invert('+st.invert+'%)';
+    x.drawImage(current.img,0,0,d.w,d.h);
+    return c;
+  },
+  rotate:function(maxDim){
+    var st=S.rotate, rad=st.angle*Math.PI/180;
+    var cos=Math.abs(Math.cos(rad)), sin=Math.abs(Math.sin(rad));
+    var ow=Math.round(current.w*cos+current.h*sin), oh=Math.round(current.w*sin+current.h*cos);
+    var d=scaledDims(ow,oh,maxDim), c=makeCanvas(d.w,d.h), x=c.getContext('2d');
+    x.translate(d.w/2,d.h/2);x.rotate(rad);
+    x.scale((st.flipH?-1:1)*d.scale,(st.flipV?-1:1)*d.scale);
+    x.imageSmoothingQuality='high';
+    x.drawImage(current.img,-current.w/2,-current.h/2);
+    return c;
+  },
+  blur:function(maxDim){
+    var st=S.blur, d=scaledDims(current.w,current.h,maxDim), c=makeCanvas(d.w,d.h), x=c.getContext('2d');
+    if(st.mode==='blur'){
+      var px=Math.max(0,st.amount)*d.scale;
+      x.filter='blur('+px+'px)';
+      var pad=px*2;
+      x.drawImage(current.img,-pad,-pad,d.w+pad*2,d.h+pad*2);
+    }else{
+      var blocks=Math.max(4,Math.round(220-st.amount*6));
+      var tw=Math.max(1,Math.round(d.w/ (d.w/blocks))), th=Math.max(1,Math.round(d.h/(d.w/blocks)));
+      var tmp=makeCanvas(Math.max(1,Math.round(blocks)),Math.max(1,Math.round(blocks*d.h/d.w)));
+      tmp.getContext('2d').drawImage(current.img,0,0,tmp.width,tmp.height);
+      x.imageSmoothingEnabled=false;
+      x.drawImage(tmp,0,0,d.w,d.h);
+    }
+    return c;
+  },
+  watermark:function(maxDim){
+    var st=S.watermark, d=scaledDims(current.w,current.h,maxDim), c=makeCanvas(d.w,d.h), x=c.getContext('2d');
+    x.imageSmoothingQuality='high';x.drawImage(current.img,0,0,d.w,d.h);
+    var fs=Math.max(10,d.w*st.size/100);
+    x.font='800 '+fs+'px "Plus Jakarta Sans",sans-serif';
+    x.globalAlpha=st.opacity/100;x.fillStyle=st.color;
+    x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=fs*.08;x.shadowOffsetY=2;
+    var text=st.text||'© Your Name', tw=x.measureText(text).width, pad=fs*.7;
+    if(st.tile){
+      x.save();x.translate(d.w/2,d.h/2);x.rotate(-Math.PI/7);
+      var stepX=tw+fs*2.2, stepY=fs*3.4, diag=Math.sqrt(d.w*d.w+d.h*d.h);
+      x.textAlign='center';x.textBaseline='middle';
+      for(var ty=-diag/2;ty<diag/2;ty+=stepY)for(var tx=-diag/2;tx<diag/2;tx+=stepX)x.fillText(text,tx,ty);
+      x.restore();
+    }else{
+      var px,py;
+      if(st.pos.charAt(1)==='l'){px=pad;x.textAlign='left';}
+      else if(st.pos.charAt(1)==='r'){px=d.w-pad;x.textAlign='right';}
+      else{px=d.w/2;x.textAlign='center';}
+      if(st.pos.charAt(0)==='t'){py=pad;x.textBaseline='top';}
+      else if(st.pos.charAt(0)==='b'){py=d.h-pad;x.textBaseline='bottom';}
+      else{py=d.h/2;x.textBaseline='middle';}
+      x.fillText(text,px,py);
+    }
+    return c;
+  },
+  grayscale:function(maxDim){return filterRender(maxDim,'grayscale('+S.grayscale.amount+'%)');},
+  sepia:function(maxDim){return filterRender(maxDim,'sepia('+S.sepia.amount+'%)');},
+  invert:function(maxDim){return filterRender(maxDim,'invert('+S.invert.amount+'%)');},
+  addtext:function(maxDim){
+    var st=S.addtext, d=scaledDims(current.w,current.h,maxDim), c=makeCanvas(d.w,d.h), x=c.getContext('2d');
+    x.imageSmoothingQuality='high';x.drawImage(current.img,0,0,d.w,d.h);
+    var fs=Math.max(12,d.w*st.size/100);
+    x.font='800 '+fs+'px "Plus Jakarta Sans",sans-serif';
+    var text=st.text||'Your text here', pad=fs*.7, px,py;
+    if(st.pos.charAt(1)==='l'){px=pad;x.textAlign='left';}
+    else if(st.pos.charAt(1)==='r'){px=d.w-pad;x.textAlign='right';}
+    else{px=d.w/2;x.textAlign='center';}
+    if(st.pos.charAt(0)==='t'){py=pad;x.textBaseline='top';}
+    else if(st.pos.charAt(0)==='b'){py=d.h-pad;x.textBaseline='bottom';}
+    else{py=d.h/2;x.textBaseline='middle';}
+    if(st.outline){x.lineWidth=Math.max(2,fs/7);x.strokeStyle='rgba(0,0,0,.75)';x.lineJoin='round';x.strokeText(text,px,py);}
+    x.fillStyle=st.color;x.fillText(text,px,py);
+    return c;
+  },
+  meme:function(maxDim){
+    var st=S.meme, d=scaledDims(current.w,current.h,maxDim), c=makeCanvas(d.w,d.h), x=c.getContext('2d');
+    x.imageSmoothingQuality='high';x.drawImage(current.img,0,0,d.w,d.h);
+    var fs=Math.max(14,d.w*st.size/100);
+    x.font='900 '+fs+'px Impact,"Arial Black",sans-serif';
+    x.textAlign='center';x.lineJoin='round';
+    x.lineWidth=Math.max(2,fs/6);x.strokeStyle='#000';x.fillStyle='#fff';
+    function wrap(text,y,baseline){
+      text=(text||'').toUpperCase().trim(); if(!text)return;
+      var words=text.split(/\s+/), lines=[], line='';
+      words.forEach(function(w){
+        var test=line?line+' '+w:w;
+        if(x.measureText(test).width>d.w*.94&&line){lines.push(line);line=w;}else line=test;
+      });
+      if(line)lines.push(line);
+      x.textBaseline=baseline;
+      lines.forEach(function(ln,i){
+        var ly=baseline==='top'?y+i*fs*1.08:y-(lines.length-1-i)*fs*1.08;
+        x.strokeText(ln,d.w/2,ly);x.fillText(ln,d.w/2,ly);
+      });
+    }
+    wrap(st.top,fs*.25,'top');
+    wrap(st.bottom,d.h-fs*.25,'bottom');
+    return c;
+  },
+  circlecrop:function(maxDim){
+    var st=S.circlecrop, side=Math.min(current.w,current.h);
+    var d=scaledDims(side,side,maxDim), c=makeCanvas(d.w,d.h), x=c.getContext('2d');
+    if(st.bg!=='transparent'){x.fillStyle=st.bg;x.fillRect(0,0,d.w,d.h);}
+    x.save();
+    x.beginPath();x.arc(d.w/2,d.h/2,d.w/2,0,Math.PI*2);x.clip();
+    var zoom=st.zoom/100;
+    var scale=Math.max(d.w/current.w,d.h/current.h)*zoom;
+    var dw=current.w*scale, dh=current.h*scale;
+    x.imageSmoothingQuality='high';
+    x.drawImage(current.img,(d.w-dw)/2,(d.h-dh)/2,dw,dh);
+    x.restore();
+    return c;
+  }
+};
+function filterRender(maxDim,filter){
+  var d=scaledDims(current.w,current.h,maxDim), c=makeCanvas(d.w,d.h), x=c.getContext('2d');
+  x.filter=filter;x.drawImage(current.img,0,0,d.w,d.h);
+  return c;
+}
+function outFormat(id){
+  if(id==='compress')return{type:S.compress.format,q:S.compress.quality/100};
+  if(id==='convert')return{type:S.convert.format,q:S.convert.quality/100};
+  return{type:'image/png',q:1};
+}
+function extFor(type){return type==='image/jpeg'?'jpg':type==='image/webp'?'webp':'png';}
+function baseName(){return (current?current.name.replace(/\.[^.]+$/,''):'image');}
+function downloadBlob(blob,name){
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+function downloadResult(){
+  var f=outFormat(activeTool);
+  var c=RENDER[activeTool](0);
+  c.toBlob(function(blob){
+    if(!blob){toast('Export failed in this browser. Try PNG.');return;}
+    downloadBlob(blob,baseName()+'-'+activeTool+'.'+extFor(f.type));
+    toast('Downloaded — '+fmtBytes(blob.size));
+  },f.type,f.q);
+}
+
+/* ================= tool UI ================= */
+function dropzoneHTML(multi){
+  return '<div class="dropzone" id="dropzone">'
+    +'<div class="dz-icon">'+icon('image')+'</div>'
+    +'<h3>'+(multi?'Add your images':'Drop your image here')+'</h3>'
+    +'<p>'+(multi?'Add as many as you like — one image per PDF page.':'PNG, JPEG, WebP or GIF. You can also paste from your clipboard.')+'</p>'
+    +'<button class="btn" id="browseBtn" type="button">'+(multi?'Choose images':'Choose image')+'</button>'
+    +(multi?'':' <button class="btn ghost" id="sampleBtn" type="button">Try a sample image</button>')
+    +'</div>';
+}
+function filebarHTML(){
+  return '<div class="filebar"><b>'+esc(current.name)+'</b><span>'+current.w+' × '+current.h+' px</span><span>'+fmtBytes(current.size)+'</span>'
+    +'<span class="spacer"><button class="small-btn" id="replaceBtn" type="button">Replace image</button></span></div>';
+}
+function buildTool(){
+  var id=activeTool, stage=$('stage'), controls=$('controls');
+  if(id==='pdf'){buildPdf(stage,controls);return;}
+  if(id==='mergepdf'){buildMerge(stage,controls);return;}
+  if(id==='splitpdf'){buildSplit(stage,controls);return;}
+  if(id==='compresspdf'){buildCompressPdf(stage,controls);return;}
+  if(id==='pdftoimage'){buildPdfToImage(stage,controls);return;}
+  if(id==='wordcounter'){buildWordCounter(stage,controls);return;}
+  if(id==='caseconverter'){buildCase(stage,controls);return;}
+  if(id==='password'){buildPassword(stage,controls);return;}
+  if(id==='qr'){buildQr(stage,controls);return;}
+  if(id==='unit'){buildUnit(stage,controls);return;}
+  if(id==='rotatepdf'){buildRotatePdf(stage,controls);return;}
+  if(id==='deletepages'){buildDeletePages(stage,controls);return;}
+  if(id==='extracttext'){buildExtractText(stage,controls);return;}
+  if(id==='duplicates'){buildDuplicates(stage,controls);return;}
+  if(id==='slug'){buildSlug(stage,controls);return;}
+  if(id==='age'){buildAge(stage,controls);return;}
+  if(id==='percentage'){buildPercentage(stage,controls);return;}
+  if(id==='colorpicker'){buildColorPicker(stage,controls);return;}
+  if(id==='gradient'){buildGradient(stage,controls);return;}
+  if(id==='json'){buildJson(stage,controls);return;}
+  if(id==='base64'){buildBase64(stage,controls);return;}
+  if(id==='uuid'){buildUuid(stage,controls);return;}
+  if(id==='hash'){buildHash(stage,controls);return;}
+  if(!current){
+    stage.innerHTML=dropzoneHTML(false);
+    controls.innerHTML='<h3>How it works</h3><p class="hint">Add an image to unlock the controls. '
+      +'Your file stays on this device — processing happens entirely in your browser, and the same image '
+      +'carries over when you switch tools.</p>'
+      +'<button class="btn ghost wide" id="sampleBtn2" type="button">Try a sample image</button>';
+    wireDropzone(false);
+    var s2=$('sampleBtn2'); if(s2)s2.addEventListener('click',sampleImage);
+    return;
+  }
+  if(id==='crop'){buildCrop(stage,controls);return;}
+  if(id==='palette'){buildPalette(stage,controls);return;}
+  if(id==='favicon'){buildFavicon(stage,controls);return;}
+
+  stage.innerHTML=filebarHTML()
+    +'<div class="preview-box"><canvas id="preview"></canvas></div>'
+    +'<div class="outbar" id="outbar"></div>';
+  controls.innerHTML=controlsHTML(id)
+    +'<button class="btn wide" id="downloadBtn" type="button">'+icon('download')+' Download result</button>'
+    +'<p class="hint">Processed locally in your browser. Your original file is never uploaded or changed.</p>';
+  wireReplace();
+  wireControls(id);
+  $('downloadBtn').addEventListener('click',downloadResult);
+  refreshPreview();
+}
+function wireReplace(){
+  var r=$('replaceBtn'); if(r)r.addEventListener('click',function(){$('fileInput').click();});
+}
+function wireDropzone(multi){
+  var dz=$('dropzone'); if(!dz)return;
+  var browse=$('browseBtn');
+  if(browse)browse.addEventListener('click',function(){$(multi?'multiInput':'fileInput').click();});
+  var sample=$('sampleBtn'); if(sample)sample.addEventListener('click',sampleImage);
+  ['dragenter','dragover'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add('drag');});});
+  ['dragleave','drop'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove('drag');});});
+  dz.addEventListener('drop',function(e){
+    var files=e.dataTransfer.files;
+    if(multi)addPdfFiles(files);
+    else if(files.length)loadImageFile(files[0],setCurrent);
+  });
+}
+$('fileInput').addEventListener('change',function(){
+  if(this.files.length)loadImageFile(this.files[0],setCurrent);
+  this.value='';
+});
+$('multiInput').addEventListener('change',function(){addPdfFiles(this.files);this.value='';});
+var IMAGE_TOOLS=['compress','convert','resize','crop','editor','rotate','blur','watermark','palette','grayscale','sepia','invert','addtext','meme','circlecrop','favicon'];
+var PDF_SINGLE_TOOLS=['splitpdf','compresspdf','pdftoimage','rotatepdf','deletepages','extracttext'];
+document.addEventListener('paste',function(e){
+  if(!activeTool||IMAGE_TOOLS.indexOf(activeTool)<0)return;
+  var items=(e.clipboardData||{}).items||[];
+  for(var i=0;i<items.length;i++){
+    if(/^image\//.test(items[i].type)){loadImageFile(items[i].getAsFile(),setCurrent);break;}
+  }
+});
+document.addEventListener('dragover',function(e){if(activeTool)e.preventDefault();});
+document.addEventListener('drop',function(e){
+  if(!activeTool)return;e.preventDefault();
+  var files=e.dataTransfer.files; if(!files.length)return;
+  if(activeTool==='pdf')addPdfFiles(files);
+  else if(activeTool==='mergepdf')addMergeFiles(files);
+  else if(PDF_SINGLE_TOOLS.indexOf(activeTool)>-1)loadSinglePdf(files[0]);
+  else if(IMAGE_TOOLS.indexOf(activeTool)>-1)loadImageFile(files[0],setCurrent);
+});
+
+var sizeTimer=null;
+function refreshPreview(){
+  var id=activeTool; if(!RENDER[id]||!current)return;
+  var pv=$('preview'); if(!pv)return;
+  var c=RENDER[id](1400);
+  pv.width=c.width;pv.height=c.height;
+  pv.getContext('2d').drawImage(c,0,0);
+  var full=RENDER[id](0), f=outFormat(id);
+  clearTimeout(sizeTimer);
+  sizeTimer=setTimeout(function(){
+    full.toBlob(function(blob){
+      var bar=$('outbar'); if(!bar||!blob)return;
+      var saved=current.size?Math.round((1-blob.size/current.size)*100):0;
+      bar.innerHTML='<span>Output <b>'+full.width+' × '+full.height+' px</b></span>'
+        +'<span>Format <b>'+extFor(f.type).toUpperCase()+'</b></span>'
+        +'<span>Size <b>'+fmtBytes(blob.size)+'</b></span>'
+        +(saved>0?'<span class="saved">'+saved+'% smaller than original</span>':'');
+    },f.type,f.q);
+  },180);
+}
+
+/* ---------- controls per tool ---------- */
+function segHTML(name,options,currentVal){
+  return '<div class="seg" data-seg="'+name+'">'+options.map(function(o){
+    return '<button type="button" data-val="'+o[0]+'" class="'+(String(currentVal)===String(o[0])?'on':'')+'">'+o[1]+'</button>';
+  }).join('')+'</div>';
+}
+function rangeHTML(id,label,min,max,val,unit){
+  return '<div class="ctrl"><label for="'+id+'">'+label+'<output id="'+id+'Out">'+val+unit+'</output></label>'
+    +'<input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+val+'"></div>';
+}
+function controlsHTML(id){
+  var st=S[id], h='<h3>Settings</h3>';
+  if(id==='compress'){
+    h+=rangeHTML('cQuality','Quality',5,100,st.quality,'%')
+      +'<div class="ctrl"><label>Output format</label>'+segHTML('cFormat',[['image/jpeg','JPEG'],['image/webp','WebP'],['image/png','PNG']],st.format)+'</div>'
+      +'<div class="ctrl"><label for="cMaxWidth">Maximum width</label><select id="cMaxWidth">'
+      +[[0,'Keep original width'],[2560,'2560 px'],[1920,'1920 px (Full HD)'],[1280,'1280 px'],[800,'800 px'],[480,'480 px']].map(function(o){
+          return '<option value="'+o[0]+'"'+(st.maxWidth===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')
+      +'</select></div>'
+      +'<p class="hint">Lower quality and a smaller maximum width both reduce file size. JPEG and WebP compress far better than PNG for photos.</p>';
+  }
+  if(id==='convert'){
+    h+='<div class="ctrl"><label>Convert to</label>'+segHTML('vFormat',[['image/png','PNG'],['image/jpeg','JPEG'],['image/webp','WebP']],st.format)+'</div>'
+      +rangeHTML('vQuality','Quality (JPEG / WebP)',5,100,st.quality,'%')
+      +'<div class="ctrl"><label for="vBg">Background for JPEG transparency</label><input type="color" id="vBg" value="'+st.bg+'"></div>'
+      +'<p class="hint">PNG keeps transparency. JPEG fills transparent areas with the background colour above. WebP is smallest for the web.</p>';
+  }
+  if(id==='resize'){
+    h+='<div class="two"><div class="ctrl"><label for="rW">Width (px)</label><input type="number" id="rW" min="1" max="12000" value="'+st.w+'"></div>'
+      +'<div class="ctrl"><label for="rH">Height (px)</label><input type="number" id="rH" min="1" max="12000" value="'+st.h+'"></div></div>'
+      +'<label class="checkline"><input type="checkbox" id="rLock"'+(st.lock?' checked':'')+'> Lock aspect ratio</label>'
+      +rangeHTML('rPct','Scale',5,200,Math.round(st.w/current.w*100),'%')
+      +'<div class="ctrl"><label>Presets (width)</label>'+segHTML('rPreset',[[1920,'1920'],[1280,'1280'],[1080,'1080'],[800,'800'],[400,'400']],'')+'</div>'
+      +'<p class="hint">Original: '+current.w+' × '+current.h+' px. Enlarging beyond the original can look soft.</p>';
+  }
+  if(id==='editor'){
+    var presets=['Normal','Vivid','Noir','Warm','Cool','Matte','Vintage'];
+    h+='<div class="ctrl"><label>Look</label>'+segHTML('ePreset',presets.map(function(p){return[p,p];}),st.preset)+'</div>'
+      +rangeHTML('eBright','Brightness',20,200,st.brightness,'%')
+      +rangeHTML('eContrast','Contrast',20,200,st.contrast,'%')
+      +rangeHTML('eSat','Saturation',0,250,st.saturation,'%')
+      +rangeHTML('eHue','Hue shift',-180,180,st.hue,'°')
+      +'<button class="btn ghost wide" id="eReset" type="button">Reset adjustments</button>';
+  }
+  if(id==='rotate'){
+    h+='<div class="ctrl"><label>Rotate 90°</label><div class="seg">'
+      +'<button type="button" id="rotL">↺ Left</button><button type="button" id="rotR">↻ Right</button></div></div>'
+      +rangeHTML('rotAngle','Straighten',-45,45,st.angle-Math.round(st.angle/90)*90,'°')
+      +'<div class="ctrl"><label>Flip</label><div class="seg">'
+      +'<button type="button" id="flipH" class="'+(st.flipH?'on':'')+'">⇋ Horizontal</button>'
+      +'<button type="button" id="flipV" class="'+(st.flipV?'on':'')+'">⇵ Vertical</button></div></div>'
+      +'<button class="btn ghost wide" id="rotReset" type="button">Reset</button>';
+  }
+  if(id==='blur'){
+    h+='<div class="ctrl"><label>Effect</label>'+segHTML('bMode',[['blur','Blur'],['pixelate','Pixelate']],st.mode)+'</div>'
+      +rangeHTML('bAmount','Strength',1,40,st.amount,'')
+      +'<p class="hint">Pixelate is best for hiding faces, names and numbers. Blur works well for soft backgrounds.</p>';
+  }
+  if(id==='watermark'){
+    h+='<div class="ctrl"><label for="wText">Watermark text</label><input type="text" id="wText" maxlength="60" value="'+esc(st.text)+'"></div>'
+      +rangeHTML('wSize','Text size',2,14,st.size,'%')
+      +rangeHTML('wOpacity','Opacity',5,100,st.opacity,'%')
+      +'<div class="ctrl"><label for="wColor">Text colour</label><input type="color" id="wColor" value="'+st.color+'"></div>'
+      +'<div class="ctrl"><label>Position</label><div class="posgrid" id="wPos">'
+      +[['tl','↖'],['tc','↑'],['tr','↗'],['ml','←'],['mc','●'],['mr','→'],['bl','↙'],['bc','↓'],['br','↘']].map(function(p){
+          return '<button type="button" data-pos="'+p[0]+'" class="'+(st.pos===p[0]?'on':'')+'" aria-label="Position '+p[0]+'">'+p[1]+'</button>';}).join('')
+      +'</div></div>'
+      +'<label class="checkline"><input type="checkbox" id="wTile"'+(st.tile?' checked':'')+'> Tile across whole image</label>';
+  }
+  if(id==='grayscale'||id==='sepia'||id==='invert'){
+    var label=id==='grayscale'?'Black & white intensity':id==='sepia'?'Sepia strength':'Invert intensity';
+    var hint=id==='grayscale'?'100% is full black and white. Lower values keep a hint of colour for a faded look.'
+      :id==='sepia'?'Higher values give a deeper antique-brown tone, like an old printed photo.'
+      :'100% is a full colour negative. 50% gives a flat grey — handy for checking the effect.';
+    h+=rangeHTML('fAmount',label,0,100,st.amount,'%')+'<p class="hint">'+hint+'</p>';
+  }
+  if(id==='addtext'){
+    h+='<div class="ctrl"><label for="atText">Your text</label><input type="text" id="atText" maxlength="80" value="'+esc(st.text)+'"></div>'
+      +rangeHTML('atSize','Text size',2,20,st.size,'%')
+      +'<div class="ctrl"><label for="atColor">Text colour</label><input type="color" id="atColor" value="'+st.color+'"></div>'
+      +'<div class="ctrl"><label>Position</label><div class="posgrid" id="atPos">'
+      +[['tl','↖'],['tc','↑'],['tr','↗'],['ml','←'],['mc','●'],['mr','→'],['bl','↙'],['bc','↓'],['br','↘']].map(function(pp){
+          return '<button type="button" data-pos="'+pp[0]+'" class="'+(st.pos===pp[0]?'on':'')+'" aria-label="Position '+pp[0]+'">'+pp[1]+'</button>';}).join('')
+      +'</div></div>'
+      +'<label class="checkline"><input type="checkbox" id="atOutline"'+(st.outline?' checked':'')+'> Dark outline (easier to read)</label>';
+  }
+  if(id==='meme'){
+    h+='<div class="ctrl"><label for="memeTop">Top text</label><input type="text" id="memeTop" maxlength="90" value="'+esc(st.top)+'"></div>'
+      +'<div class="ctrl"><label for="memeBottom">Bottom text</label><input type="text" id="memeBottom" maxlength="90" value="'+esc(st.bottom)+'"></div>'
+      +rangeHTML('memeSize','Text size',4,18,st.size,'%')
+      +'<p class="hint">Text is shown in capitals with a black outline, the classic meme style. Long lines wrap automatically.</p>';
+  }
+  if(id==='circlecrop'){
+    h+=rangeHTML('ccZoom','Zoom',100,300,st.zoom,'%')
+      +'<div class="ctrl"><label>Background outside circle</label>'+segHTML('ccBg',
+        [['transparent','Transparent'],['#ffffff','White'],['#000000','Black']],st.bg)+'</div>'
+      +'<p class="hint">Transparent downloads as a PNG with see-through corners — perfect for profile pictures and logos. Output is square, '+Math.min(current.w,current.h)+' × '+Math.min(current.w,current.h)+' px.</p>';
+  }
+  return h;
+}
+function bindRange(id,fn){
+  var el=$(id); if(!el)return;
+  el.addEventListener('input',function(){
+    var out=$(id+'Out');
+    if(out)out.textContent=el.value+(out.textContent.replace(/^-?\d+/,''));
+    fn(parseFloat(el.value)); refreshPreview();
+  });
+}
+function bindSeg(name,fn){
+  var box=document.querySelector('[data-seg="'+name+'"]'); if(!box)return;
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b)return;
+    box.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on'); fn(b.getAttribute('data-val')); refreshPreview();
+  });
+}
+var EDITOR_PRESETS={
+  Normal:{brightness:100,contrast:100,saturation:100,hue:0,gray:0,sepia:0,invert:0},
+  Vivid:{brightness:104,contrast:112,saturation:155,hue:0,gray:0,sepia:0,invert:0},
+  Noir:{brightness:102,contrast:128,saturation:100,hue:0,gray:100,sepia:0,invert:0},
+  Warm:{brightness:105,contrast:104,saturation:118,hue:-8,gray:0,sepia:32,invert:0},
+  Cool:{brightness:102,contrast:106,saturation:92,hue:12,gray:0,sepia:0,invert:0},
+  Matte:{brightness:108,contrast:82,saturation:78,hue:0,gray:0,sepia:12,invert:0},
+  Vintage:{brightness:106,contrast:92,saturation:72,hue:-6,gray:0,sepia:55,invert:0}
+};
+function wireControls(id){
+  if(id==='compress'){
+    bindRange('cQuality',function(v){S.compress.quality=v;});
+    bindSeg('cFormat',function(v){S.compress.format=v;});
+    $('cMaxWidth').addEventListener('change',function(){S.compress.maxWidth=parseInt(this.value,10);refreshPreview();});
+  }
+  if(id==='convert'){
+    bindSeg('vFormat',function(v){S.convert.format=v;});
+    bindRange('vQuality',function(v){S.convert.quality=v;});
+    $('vBg').addEventListener('input',function(){S.convert.bg=this.value;refreshPreview();});
+  }
+  if(id==='resize'){
+    var ratio=current.w/current.h;
+    function syncFromW(){if(S.resize.lock){S.resize.h=Math.max(1,Math.round(S.resize.w/ratio));$('rH').value=S.resize.h;}
+      var pct=Math.round(S.resize.w/current.w*100);$('rPct').value=Math.min(200,Math.max(5,pct));$('rPctOut').textContent=pct+'%';}
+    function syncFromH(){if(S.resize.lock){S.resize.w=Math.max(1,Math.round(S.resize.h*ratio));$('rW').value=S.resize.w;}}
+    $('rW').addEventListener('input',function(){S.resize.w=Math.max(1,parseInt(this.value,10)||1);syncFromW();refreshPreview();});
+    $('rH').addEventListener('input',function(){S.resize.h=Math.max(1,parseInt(this.value,10)||1);syncFromH();refreshPreview();});
+    $('rLock').addEventListener('change',function(){S.resize.lock=this.checked;if(this.checked){syncFromW();refreshPreview();}});
+    bindRange('rPct',function(v){S.resize.w=Math.max(1,Math.round(current.w*v/100));$('rW').value=S.resize.w;syncFromW();});
+    bindSeg('rPreset',function(v){S.resize.w=parseInt(v,10);$('rW').value=S.resize.w;syncFromW();});
+  }
+  if(id==='editor'){
+    bindSeg('ePreset',function(v){
+      S.editor.preset=v;
+      var p=EDITOR_PRESETS[v];
+      Object.keys(p).forEach(function(k){S.editor[k]=p[k];});
+      buildTool();
+    });
+    function manual(key){return function(v){S.editor[key]=v;S.editor.preset='Custom';};}
+    bindRange('eBright',manual('brightness'));
+    bindRange('eContrast',manual('contrast'));
+    bindRange('eSat',manual('saturation'));
+    bindRange('eHue',manual('hue'));
+    $('eReset').addEventListener('click',function(){
+      S.editor={preset:'Normal',brightness:100,contrast:100,saturation:100,hue:0,gray:0,sepia:0,invert:0};
+      buildTool();
+    });
+  }
+  if(id==='rotate'){
+    $('rotL').addEventListener('click',function(){S.rotate.angle-=90;buildTool();});
+    $('rotR').addEventListener('click',function(){S.rotate.angle+=90;buildTool();});
+    bindRange('rotAngle',function(v){
+      var base=Math.round(S.rotate.angle/90)*90;
+      S.rotate.angle=base+v;
+    });
+    $('flipH').addEventListener('click',function(){S.rotate.flipH=!S.rotate.flipH;this.classList.toggle('on',S.rotate.flipH);refreshPreview();});
+    $('flipV').addEventListener('click',function(){S.rotate.flipV=!S.rotate.flipV;this.classList.toggle('on',S.rotate.flipV);refreshPreview();});
+    $('rotReset').addEventListener('click',function(){S.rotate={angle:0,flipH:false,flipV:false};buildTool();});
+  }
+  if(id==='blur'){
+    bindSeg('bMode',function(v){S.blur.mode=v;});
+    bindRange('bAmount',function(v){S.blur.amount=v;});
+  }
+  if(id==='watermark'){
+    $('wText').addEventListener('input',function(){S.watermark.text=this.value;refreshPreview();});
+    bindRange('wSize',function(v){S.watermark.size=v;});
+    bindRange('wOpacity',function(v){S.watermark.opacity=v;});
+    $('wColor').addEventListener('input',function(){S.watermark.color=this.value;refreshPreview();});
+    $('wPos').addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b)return;
+      S.watermark.pos=b.getAttribute('data-pos');S.watermark.tile=false;$('wTile').checked=false;
+      this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+      refreshPreview();
+    });
+    $('wTile').addEventListener('change',function(){S.watermark.tile=this.checked;refreshPreview();});
+  }
+  if(id==='grayscale'||id==='sepia'||id==='invert'){
+    bindRange('fAmount',function(v){S[id].amount=v;});
+  }
+  if(id==='addtext'){
+    $('atText').addEventListener('input',function(){S.addtext.text=this.value;refreshPreview();});
+    bindRange('atSize',function(v){S.addtext.size=v;});
+    $('atColor').addEventListener('input',function(){S.addtext.color=this.value;refreshPreview();});
+    $('atPos').addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b)return;
+      S.addtext.pos=b.getAttribute('data-pos');
+      this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+      refreshPreview();
+    });
+    $('atOutline').addEventListener('change',function(){S.addtext.outline=this.checked;refreshPreview();});
+  }
+  if(id==='meme'){
+    $('memeTop').addEventListener('input',function(){S.meme.top=this.value;refreshPreview();});
+    $('memeBottom').addEventListener('input',function(){S.meme.bottom=this.value;refreshPreview();});
+    bindRange('memeSize',function(v){S.meme.size=v;});
+  }
+  if(id==='circlecrop'){
+    bindRange('ccZoom',function(v){S.circlecrop.zoom=v;});
+    bindSeg('ccBg',function(v){S.circlecrop.bg=v;});
+  }
+}
+
+/* ---------- crop ---------- */
+function buildCrop(stage,controls){
+  var st=S.crop;
+  stage.innerHTML=filebarHTML()
+    +'<div class="preview-box"><span class="crop-wrap" id="cropWrap"><img src="'+current.url+'" alt="Image to crop">'
+    +'<span class="crop-box" id="cropBox">'
+    +'<span class="crop-handle" data-h="nw"></span><span class="crop-handle" data-h="ne"></span>'
+    +'<span class="crop-handle" data-h="sw"></span><span class="crop-handle" data-h="se"></span></span></span></div>'
+    +'<div class="outbar" id="outbar"></div>';
+  controls.innerHTML='<h3>Settings</h3>'
+    +'<div class="ctrl"><label>Aspect ratio</label>'+segHTML('cropRatio',
+      [[0,'Free'],[1,'1:1'],[1.3333,'4:3'],[1.5,'3:2'],[1.7778,'16:9'],[0.5625,'9:16'],[0.8,'4:5']],st.ratio)+'</div>'
+    +'<p class="hint">Drag inside the box to move it. Drag a corner handle to resize. '
+    +'1:1 suits profile photos, 9:16 suits stories and reels, 16:9 suits video thumbnails.</p>'
+    +'<button class="btn ghost wide" id="cropReset" type="button">Reset crop</button>'
+    +'<button class="btn wide" id="downloadBtn" type="button">'+icon('download')+' Download cropped image</button>';
+  wireReplace();
+  $('downloadBtn').addEventListener('click',downloadResult);
+  $('cropReset').addEventListener('click',function(){st.box={x:.08,y:.08,w:.84,h:.84};applyRatio();paintCrop();});
+  bindSeg('cropRatio',function(v){st.ratio=parseFloat(v);applyRatio();paintCrop();});
+  /* bindSeg calls refreshPreview which is a no-op for crop (no canvas) — safe */
+
+  var wrap=$('cropWrap'), box=$('cropBox'), img=wrap.querySelector('img');
+  function paintCrop(){
+    var b=st.box;
+    box.style.left=(b.x*100)+'%';box.style.top=(b.y*100)+'%';
+    box.style.width=(b.w*100)+'%';box.style.height=(b.h*100)+'%';
+    var bar=$('outbar');
+    if(bar)bar.innerHTML='<span>Crop size <b>'+Math.round(b.w*current.w)+' × '+Math.round(b.h*current.h)+' px</b></span>';
+  }
+  function applyRatio(){
+    if(!st.ratio)return;
+    var b=st.box, imgRatio=current.w/current.h;
+    /* box h (fraction) = box w * imgRatio / targetRatio */
+    b.h=b.w*imgRatio/st.ratio;
+    if(b.h>0.96){b.h=0.96;b.w=b.h*st.ratio/imgRatio;}
+    b.x=Math.min(b.x,1-b.w);b.y=Math.min(b.y,1-b.h);
+    b.x=Math.max(0,b.x);b.y=Math.max(0,b.y);
+  }
+  window.__paintCrop=paintCrop;
+  paintCrop();
+  if(img.complete)paintCrop(); else img.addEventListener('load',paintCrop);
+
+  var drag=null;
+  wrap.addEventListener('pointerdown',function(e){
+    var rect=img.getBoundingClientRect();
+    var handle=e.target.getAttribute&&e.target.getAttribute('data-h');
+    drag={handle:handle||'move',startX:e.clientX,startY:e.clientY,rect:rect,box:Object.assign({},st.box)};
+    wrap.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  wrap.addEventListener('pointermove',function(e){
+    if(!drag)return;
+    var dx=(e.clientX-drag.startX)/drag.rect.width;
+    var dy=(e.clientY-drag.startY)/drag.rect.height;
+    var b=Object.assign({},drag.box), imgRatio=current.w/current.h;
+    if(drag.handle==='move'){
+      b.x=Math.min(Math.max(0,b.x+dx),1-b.w);
+      b.y=Math.min(Math.max(0,b.y+dy),1-b.h);
+    }else{
+      var right=drag.box.x+drag.box.w, bottom=drag.box.y+drag.box.h;
+      if(drag.handle.indexOf('e')>-1)b.w=drag.box.w+dx;
+      if(drag.handle.indexOf('w')>-1){b.x=drag.box.x+dx;b.w=drag.box.w-dx;}
+      if(drag.handle.indexOf('s')>-1)b.h=drag.box.h+dy;
+      if(drag.handle.indexOf('n')>-1){b.y=drag.box.y+dy;b.h=drag.box.h-dy;}
+      b.w=Math.max(.05,b.w);b.h=Math.max(.05,b.h);
+      if(st.ratio){
+        b.h=b.w*imgRatio/st.ratio;
+        if(drag.handle.indexOf('n')>-1)b.y=bottom-b.h;
+      }
+      if(b.x<0){b.w+=b.x;b.x=0;}
+      if(b.y<0){b.h+=b.y;b.y=0;}
+      if(b.x+b.w>1)b.w=1-b.x;
+      if(b.y+b.h>1)b.h=1-b.y;
+      if(st.ratio){b.w=b.h*st.ratio/imgRatio;if(drag.handle.indexOf('w')>-1)b.x=right-b.w;}
+    }
+    st.box=b;paintCrop();
+  });
+  ['pointerup','pointercancel'].forEach(function(ev){wrap.addEventListener(ev,function(){drag=null;});});
+}
+
+/* ---------- palette ---------- */
+function extractPalette(){
+  var d=scaledDims(current.w,current.h,220), c=makeCanvas(d.w,d.h), x=c.getContext('2d');
+  x.drawImage(current.img,0,0,d.w,d.h);
+  var data=x.getImageData(0,0,d.w,d.h).data, buckets={};
+  for(var i=0;i<data.length;i+=16){
+    var r=data[i],g=data[i+1],b=data[i+2],a=data[i+3];
+    if(a<128)continue;
+    var key=(r>>5)+'-'+(g>>5)+'-'+(b>>5);
+    if(!buckets[key])buckets[key]={r:0,g:0,b:0,n:0};
+    var bk=buckets[key];bk.r+=r;bk.g+=g;bk.b+=b;bk.n++;
+  }
+  var list=Object.keys(buckets).map(function(k){
+    var bk=buckets[k];
+    return{r:Math.round(bk.r/bk.n),g:Math.round(bk.g/bk.n),b:Math.round(bk.b/bk.n),n:bk.n};
+  }).sort(function(a,b){return b.n-a.n;});
+  /* keep colours that are visibly different from ones already picked */
+  var picked=[];
+  for(var j=0;j<list.length&&picked.length<8;j++){
+    var col=list[j], far=true;
+    for(var k=0;k<picked.length;k++){
+      var p=picked[k], dist=Math.abs(col.r-p.r)+Math.abs(col.g-p.g)+Math.abs(col.b-p.b);
+      if(dist<70){far=false;break;}
+    }
+    if(far)picked.push(col);
+  }
+  var total=list.reduce(function(s,c){return s+c.n;},0)||1;
+  return picked.map(function(c){
+    var hex='#'+[c.r,c.g,c.b].map(function(v){return v.toString(16).padStart(2,'0');}).join('').toUpperCase();
+    return{hex:hex,rgb:'rgb('+c.r+', '+c.g+', '+c.b+')',share:Math.max(1,Math.round(c.n/total*100))};
+  });
+}
+function buildPalette(stage,controls){
+  var colors=extractPalette();
+  S.palette.colors=colors;
+  stage.innerHTML=filebarHTML()
+    +'<div class="preview-box"><img src="'+current.url+'" alt="Image the colours were extracted from"></div>'
+    +'<div class="swatches">'+colors.map(function(c){
+        return '<button class="swatch" type="button" data-hex="'+c.hex+'"><i style="background:'+c.hex+'"></i>'
+          +'<span>'+c.hex+'</span><small>'+c.rgb+' · ~'+c.share+'%</small></button>';
+      }).join('')+'</div>'
+    +'<p class="hint" style="margin-top:12px">Tap any colour to copy its hex code.</p>';
+  controls.innerHTML='<h3>Palette</h3>'
+    +'<p class="hint">'+colors.length+' dominant colours extracted from '+esc(current.name)+'.</p>'
+    +'<button class="btn wide" id="palCss" type="button">Copy as CSS variables</button>'
+    +'<button class="btn ghost wide" id="palDownload" type="button">'+icon('download')+' Download palette image</button>';
+  wireReplace();
+  stage.querySelectorAll('.swatch').forEach(function(sw){
+    sw.addEventListener('click',function(){
+      copyText(sw.getAttribute('data-hex'));
+      toast(sw.getAttribute('data-hex')+' copied');
+    });
+  });
+  $('palCss').addEventListener('click',function(){
+    var css=':root {\n'+colors.map(function(c,i){return '  --color-'+(i+1)+': '+c.hex+';';}).join('\n')+'\n}';
+    copyText(css);toast('CSS variables copied');
+  });
+  $('palDownload').addEventListener('click',function(){
+    var w=1200,hh=760,c=makeCanvas(w,hh),x=c.getContext('2d');
+    x.fillStyle='#fffdf8';x.fillRect(0,0,w,hh);
+    x.fillStyle='#1c1a17';x.font='800 44px "Plus Jakarta Sans",sans-serif';
+    x.fillText('Colour palette',56,84);
+    x.font='500 26px "Plus Jakarta Sans",sans-serif';x.fillStyle='#6f6a5f';
+    x.fillText('Extracted from '+current.name,56,126);
+    var cols=4, cw=(w-112-(cols-1)*24)/cols;
+    colors.forEach(function(col,i){
+      var cx=56+(i%cols)*(cw+24), cy=170+Math.floor(i/cols)*270;
+      x.fillStyle=col.hex;
+      x.beginPath();x.roundRect(cx,cy,cw,170,16);x.fill();
+      x.fillStyle='#1c1a17';x.font='800 30px "Plus Jakarta Sans",sans-serif';
+      x.fillText(col.hex,cx,cy+216);
+      x.fillStyle='#6f6a5f';x.font='500 22px "Plus Jakarta Sans",sans-serif';
+      x.fillText(col.rgb,cx,cy+248);
+    });
+    c.toBlob(function(blob){downloadBlob(blob,baseName()+'-palette.png');toast('Palette downloaded');},'image/png');
+  });
+}
+function copyText(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).catch(function(){});return;}
+  var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+  ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();
+}
+
+/* ---------- images to PDF ---------- */
+function addPdfFiles(files){
+  var list=Array.prototype.slice.call(files||[]).filter(function(f){return /^image\//.test(f.type);});
+  if(!list.length){toast('Please choose image files.');return;}
+  var pending=list.length;
+  list.forEach(function(file){
+    loadImageFile(file,function(data){
+      pdfItems.push(data);
+      if(--pending===0&&activeTool==='pdf')buildTool();
+    });
+  });
+}
+function buildPdf(stage,controls){
+  var st=S.pdf;
+  if(!pdfItems.length){
+    stage.innerHTML=dropzoneHTML(true);
+  }else{
+    stage.innerHTML='<div class="filebar"><b>'+pdfItems.length+' image'+(pdfItems.length>1?'s':'')+'</b>'
+      +'<span>One image per page, in this order</span>'
+      +'<span class="spacer"><button class="small-btn" id="addMoreBtn" type="button">Add more</button>'
+      +'<button class="small-btn" id="clearPdfBtn" type="button">Clear all</button></span></div>'
+      +'<div class="pdf-list">'+pdfItems.map(function(it,i){
+          return '<div class="pdf-item"><img src="'+it.url+'" alt="'+esc(it.name)+'">'
+            +'<div class="pi-foot"><b>'+(i+1)+'</b><span>'+it.w+'×'+it.h+'</span>'
+            +'<button type="button" data-remove="'+i+'" aria-label="Remove image '+(i+1)+'">✕</button></div></div>';
+        }).join('')+'</div>';
+  }
+  controls.innerHTML='<h3>Settings</h3>'
+    +'<div class="ctrl"><label>Page size</label>'+segHTML('pdfPage',[['a4','A4'],['letter','Letter'],['fit','Fit image']],st.page)+'</div>'
+    +rangeHTML('pdfMargin','Page margin',0,120,st.margin,' pt')
+    +'<button class="btn wide" id="makePdfBtn" type="button"'+(pdfItems.length?'':' disabled')+'>'+icon('download')+' Create PDF</button>'
+    +'<p class="hint">Orientation follows each image automatically. The PDF is created on your device — images are never uploaded.</p>';
+  wireDropzone(true);
+  var add=$('addMoreBtn'); if(add)add.addEventListener('click',function(){$('multiInput').click();});
+  var clear=$('clearPdfBtn'); if(clear)clear.addEventListener('click',function(){pdfItems=[];buildTool();});
+  stage.querySelectorAll('[data-remove]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      pdfItems.splice(parseInt(btn.getAttribute('data-remove'),10),1);buildTool();
+    });
+  });
+  bindSeg('pdfPage',function(v){S.pdf.page=v;});
+  bindRange('pdfMargin',function(v){S.pdf.margin=v;});
+  var make=$('makePdfBtn');
+  if(make)make.addEventListener('click',makePdf);
+}
+function makePdf(){
+  if(!pdfItems.length)return;
+  if(!window.jspdf||!window.jspdf.jsPDF){toast('PDF library could not load. Check your connection and try again.');return;}
+  var jsPDF=window.jspdf.jsPDF, st=S.pdf;
+  var sizes={a4:[595.28,841.89],letter:[612,792]};
+  var doc=null;
+  pdfItems.forEach(function(it,i){
+    var landscape=it.w>it.h;
+    var pw,ph;
+    if(st.page==='fit'){
+      var scale=Math.min(1,1400/Math.max(it.w,it.h));
+      pw=it.w*scale*0.75;ph=it.h*scale*0.75;
+    }else{
+      var s=sizes[st.page];pw=landscape?s[1]:s[0];ph=landscape?s[0]:s[1];
+    }
+    var opts={orientation:pw>ph?'landscape':'portrait',unit:'pt',format:[pw,ph]};
+    if(i===0)doc=new jsPDF(opts);else doc.addPage([pw,ph],opts.orientation);
+    var margin=st.page==='fit'?0:st.margin;
+    var availW=pw-margin*2, availH=ph-margin*2;
+    var ratio=Math.min(availW/it.w,availH/it.h);
+    var dw=it.w*ratio, dh=it.h*ratio;
+    var c=makeCanvas(it.w,it.h),x=c.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,it.w,it.h);x.drawImage(it.img,0,0);
+    doc.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',(pw-dw)/2,(ph-dh)/2,dw,dh);
+  });
+  doc.save('images-to-pdf.pdf');
+  toast('PDF downloaded — '+pdfItems.length+' page'+(pdfItems.length>1?'s':''));
+}
+
+/* ================= PDF / Text / Utility tools ================= */
+function pdfDropHTML(title,sub,btn){
+  return '<div class="dropzone" id="dropzone"><div class="dz-icon">'+icon('pdf')+'</div>'
+    +'<h3>'+title+'</h3><p>'+sub+'</p>'
+    +'<button class="btn" id="browseBtn" type="button">'+btn+'</button></div>';
+}
+function wirePdfDrop(multi){
+  var dz=$('dropzone'); if(!dz)return;
+  $('browseBtn').addEventListener('click',function(){$(multi?'pdfInput':'pdfSingleInput').click();});
+  ['dragenter','dragover'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add('drag');});});
+  ['dragleave','drop'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove('drag');});});
+  dz.addEventListener('drop',function(e){
+    var files=e.dataTransfer.files; if(!files.length)return;
+    if(multi)addMergeFiles(files); else loadSinglePdf(files[0]);
+  });
+}
+function isPdfFile(f){return f&&(/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name));}
+function addMergeFiles(files){
+  var list=Array.prototype.slice.call(files||[]).filter(isPdfFile);
+  if(!list.length){toast('Please choose PDF files.');return;}
+  mergeFiles=mergeFiles.concat(list);
+  if(activeTool==='mergepdf')buildTool();
+  toast(list.length+' PDF'+(list.length>1?'s':'')+' added');
+}
+function loadSinglePdf(file){
+  if(!isPdfFile(file)){toast('Please choose a PDF file.');return;}
+  file.arrayBuffer().then(function(buf){
+    var bytes=new Uint8Array(buf);
+    return PDFLib.PDFDocument.load(bytes,{ignoreEncryption:true}).then(function(doc){
+      singlePdf={file:file,bytes:bytes,pages:doc.getPageCount(),name:file.name,size:file.size};
+      compressResult=null; pdfImages=[]; extractedText='';
+      if(PDF_SINGLE_TOOLS.indexOf(activeTool)>-1)buildTool();
+      toast(file.name+' — '+singlePdf.pages+' page'+(singlePdf.pages>1?'s':''));
+    });
+  }).catch(function(){toast('That PDF could not be read. It may be password-protected.');});
+}
+$('pdfInput').addEventListener('change',function(){addMergeFiles(this.files);this.value='';});
+$('pdfSingleInput').addEventListener('change',function(){if(this.files.length)loadSinglePdf(this.files[0]);this.value='';});
+function pdfFileBar(){
+  return '<div class="filebar"><b>'+esc(singlePdf.name)+'</b><span>'+singlePdf.pages+' page'+(singlePdf.pages>1?'s':'')
+    +'</span><span>'+fmtBytes(singlePdf.size)+'</span>'
+    +'<span class="spacer"><button class="small-btn" id="replacePdfBtn" type="button">Replace PDF</button></span></div>';
+}
+function wireReplacePdf(){var b=$('replacePdfBtn');if(b)b.addEventListener('click',function(){$('pdfSingleInput').click();});}
+function setBusy(btn,busy,label){
+  if(!btn)return; btn.disabled=busy;
+  if(busy){btn.dataset.label=btn.innerHTML;btn.textContent=label||'Working…';}
+  else if(btn.dataset.label)btn.innerHTML=btn.dataset.label;
+}
+function renderPdfCanvases(scale){
+  var data=singlePdf.bytes.slice();
+  return pdfjsLib.getDocument({data:data}).promise.then(function(doc){
+    var jobs=[];
+    for(var i=1;i<=doc.numPages;i++){
+      (function(pageNo){
+        jobs.push(doc.getPage(pageNo).then(function(page){
+          var vp=page.getViewport({scale:scale});
+          var c=makeCanvas(vp.width,vp.height),x=c.getContext('2d');
+          x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+          return page.render({canvasContext:x,viewport:vp}).promise.then(function(){return c;});
+        }));
+      })(i);
+    }
+    return Promise.all(jobs);
+  });
+}
+
+/* ---------- Merge PDF ---------- */
+function buildMerge(stage,controls){
+  if(!mergeFiles.length){
+    stage.innerHTML=pdfDropHTML('Drop your PDF files here','Add two or more PDFs. They merge in the order you add them.','Choose PDF files');
+  }else{
+    var total=mergeFiles.reduce(function(a,f){return a+f.size;},0);
+    stage.innerHTML='<div class="filebar"><b>'+mergeFiles.length+' PDF'+(mergeFiles.length>1?'s':'')+'</b><span>'+fmtBytes(total)+' total</span>'
+      +'<span class="spacer"><button class="small-btn" id="addMorePdf" type="button">Add more</button>'
+      +'<button class="small-btn" id="clearMerge" type="button">Clear all</button></span></div>'
+      +'<div class="file-list">'+mergeFiles.map(function(f,i){
+          return '<div class="file-row"><b>'+(i+1)+'. '+esc(f.name)+'</b><span class="fmeta">'+fmtBytes(f.size)+'</span>'
+            +'<button type="button" data-mremove="'+i+'" aria-label="Remove '+esc(f.name)+'">✕</button></div>';
+        }).join('')+'</div>'
+      +'<p class="hint" style="margin-top:14px">Files merge top to bottom, in this order.</p>';
+  }
+  controls.innerHTML='<h3>Merge</h3>'
+    +'<p class="hint">'+(mergeFiles.length<2?'Add at least two PDF files to merge them into one.':mergeFiles.length+' files ready to merge into a single PDF.')+'</p>'
+    +'<button class="btn wide" id="mergeBtn" type="button"'+(mergeFiles.length<2?' disabled':'')+'>'+icon('merge')+' Merge PDFs</button>'
+    +'<p class="hint">Merging happens on your device. Your PDFs are never uploaded.</p>';
+  wirePdfDrop(true);
+  var add=$('addMorePdf'); if(add)add.addEventListener('click',function(){$('pdfInput').click();});
+  var clr=$('clearMerge'); if(clr)clr.addEventListener('click',function(){mergeFiles=[];buildTool();});
+  stage.querySelectorAll('[data-mremove]').forEach(function(b){
+    b.addEventListener('click',function(){mergeFiles.splice(parseInt(b.getAttribute('data-mremove'),10),1);buildTool();});
+  });
+  $('mergeBtn').addEventListener('click',function(){
+    var btn=this; setBusy(btn,true,'Merging…');
+    PDFLib.PDFDocument.create().then(function(out){
+      var chain=Promise.resolve(), totalPages=0;
+      mergeFiles.forEach(function(f){
+        chain=chain.then(function(){return f.arrayBuffer();})
+          .then(function(buf){return PDFLib.PDFDocument.load(new Uint8Array(buf),{ignoreEncryption:true});})
+          .then(function(src){return out.copyPages(src,src.getPageIndices());})
+          .then(function(pages){pages.forEach(function(pg){out.addPage(pg);totalPages++;});});
+      });
+      return chain.then(function(){return out.save();}).then(function(bytes){
+        downloadBlob(new Blob([bytes],{type:'application/pdf'}),'merged.pdf');
+        toast('Merged PDF downloaded — '+totalPages+' pages, '+fmtBytes(bytes.length));
+      });
+    }).catch(function(){toast('Merge failed. One file may be password-protected.');})
+      .then(function(){setBusy(btn,false);});
+  });
+}
+
+/* ---------- Split PDF ---------- */
+var splitMode='extract';
+function parsePages(str,total){
+  var out=[],seen={};
+  String(str).split(',').forEach(function(part){
+    part=part.trim(); if(!part)return;
+    var m=part.match(/^(\d+)\s*-\s*(\d+)$/);
+    if(m){var a=+m[1],b=+m[2];if(a>b){var t=a;a=b;b=t;}
+      for(var i=a;i<=b;i++)if(i>=1&&i<=total&&!seen[i]){seen[i]=1;out.push(i);}}
+    else if(/^\d+$/.test(part)){var n=+part;if(n>=1&&n<=total&&!seen[n]){seen[n]=1;out.push(n);}}
+  });
+  return out.sort(function(a,b){return a-b;});
+}
+function buildSplit(stage,controls){
+  if(!singlePdf){
+    stage.innerHTML=pdfDropHTML('Drop your PDF here','Extract selected pages, or split every page into its own file.','Choose PDF file');
+    controls.innerHTML='<h3>How it works</h3><p class="hint">Add a PDF to choose which pages to keep. Processing happens entirely in your browser.</p>';
+    wirePdfDrop(false); return;
+  }
+  stage.innerHTML=pdfFileBar()
+    +'<div class="result-box"><div class="big-out">'+singlePdf.pages+' page'+(singlePdf.pages>1?'s':'')+'</div>'
+    +'<p class="hint" style="margin-top:6px">Original size '+fmtBytes(singlePdf.size)+'. '
+    +(splitMode==='extract'?'Type the pages to extract, for example <b>1-3, 5</b>.':'Every page becomes its own PDF, downloaded together as a ZIP.')+'</p></div>';
+  controls.innerHTML='<h3>Settings</h3>'
+    +'<div class="ctrl"><label>Mode</label>'+segHTML('splitMode',[['extract','Extract pages'],['all','Split every page']],splitMode)+'</div>'
+    +(splitMode==='extract'?'<div class="ctrl"><label for="splitPages">Pages to extract</label>'
+      +'<input type="text" id="splitPages" placeholder="e.g. 1-3, 5" value="1-'+singlePdf.pages+'"></div>':'')
+    +'<button class="btn wide" id="splitBtn" type="button">'+icon('split')+' Split PDF</button>'
+    +'<p class="hint">Your PDF never leaves this device.</p>';
+  wireReplacePdf();
+  bindSeg('splitMode',function(v){splitMode=v;buildTool();});
+  $('splitBtn').addEventListener('click',function(){
+    var btn=this;
+    var pages=splitMode==='all'
+      ? Array.apply(null,{length:singlePdf.pages}).map(function(_,i){return i+1;})
+      : parsePages($('splitPages').value,singlePdf.pages);
+    if(!pages.length){toast('Enter valid page numbers between 1 and '+singlePdf.pages+'.');return;}
+    setBusy(btn,true,'Splitting…');
+    PDFLib.PDFDocument.load(singlePdf.bytes.slice(),{ignoreEncryption:true}).then(function(src){
+      if(splitMode==='extract'){
+        return PDFLib.PDFDocument.create().then(function(out){
+          return out.copyPages(src,pages.map(function(n){return n-1;})).then(function(copied){
+            copied.forEach(function(pg){out.addPage(pg);});
+            return out.save();
+          }).then(function(bytes){
+            downloadBlob(new Blob([bytes],{type:'application/pdf'}),
+              singlePdf.name.replace(/\.pdf$/i,'')+'-pages-'+pages.join('-')+'.pdf');
+            toast('Extracted '+pages.length+' page'+(pages.length>1?'s':'')+' — '+fmtBytes(bytes.length));
+          });
+        });
+      }
+      var zip=new JSZip(), chain=Promise.resolve();
+      pages.forEach(function(n){
+        chain=chain.then(function(){return PDFLib.PDFDocument.create();}).then(function(out){
+          return out.copyPages(src,[n-1]).then(function(copied){
+            out.addPage(copied[0]); return out.save();
+          }).then(function(bytes){zip.file('page-'+n+'.pdf',bytes);});
+        });
+      });
+      return chain.then(function(){return zip.generateAsync({type:'blob'});}).then(function(blob){
+        downloadBlob(blob,singlePdf.name.replace(/\.pdf$/i,'')+'-split.zip');
+        toast('Split into '+pages.length+' PDFs — ZIP downloaded');
+      });
+    }).catch(function(){toast('Split failed. The PDF may be password-protected.');})
+      .then(function(){setBusy(btn,false);});
+  });
+}
+
+/* ---------- Compress PDF ---------- */
+var compressLevel='balanced', compressResult=null;
+function buildCompressPdf(stage,controls){
+  if(!singlePdf){
+    stage.innerHTML=pdfDropHTML('Drop your PDF here','See its size and pages, then download a smaller copy for email or uploads.','Choose PDF file');
+    controls.innerHTML='<h3>How it works</h3><p class="hint">Add a PDF to see its file information and compression options. Nothing is uploaded.</p>';
+    wirePdfDrop(false); return;
+  }
+  var resultHTML='';
+  if(compressResult){
+    var saved=Math.round((1-compressResult.size/singlePdf.size)*100);
+    resultHTML='<div class="result-box" style="margin-top:16px"><div class="big-out">'+fmtBytes(compressResult.size)+'</div>'
+      +'<p class="hint" style="margin-top:6px">Compressed from '+fmtBytes(singlePdf.size)
+      +(saved>0?' — <b style="color:#157347">'+saved+'% smaller</b>':' — this PDF was already well compressed')
+      +'.</p><button class="btn" id="dlCompressed" type="button" style="margin-top:14px">'+icon('download')+' Download compressed PDF</button></div>';
+  }
+  stage.innerHTML=pdfFileBar()
+    +'<div class="statgrid" style="margin-top:0">'
+    +'<div class="stat"><b>'+fmtBytes(singlePdf.size)+'</b><span>Original size</span></div>'
+    +'<div class="stat"><b>'+singlePdf.pages+'</b><span>Pages</span></div>'
+    +'<div class="stat"><b>'+fmtBytes(Math.round(singlePdf.size/singlePdf.pages))+'</b><span>Per page</span></div></div>'
+    +resultHTML;
+  controls.innerHTML='<h3>Compression level</h3>'
+    +'<div class="ctrl">'+segHTML('compLevel',[['light','Light'],['balanced','Balanced'],['strong','Strong']],compressLevel)+'</div>'
+    +'<p class="hint">Light keeps the sharpest pages. Strong gives the smallest file, best for scanned documents and photos. '
+    +'Pages are rebuilt as images, so selectable text becomes part of the page picture.</p>'
+    +'<button class="btn wide" id="compressPdfBtn" type="button">'+icon('compress')+' Compress PDF</button>';
+  wireReplacePdf();
+  bindSeg('compLevel',function(v){compressLevel=v;});
+  var dl=$('dlCompressed');
+  if(dl)dl.addEventListener('click',function(){
+    downloadBlob(compressResult.blob,singlePdf.name.replace(/\.pdf$/i,'')+'-compressed.pdf');
+  });
+  $('compressPdfBtn').addEventListener('click',function(){
+    var btn=this;
+    if(!window.pdfjsLib||!window.jspdf){toast('PDF libraries could not load. Check your connection.');return;}
+    var opt={light:{scale:1.6,q:.82},balanced:{scale:1.25,q:.66},strong:{scale:.95,q:.5}}[compressLevel];
+    setBusy(btn,true,'Compressing…');
+    renderPdfCanvases(opt.scale).then(function(canvases){
+      var jsPDF=window.jspdf.jsPDF, doc=null;
+      canvases.forEach(function(c,i){
+        var pw=c.width*72/(96*opt.scale), ph=c.height*72/(96*opt.scale);
+        var orient=pw>ph?'landscape':'portrait';
+        if(i===0)doc=new jsPDF({orientation:orient,unit:'pt',format:[pw,ph],compress:true});
+        else doc.addPage([pw,ph],orient);
+        doc.addImage(c.toDataURL('image/jpeg',opt.q),'JPEG',0,0,pw,ph);
+      });
+      var blob=doc.output('blob');
+      compressResult={blob:blob,size:blob.size};
+      buildTool();
+      toast('Compressed: '+fmtBytes(singlePdf.size)+' → '+fmtBytes(blob.size));
+    }).catch(function(){toast('Compression failed. The PDF may be password-protected.');setBusy(btn,false);});
+  });
+}
+
+/* ---------- PDF to Image ---------- */
+var pdfImgFormat='image/png', pdfImgScale=2, pdfImages=[];
+function buildPdfToImage(stage,controls){
+  if(!singlePdf){
+    stage.innerHTML=pdfDropHTML('Drop your PDF here','Every page becomes a PNG or JPEG image you can download.','Choose PDF file');
+    controls.innerHTML='<h3>How it works</h3><p class="hint">Add a PDF, pick a format, and convert its pages to images — all in your browser.</p>';
+    wirePdfDrop(false); return;
+  }
+  stage.innerHTML=pdfFileBar()
+    +(pdfImages.length
+      ? '<div class="thumb-grid">'+pdfImages.map(function(im,i){
+          return '<div class="thumb"><img src="'+im.url+'" alt="Page '+(i+1)+'">'
+            +'<div class="tfoot"><span>Page '+(i+1)+'</span>'
+            +'<button type="button" data-dlpage="'+i+'">Download</button></div></div>';
+        }).join('')+'</div>'
+      : '<div class="result-box"><div class="big-out">'+singlePdf.pages+' page'+(singlePdf.pages>1?'s':'')+' ready</div>'
+        +'<p class="hint" style="margin-top:6px">Tap Convert pages to turn them into images.</p></div>');
+  controls.innerHTML='<h3>Settings</h3>'
+    +'<div class="ctrl"><label>Image format</label>'+segHTML('pdfImgFmt',[['image/png','PNG'],['image/jpeg','JPEG']],pdfImgFormat)+'</div>'
+    +'<div class="ctrl"><label>Quality / size</label>'+segHTML('pdfImgScale',[[1,'Small'],[2,'Medium'],[3,'Large']],pdfImgScale)+'</div>'
+    +'<button class="btn wide" id="convertPagesBtn" type="button">'+icon('pdfimg')+' Convert pages</button>'
+    +(pdfImages.length?'<button class="btn ghost wide" id="zipPagesBtn" type="button">'+icon('download')+' Download all as ZIP</button>':'')
+    +'<p class="hint">PNG is sharpest for text. JPEG files are smaller. Large size suits printing.</p>';
+  wireReplacePdf();
+  bindSeg('pdfImgFmt',function(v){pdfImgFormat=v;});
+  bindSeg('pdfImgScale',function(v){pdfImgScale=parseFloat(v);});
+  stage.querySelectorAll('[data-dlpage]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var i=parseInt(b.getAttribute('data-dlpage'),10);
+      downloadBlob(pdfImages[i].blob,'page-'+(i+1)+'.'+extFor(pdfImgFormat));
+    });
+  });
+  var zipBtn=$('zipPagesBtn');
+  if(zipBtn)zipBtn.addEventListener('click',function(){
+    var zip=new JSZip();
+    pdfImages.forEach(function(im,i){zip.file('page-'+(i+1)+'.'+extFor(pdfImgFormat),im.blob);});
+    zip.generateAsync({type:'blob'}).then(function(blob){
+      downloadBlob(blob,singlePdf.name.replace(/\.pdf$/i,'')+'-images.zip');
+      toast(pdfImages.length+' images downloaded as ZIP');
+    });
+  });
+  $('convertPagesBtn').addEventListener('click',function(){
+    var btn=this;
+    if(!window.pdfjsLib){toast('PDF library could not load. Check your connection.');return;}
+    setBusy(btn,true,'Converting…');
+    renderPdfCanvases(pdfImgScale).then(function(canvases){
+      var jobs=canvases.map(function(c){
+        return new Promise(function(res){c.toBlob(function(blob){
+          res({blob:blob,url:URL.createObjectURL(blob)});},pdfImgFormat,.92);});
+      });
+      return Promise.all(jobs);
+    }).then(function(imgs){
+      pdfImages=imgs; buildTool();
+      toast(imgs.length+' page'+(imgs.length>1?'s':'')+' converted to images');
+    }).catch(function(){toast('Conversion failed. The PDF may be password-protected.');setBusy(btn,false);});
+  });
+}
+
+/* ---------- Word Counter ---------- */
+var savedText='';
+function textStats(t){
+  var words=(t.match(/\S+/g)||[]).length;
+  var chars=t.length, charsNoSpace=t.replace(/\s/g,'').length;
+  var sentences=(t.match(/[^.!?]+[.!?]+/g)||[]).length || (words?1:0);
+  var paras=t.trim()?t.trim().split(/\n\s*\n/).filter(function(x){return x.trim();}).length:0;
+  var freq={};
+  (t.toLowerCase().match(/[a-z][a-z'-]{2,}/g)||[]).forEach(function(w){freq[w]=(freq[w]||0)+1;});
+  var top=Object.keys(freq).sort(function(a,b){return freq[b]-freq[a];}).slice(0,8)
+    .map(function(w){return{w:w,n:freq[w]};});
+  return{words:words,chars:chars,charsNoSpace:charsNoSpace,sentences:sentences,paras:paras,
+    readMin:words/200,speakMin:words/130,top:top};
+}
+function fmtMins(m){if(m<1)return Math.max(1,Math.round(m*60))+' sec';return m.toFixed(1).replace(/\.0$/,'')+' min';}
+function buildWordCounter(stage,controls){
+  stage.innerHTML='<textarea class="big" id="wcText" placeholder="Paste or type your text here…" aria-label="Text to count">'+esc(savedText)+'</textarea>'
+    +'<div class="statgrid" id="wcStats"></div>'
+    +'<div id="wcKeywords"></div>';
+  controls.innerHTML='<h3>Word Counter</h3>'
+    +'<p class="hint">Counts update instantly as you type. Reading time assumes 200 words per minute, speaking 130.</p>'
+    +'<button class="btn ghost wide" id="wcSample" type="button">Try sample text</button>'
+    +'<button class="btn ghost wide" id="wcCopy" type="button">Copy text</button>'
+    +'<button class="btn ghost wide" id="wcClear" type="button">Clear</button>';
+  function paint(){
+    var st=textStats(savedText);
+    $('wcStats').innerHTML=
+      '<div class="stat"><b>'+st.words.toLocaleString()+'</b><span>Words</span></div>'
+      +'<div class="stat"><b>'+st.chars.toLocaleString()+'</b><span>Characters</span></div>'
+      +'<div class="stat"><b>'+st.charsNoSpace.toLocaleString()+'</b><span>Without spaces</span></div>'
+      +'<div class="stat"><b>'+st.sentences.toLocaleString()+'</b><span>Sentences</span></div>'
+      +'<div class="stat"><b>'+st.paras.toLocaleString()+'</b><span>Paragraphs</span></div>'
+      +'<div class="stat"><b>'+(st.words?fmtMins(st.readMin):'0 sec')+'</b><span>Reading time</span></div>';
+    $('wcKeywords').innerHTML=st.top.length&&st.top[0].n>1
+      ? '<h3 style="margin:20px 0 4px;font-size:16px">Most-used words</h3><div class="kw-list">'
+        +st.top.filter(function(k){return k.n>1;}).map(function(k){
+            return '<span class="kw">'+esc(k.w)+' · '+k.n+'</span>';}).join('')+'</div>'
+      : '';
+  }
+  $('wcText').addEventListener('input',function(){savedText=this.value;paint();});
+  $('wcSample').addEventListener('click',function(){
+    savedText='JamKit gives you free tools that run right in your browser. Compress an image, merge a PDF, count your words, or generate a strong password — without uploading a single file. Your documents stay on your device, where they belong.\n\nGood tools should be fast, private, and free. That is the whole idea.';
+    $('wcText').value=savedText;paint();
+  });
+  $('wcCopy').addEventListener('click',function(){copyText(savedText);toast('Text copied');});
+  $('wcClear').addEventListener('click',function(){savedText='';$('wcText').value='';paint();$('wcText').focus();});
+  paint();
+}
+
+/* ---------- Case Converter ---------- */
+var savedCase='';
+var CASES={
+  upper:function(t){return t.toUpperCase();},
+  lower:function(t){return t.toLowerCase();},
+  title:function(t){return t.toLowerCase().replace(/(^|[\s\-(\["'])(\S)/g,function(m,p,c){return p+c.toUpperCase();});},
+  sentence:function(t){return t.toLowerCase().replace(/(^\s*\S|[.!?]\s+\S)/g,function(c){return c.toUpperCase();});},
+  capitalize:function(t){return t.toLowerCase().replace(/(^|\n)(\S)/g,function(m,p,c){return p+c.toUpperCase();});},
+  alternating:function(t){var i=0;return t.split('').map(function(c){
+    if(/[a-z]/i.test(c)){return (i++%2)?c.toUpperCase():c.toLowerCase();}return c;}).join('');},
+  inverse:function(t){return t.split('').map(function(c){
+    return c===c.toUpperCase()?c.toLowerCase():c.toUpperCase();}).join('');}
+};
+function buildCase(stage,controls){
+  stage.innerHTML='<textarea class="big" id="caseText" placeholder="Paste or type your text here…" aria-label="Text to convert">'+esc(savedCase)+'</textarea>'
+    +'<div class="outbar"><span id="caseCount"></span></div>';
+  controls.innerHTML='<h3>Convert to</h3><div class="seg" id="caseBtns">'
+    +[['upper','UPPERCASE'],['lower','lowercase'],['title','Title Case'],['sentence','Sentence case'],
+      ['capitalize','Capitalize lines'],['alternating','aLtErNaTiNg'],['inverse','iNVERSE']]
+      .map(function(o){return '<button type="button" data-case="'+o[0]+'">'+o[1]+'</button>';}).join('')
+    +'</div>'
+    +'<button class="btn wide" id="caseCopy" type="button">Copy result</button>'
+    +'<button class="btn ghost wide" id="caseDownload" type="button">'+icon('download')+' Download .txt</button>'
+    +'<button class="btn ghost wide" id="caseClear" type="button">Clear</button>';
+  function count(){$('caseCount').innerHTML='<b>'+(savedCase.match(/\S+/g)||[]).length+'</b> words · <b>'+savedCase.length+'</b> characters';}
+  $('caseText').addEventListener('input',function(){savedCase=this.value;count();});
+  $('caseBtns').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b)return;
+    savedCase=CASES[b.getAttribute('data-case')](savedCase);
+    $('caseText').value=savedCase;count();
+  });
+  $('caseCopy').addEventListener('click',function(){copyText(savedCase);toast('Converted text copied');});
+  $('caseDownload').addEventListener('click',function(){
+    downloadBlob(new Blob([savedCase],{type:'text/plain'}),'converted-text.txt');toast('Text file downloaded');});
+  $('caseClear').addEventListener('click',function(){savedCase='';$('caseText').value='';count();});
+  count();
+}
+
+/* ---------- Password Generator ---------- */
+var pwOpts={len:16,upper:true,lower:true,numbers:true,symbols:true};
+function genPassword(){
+  var sets=[];
+  if(pwOpts.upper)sets.push('ABCDEFGHJKLMNPQRSTUVWXYZ');
+  if(pwOpts.lower)sets.push('abcdefghijkmnpqrstuvwxyz');
+  if(pwOpts.numbers)sets.push('23456789');
+  if(pwOpts.symbols)sets.push('!@#$%^&*()-_=+[]{}<>?');
+  if(!sets.length)sets.push('abcdefghijkmnpqrstuvwxyz');
+  var all=sets.join(''), out=[];
+  var rand=new Uint32Array(pwOpts.len+sets.length);
+  crypto.getRandomValues(rand);
+  sets.forEach(function(set,i){out.push(set[rand[i]%set.length]);});
+  for(var i=sets.length;i<pwOpts.len;i++)out.push(all[rand[i]%all.length]);
+  for(var j=out.length-1;j>0;j--){var k=rand[j]% (j+1);var tmp=out[j];out[j]=out[k];out[k]=tmp;}
+  return out.join('');
+}
+function pwEntropy(){
+  var pool=(pwOpts.upper?24:0)+(pwOpts.lower?24:0)+(pwOpts.numbers?8:0)+(pwOpts.symbols?20:0);
+  return Math.round(pwOpts.len*Math.log2(Math.max(pool,2)));
+}
+function buildPassword(stage,controls){
+  var passwords=[]; for(var i=0;i<6;i++)passwords.push(genPassword());
+  var bits=pwEntropy();
+  var label=bits<50?'Weak':bits<75?'Good':bits<100?'Strong':'Excellent';
+  var pct=Math.min(100,bits/1.28);
+  var color=bits<50?'#e05252':bits<75?'#e8a13a':'#22a35a';
+  stage.innerHTML='<div class="result-box"><div class="big-out" id="pwMain" style="font-family:ui-monospace,Menlo,monospace">'+esc(passwords[0])+'</div>'
+    +'<div class="meter"><i style="width:'+pct+'%;background:'+color+'"></i></div>'
+    +'<p class="hint" style="margin-top:8px">Strength: <b>'+label+'</b> · about '+bits+' bits of entropy</p>'
+    +'<button class="btn" id="pwCopyMain" type="button" style="margin-top:14px">Copy password</button></div>'
+    +'<div class="pw-list">'+passwords.slice(1).map(function(pw){
+        return '<div class="pw-row"><span>'+esc(pw)+'</span><button type="button" data-pwcopy="'+esc(pw)+'">Copy</button></div>';
+      }).join('')+'</div>';
+  controls.innerHTML='<h3>Settings</h3>'
+    +rangeHTML('pwLen','Length',6,64,pwOpts.len,' characters')
+    +[['pwUpper','Uppercase A–Z',pwOpts.upper],['pwLower','Lowercase a–z',pwOpts.lower],
+      ['pwNumbers','Numbers 2–9',pwOpts.numbers],['pwSymbols','Symbols !@#$',pwOpts.symbols]]
+      .map(function(o){return '<label class="checkline"><input type="checkbox" id="'+o[0]+'"'+(o[2]?' checked':'')+'> '+o[1]+'</label>';}).join('')
+    +'<button class="btn wide" id="pwGen" type="button">'+icon('lock')+' Generate new passwords</button>'
+    +'<p class="hint">Generated with your device\u2019s secure random generator. Passwords are never sent or stored anywhere.</p>';
+  $('pwLen').addEventListener('input',function(){
+    pwOpts.len=parseInt(this.value,10);
+    $('pwLenOut').textContent=pwOpts.len+' characters';
+  });
+  $('pwLen').addEventListener('change',buildTool);
+  [['pwUpper','upper'],['pwLower','lower'],['pwNumbers','numbers'],['pwSymbols','symbols']].forEach(function(pair){
+    $(pair[0]).addEventListener('change',function(){
+      pwOpts[pair[1]]=this.checked;
+      if(!pwOpts.upper&&!pwOpts.lower&&!pwOpts.numbers&&!pwOpts.symbols)pwOpts.lower=true;
+      buildTool();
+    });
+  });
+  $('pwGen').addEventListener('click',buildTool);
+  $('pwCopyMain').addEventListener('click',function(){copyText(passwords[0]);toast('Password copied');});
+  stage.querySelectorAll('[data-pwcopy]').forEach(function(b){
+    b.addEventListener('click',function(){copyText(b.getAttribute('data-pwcopy'));toast('Password copied');});
+  });
+}
+
+/* ---------- QR Code Generator ---------- */
+var qrOpts={text:'https://jamkit.site',size:320,dark:'#1c1a17',light:'#ffffff'};
+function buildQr(stage,controls){
+  stage.innerHTML='<div class="qr-stage" id="qrStage"></div>'
+    +'<p class="hint" style="margin-top:12px;text-align:center">Point your phone camera at the code to test it.</p>';
+  controls.innerHTML='<h3>Settings</h3>'
+    +'<div class="ctrl"><label for="qrText">Link or text</label>'
+    +'<input type="text" id="qrText" maxlength="500" value="'+esc(qrOpts.text)+'" placeholder="https://example.com"></div>'
+    +'<div class="ctrl"><label>Size</label>'+segHTML('qrSize',[[256,'256 px'],[320,'320 px'],[512,'512 px'],[1024,'1024 px']],qrOpts.size)+'</div>'
+    +'<div class="two"><div class="ctrl"><label for="qrDark">Code colour</label><input type="color" id="qrDark" value="'+qrOpts.dark+'"></div>'
+    +'<div class="ctrl"><label for="qrLight">Background</label><input type="color" id="qrLight" value="'+qrOpts.light+'"></div></div>'
+    +'<button class="btn wide" id="qrDownload" type="button">'+icon('download')+' Download PNG</button>'
+    +'<p class="hint">Works for links, Wi-Fi details, phone numbers and plain text. Keep strong contrast so cameras can scan it.</p>';
+  function paint(){
+    var box=$('qrStage'); box.innerHTML='';
+    if(!qrOpts.text.trim()){box.innerHTML='<p class="hint">Type a link or text to create your QR code.</p>';return;}
+    if(!window.QRCode){box.innerHTML='<p class="hint">QR library could not load. Check your connection.</p>';return;}
+    try{
+      new QRCode(box,{text:qrOpts.text,width:qrOpts.size,height:qrOpts.size,
+        colorDark:qrOpts.dark,colorLight:qrOpts.light,correctLevel:QRCode.CorrectLevel.M});
+    }catch(e){box.innerHTML='<p class="hint">That text is too long for one QR code. Try a shorter link.</p>';}
+  }
+  $('qrText').addEventListener('input',function(){qrOpts.text=this.value;paint();});
+  bindSeg('qrSize',function(v){qrOpts.size=parseInt(v,10);paint();});
+  $('qrDark').addEventListener('input',function(){qrOpts.dark=this.value;paint();});
+  $('qrLight').addEventListener('input',function(){qrOpts.light=this.value;paint();});
+  $('qrDownload').addEventListener('click',function(){
+    var box=$('qrStage'), canvas=box.querySelector('canvas'), img=box.querySelector('img');
+    function save(url){
+      fetch(url).then(function(r){return r.blob();}).then(function(blob){
+        downloadBlob(blob,'jamkit-qr.png');toast('QR code downloaded');
+      });
+    }
+    if(canvas)save(canvas.toDataURL('image/png'));
+    else if(img&&img.src)save(img.src);
+    else toast('Create a QR code first.');
+  });
+  paint();
+}
+
+/* ---------- Unit Converter ---------- */
+var UNITS={
+  Length:{base:'m',units:{Kilometres:1000,Metres:1,Centimetres:.01,Millimetres:.001,Miles:1609.344,Yards:.9144,Feet:.3048,Inches:.0254}},
+  Weight:{base:'kg',units:{Tonnes:1000,Kilograms:1,Grams:.001,Milligrams:.000001,Pounds:.45359237,Ounces:.0283495231,Stones:6.35029318}},
+  Volume:{base:'l',units:{Litres:1,Millilitres:.001,'Cubic metres':1000,Gallons:3.785411784,'Fluid ounces':.0295735296,Cups:.2365882365}},
+  Area:{base:'m²',units:{'Square metres':1,'Square kilometres':1000000,Hectares:10000,Acres:4046.8564224,'Square feet':.09290304,'Square miles':2589988.110336}},
+  Speed:{base:'m/s',units:{'Metres per second':1,'Kilometres per hour':.2777777778,'Miles per hour':.44704,Knots:.5144444444}},
+  Data:{base:'B',units:{Bytes:1,Kilobytes:1000,Megabytes:1e6,Gigabytes:1e9,Terabytes:1e12,Kibibytes:1024,Mebibytes:1048576,Gibibytes:1073741824}},
+  Temperature:{special:true,units:{Celsius:1,Fahrenheit:1,Kelvin:1}}
+};
+var unitOpts={cat:'Length',from:'Kilometres',to:'Miles',value:1};
+function convertUnit(v,cat,from,to){
+  if(cat==='Temperature'){
+    var c=from==='Celsius'?v:from==='Fahrenheit'?(v-32)*5/9:v-273.15;
+    return to==='Celsius'?c:to==='Fahrenheit'?c*9/5+32:c+273.15;
+  }
+  var u=UNITS[cat].units;
+  return v*u[from]/u[to];
+}
+function fmtNum(n){
+  if(!isFinite(n))return '—';
+  if(n!==0&&(Math.abs(n)>=1e12||Math.abs(n)<1e-6))return n.toExponential(6).replace(/\.?0+e/,'e');
+  return parseFloat(n.toPrecision(10)).toLocaleString('en-US',{maximumFractionDigits:8});
+}
+function buildUnit(stage,controls){
+  var cats=Object.keys(UNITS);
+  var names=Object.keys(UNITS[unitOpts.cat].units);
+  if(names.indexOf(unitOpts.from)<0)unitOpts.from=names[0];
+  if(names.indexOf(unitOpts.to)<0)unitOpts.to=names[1]||names[0];
+  var result=convertUnit(unitOpts.value,unitOpts.cat,unitOpts.from,unitOpts.to);
+  stage.innerHTML='<div class="result-box" style="text-align:center;padding:34px 18px">'
+    +'<div class="big-out">'+fmtNum(unitOpts.value)+' '+esc(unitOpts.from)+'</div>'
+    +'<div style="font-size:26px;color:var(--muted);margin:8px 0">=</div>'
+    +'<div class="big-out" style="color:var(--lav-ink)">'+fmtNum(result)+' '+esc(unitOpts.to)+'</div></div>'
+    +'<div class="kw-list" style="justify-content:center;margin-top:18px">'
+    +names.filter(function(n){return n!==unitOpts.from;}).slice(0,6).map(function(n){
+        return '<span class="kw">'+fmtNum(convertUnit(unitOpts.value,unitOpts.cat,unitOpts.from,n))+' '+esc(n)+'</span>';
+      }).join('')+'</div>';
+  function options(sel){return names.map(function(n){
+    return '<option'+(n===sel?' selected':'')+'>'+esc(n)+'</option>';}).join('');}
+  controls.innerHTML='<h3>Convert</h3>'
+    +'<div class="ctrl"><label for="unitCat">Category</label><select id="unitCat">'
+    +cats.map(function(c){return '<option'+(c===unitOpts.cat?' selected':'')+'>'+c+'</option>';}).join('')+'</select></div>'
+    +'<div class="ctrl"><label for="unitValue">Value</label><input type="number" id="unitValue" step="any" value="'+unitOpts.value+'"></div>'
+    +'<div class="ctrl"><label for="unitFrom">From</label><select id="unitFrom">'+options(unitOpts.from)+'</select></div>'
+    +'<button class="btn ghost wide" id="unitSwap" type="button">⇅ Swap units</button>'
+    +'<div class="ctrl"><label for="unitTo">To</label><select id="unitTo">'+options(unitOpts.to)+'</select></div>'
+    +'<button class="btn wide" id="unitCopy" type="button">Copy result</button>';
+  $('unitCat').addEventListener('change',function(){
+    unitOpts.cat=this.value;
+    var ns=Object.keys(UNITS[unitOpts.cat].units);
+    unitOpts.from=ns[0];unitOpts.to=ns[1]||ns[0];buildTool();
+  });
+  $('unitValue').addEventListener('input',function(){
+    unitOpts.value=parseFloat(this.value)||0;
+    var pos=this.selectionStart; buildTool();
+    var el=$('unitValue'); el.focus(); try{el.setSelectionRange(pos,pos);}catch(e){}
+  });
+  $('unitFrom').addEventListener('change',function(){unitOpts.from=this.value;buildTool();});
+  $('unitTo').addEventListener('change',function(){unitOpts.to=this.value;buildTool();});
+  $('unitSwap').addEventListener('click',function(){
+    var t=unitOpts.from;unitOpts.from=unitOpts.to;unitOpts.to=t;buildTool();});
+  $('unitCopy').addEventListener('click',function(){
+    copyText(fmtNum(unitOpts.value)+' '+unitOpts.from+' = '+fmtNum(result)+' '+unitOpts.to);
+    toast('Result copied');});
+}
+
+
+
+/* ---------- Favicon Generator ---------- */
+function faviconCanvas(size){
+  var c=makeCanvas(size,size),x=c.getContext('2d');
+  var side=Math.min(current.w,current.h);
+  x.imageSmoothingQuality='high';
+  x.drawImage(current.img,(current.w-side)/2,(current.h-side)/2,side,side,0,0,size,size);
+  return c;
+}
+function canvasBlob(c){return new Promise(function(res){c.toBlob(res,'image/png');});}
+function buildFavicon(stage,controls){
+  var sizes=[16,32,48,64,128,180,192,512];
+  stage.innerHTML=filebarHTML()
+    +'<div class="preview-box" style="gap:26px;flex-wrap:wrap;align-items:flex-end">'
+    +[16,32,48,96].map(function(sz){
+        return '<span style="text-align:center"><img src="'+faviconCanvas(sz*2).toDataURL('image/png')+'" width="'+sz+'" height="'+sz+'" alt="Favicon preview at '+sz+' pixels" style="box-shadow:none;border:1px solid var(--line)">'
+          +'<span style="display:block;font-size:12px;color:var(--muted);font-weight:700;margin-top:6px">'+sz+'×'+sz+'</span></span>';
+      }).join('')
+    +'</div>'
+    +'<p class="hint" style="margin-top:12px">Your image is centre-cropped to a square. Simple, bold logos read best at 16×16.</p>';
+  controls.innerHTML='<h3>Download</h3>'
+    +'<button class="btn wide" id="favIco" type="button">'+icon('download')+' Download favicon.ico</button>'
+    +'<button class="btn ghost wide" id="favZip" type="button">'+icon('download')+' Download PNG pack (ZIP)</button>'
+    +'<div class="ctrl"><label>HTML for your website</label>'
+    +'<div class="result-box mono-out" id="favHtml">&lt;link rel="icon" href="/favicon.ico" sizes="any"&gt;<br>'
+    +'&lt;link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"&gt;<br>'
+    +'&lt;link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"&gt;</div></div>'
+    +'<button class="btn ghost wide" id="favCopy" type="button">Copy HTML snippet</button>'
+    +'<p class="hint">The .ico contains 16, 32 and 48 px versions. The ZIP adds 64–512 px PNGs for Apple, Android and PWA use.</p>';
+  wireReplace();
+  $('favCopy').addEventListener('click',function(){
+    copyText('<link rel="icon" href="/favicon.ico" sizes="any">\n'
+      +'<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">\n'
+      +'<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">');
+    toast('HTML snippet copied');
+  });
+  $('favZip').addEventListener('click',function(){
+    var zip=new JSZip(), jobs=sizes.map(function(sz){
+      return canvasBlob(faviconCanvas(sz)).then(function(blob){
+        var name=sz===180?'apple-touch-icon.png':'favicon-'+sz+'x'+sz+'.png';
+        zip.file(name,blob);
+      });
+    });
+    Promise.all(jobs).then(function(){return zip.generateAsync({type:'blob'});}).then(function(blob){
+      downloadBlob(blob,'jamkit-favicons.zip');toast('Favicon PNG pack downloaded');
+    });
+  });
+  $('favIco').addEventListener('click',function(){
+    var icoSizes=[16,32,48];
+    Promise.all(icoSizes.map(function(sz){return canvasBlob(faviconCanvas(sz));}))
+    .then(function(blobs){
+      return Promise.all(blobs.map(function(b){return b.arrayBuffer();}));
+    }).then(function(buffers){
+      var headerSize=6+16*buffers.length;
+      var total=headerSize+buffers.reduce(function(a,b){return a+b.byteLength;},0);
+      var out=new Uint8Array(total), view=new DataView(out.buffer);
+      view.setUint16(0,0,true);view.setUint16(2,1,true);view.setUint16(4,buffers.length,true);
+      var offset=headerSize;
+      buffers.forEach(function(buf,i){
+        var e=6+16*i, sz=icoSizes[i];
+        out[e]=sz>=256?0:sz;out[e+1]=sz>=256?0:sz;out[e+2]=0;out[e+3]=0;
+        view.setUint16(e+4,1,true);view.setUint16(e+6,32,true);
+        view.setUint32(e+8,buf.byteLength,true);view.setUint32(e+12,offset,true);
+        out.set(new Uint8Array(buf),offset);offset+=buf.byteLength;
+      });
+      downloadBlob(new Blob([out],{type:'image/x-icon'}),'favicon.ico');
+      toast('favicon.ico downloaded');
+    }).catch(function(){toast('Could not create the .ico file in this browser.');});
+  });
+}
+
+/* ---------- Rotate PDF ---------- */
+var rotateAngle=90;
+function buildRotatePdf(stage,controls){
+  if(!singlePdf){
+    stage.innerHTML=pdfDropHTML('Drop your PDF here','Rotate all pages, or only the ones you choose.','Choose PDF file');
+    controls.innerHTML='<h3>How it works</h3><p class="hint">Add a PDF, pick a rotation, and download the fixed copy. Nothing is uploaded.</p>';
+    wirePdfDrop(false);return;
+  }
+  stage.innerHTML=pdfFileBar()
+    +'<div class="result-box"><div class="big-out">'+singlePdf.pages+' page'+(singlePdf.pages>1?'s':'')+'</div>'
+    +'<p class="hint" style="margin-top:6px">Pages will be rotated '+rotateAngle+'° clockwise. Leave the pages box empty to rotate every page.</p></div>';
+  controls.innerHTML='<h3>Settings</h3>'
+    +'<div class="ctrl"><label>Rotate by</label>'+segHTML('rotPdfAngle',[[90,'90°'],[180,'180°'],[270,'270°']],rotateAngle)+'</div>'
+    +'<div class="ctrl"><label for="rotPdfPages">Pages (blank = all)</label>'
+    +'<input type="text" id="rotPdfPages" placeholder="e.g. 1, 3-5"></div>'
+    +'<button class="btn wide" id="rotPdfBtn" type="button">'+icon('rotatepdf')+' Rotate & download</button>'
+    +'<p class="hint">Your PDF never leaves this device.</p>';
+  wireReplacePdf();
+  bindSeg('rotPdfAngle',function(v){rotateAngle=parseInt(v,10);buildTool();});
+  $('rotPdfBtn').addEventListener('click',function(){
+    var btn=this, raw=$('rotPdfPages').value.trim();
+    var pages=raw?parsePages(raw,singlePdf.pages)
+      :Array.apply(null,{length:singlePdf.pages}).map(function(_,i){return i+1;});
+    if(!pages.length){toast('Enter valid page numbers between 1 and '+singlePdf.pages+'.');return;}
+    setBusy(btn,true,'Rotating…');
+    PDFLib.PDFDocument.load(singlePdf.bytes.slice(),{ignoreEncryption:true}).then(function(doc){
+      pages.forEach(function(n){
+        var page=doc.getPage(n-1);
+        var cur=page.getRotation().angle||0;
+        page.setRotation(PDFLib.degrees((cur+rotateAngle)%360));
+      });
+      return doc.save();
+    }).then(function(bytes){
+      downloadBlob(new Blob([bytes],{type:'application/pdf'}),
+        singlePdf.name.replace(/\.pdf$/i,'')+'-rotated.pdf');
+      toast('Rotated '+pages.length+' page'+(pages.length>1?'s':'')+' — PDF downloaded');
+    }).catch(function(){toast('Rotation failed. The PDF may be password-protected.');})
+      .then(function(){setBusy(btn,false);});
+  });
+}
+
+/* ---------- Delete PDF Pages ---------- */
+function buildDeletePages(stage,controls){
+  if(!singlePdf){
+    stage.innerHTML=pdfDropHTML('Drop your PDF here','Remove the pages you do not need and keep the rest.','Choose PDF file');
+    controls.innerHTML='<h3>How it works</h3><p class="hint">Add a PDF, type the pages to remove, and download the cleaned copy.</p>';
+    wirePdfDrop(false);return;
+  }
+  stage.innerHTML=pdfFileBar()
+    +'<div class="result-box"><div class="big-out">'+singlePdf.pages+' page'+(singlePdf.pages>1?'s':'')+'</div>'
+    +'<p class="hint" style="margin-top:6px" id="delSummary">Type the pages to delete, for example <b>2, 5-7</b>.</p></div>';
+  controls.innerHTML='<h3>Settings</h3>'
+    +'<div class="ctrl"><label for="delPages">Pages to delete</label>'
+    +'<input type="text" id="delPages" placeholder="e.g. 2, 5-7"></div>'
+    +'<button class="btn wide" id="delBtn" type="button">'+icon('deletepages')+' Delete pages & download</button>'
+    +'<p class="hint">Your original PDF is not changed — you download a new copy.</p>';
+  wireReplacePdf();
+  function summary(){
+    var del=parsePages($('delPages').value,singlePdf.pages);
+    $('delSummary').innerHTML=del.length
+      ? 'Deleting <b>'+del.length+'</b> page'+(del.length>1?'s':'')+' — <b>'+(singlePdf.pages-del.length)+'</b> will remain.'
+      : 'Type the pages to delete, for example <b>2, 5-7</b>.';
+    return del;
+  }
+  $('delPages').addEventListener('input',summary);
+  $('delBtn').addEventListener('click',function(){
+    var btn=this, del=summary();
+    if(!del.length){toast('Enter the page numbers to delete.');return;}
+    if(del.length>=singlePdf.pages){toast('You cannot delete every page — keep at least one.');return;}
+    var keep=[];
+    for(var i=1;i<=singlePdf.pages;i++)if(del.indexOf(i)<0)keep.push(i);
+    setBusy(btn,true,'Deleting…');
+    PDFLib.PDFDocument.load(singlePdf.bytes.slice(),{ignoreEncryption:true}).then(function(src){
+      return PDFLib.PDFDocument.create().then(function(out){
+        return out.copyPages(src,keep.map(function(n){return n-1;})).then(function(copied){
+          copied.forEach(function(pg){out.addPage(pg);});
+          return out.save();
+        });
+      });
+    }).then(function(bytes){
+      downloadBlob(new Blob([bytes],{type:'application/pdf'}),
+        singlePdf.name.replace(/\.pdf$/i,'')+'-cleaned.pdf');
+      toast('Deleted '+del.length+' page'+(del.length>1?'s':'')+' — '+keep.length+' remain');
+    }).catch(function(){toast('Delete failed. The PDF may be password-protected.');})
+      .then(function(){setBusy(btn,false);});
+  });
+}
+
+/* ---------- Extract Text from PDF ---------- */
+var extractedText='';
+function buildExtractText(stage,controls){
+  if(!singlePdf){
+    stage.innerHTML=pdfDropHTML('Drop your PDF here','Pull the readable text out, page by page.','Choose PDF file');
+    controls.innerHTML='<h3>How it works</h3><p class="hint">Add a PDF and tap Extract text. Scanned image-only PDFs contain no readable text layer.</p>';
+    wirePdfDrop(false);return;
+  }
+  var words=extractedText?(extractedText.match(/\S+/g)||[]).length:0;
+  stage.innerHTML=pdfFileBar()
+    +(extractedText
+      ? '<textarea class="big" id="extText" aria-label="Extracted text">'+esc(extractedText)+'</textarea>'
+        +'<div class="outbar"><span><b>'+words.toLocaleString()+'</b> words</span><span><b>'+extractedText.length.toLocaleString()+'</b> characters</span></div>'
+      : '<div class="result-box"><div class="big-out">'+singlePdf.pages+' page'+(singlePdf.pages>1?'s':'')+' ready</div>'
+        +'<p class="hint" style="margin-top:6px">Tap Extract text to read the text layer of every page.</p></div>');
+  controls.innerHTML='<h3>Extract</h3>'
+    +'<button class="btn wide" id="extBtn" type="button">'+icon('extracttext')+' Extract text</button>'
+    +(extractedText
+      ? '<button class="btn ghost wide" id="extCopy" type="button">Copy all text</button>'
+        +'<button class="btn ghost wide" id="extDownload" type="button">'+icon('download')+' Download .txt</button>'
+      : '')
+    +'<p class="hint">Works on PDFs with a real text layer. Scanned documents need OCR, which this tool does not do.</p>';
+  wireReplacePdf();
+  $('extBtn').addEventListener('click',function(){
+    var btn=this;
+    if(!window.pdfjsLib){toast('PDF library could not load. Check your connection.');return;}
+    setBusy(btn,true,'Extracting…');
+    pdfjsLib.getDocument({data:singlePdf.bytes.slice()}).promise.then(function(doc){
+      var jobs=[];
+      for(var i=1;i<=doc.numPages;i++){
+        (function(pageNo){
+          jobs.push(doc.getPage(pageNo).then(function(page){
+            return page.getTextContent();
+          }).then(function(tc){
+            var lines=[], line='', lastY=null;
+            tc.items.forEach(function(item){
+              var y=item.transform?Math.round(item.transform[5]):null;
+              if(lastY!==null&&y!==null&&Math.abs(y-lastY)>2){lines.push(line);line='';}
+              line+=item.str+(item.hasEOL?'\n':' ');
+              lastY=y;
+            });
+            if(line.trim())lines.push(line);
+            return '--- Page '+pageNo+' ---\n'+lines.join('\n').replace(/[ \t]+\n/g,'\n').trim();
+          }));
+        })(i);
+      }
+      return Promise.all(jobs);
+    }).then(function(pages){
+      extractedText=pages.join('\n\n');
+      if(!extractedText.replace(/--- Page \d+ ---/g,'').trim()){
+        extractedText='';buildTool();
+        toast('No readable text found — this PDF may be scanned images.');
+        return;
+      }
+      buildTool();toast('Text extracted from '+singlePdf.pages+' pages');
+    }).catch(function(){toast('Extraction failed. The PDF may be password-protected.');setBusy(btn,false);});
+  });
+  var cp=$('extCopy'), dl=$('extDownload');
+  if(cp)cp.addEventListener('click',function(){copyText(extractedText);toast('Extracted text copied');});
+  if(dl)dl.addEventListener('click',function(){
+    downloadBlob(new Blob([extractedText],{type:'text/plain'}),
+      singlePdf.name.replace(/\.pdf$/i,'')+'-text.txt');
+    toast('Text file downloaded');
+  });
+}
+
+/* ---------- Remove Duplicate Lines ---------- */
+var dupInput='', dupMode='lines', dupCase=false;
+function dedupeText(){
+  if(dupMode==='lines'){
+    var seen={}, kept=[], removed=0;
+    dupInput.split('\n').forEach(function(line){
+      var key=dupCase?line:line.toLowerCase();
+      if(seen[key]){removed++;return;}
+      seen[key]=1;kept.push(line);
+    });
+    return{text:kept.join('\n'),removed:removed,total:dupInput?dupInput.split('\n').length:0};
+  }
+  var words=dupInput.split(/\s+/).filter(Boolean), seenW={}, keptW=[];
+  words.forEach(function(w){
+    var key=dupCase?w:w.toLowerCase();
+    if(!seenW[key]){seenW[key]=1;keptW.push(w);}
+  });
+  return{text:keptW.join(' '),removed:words.length-keptW.length,total:words.length};
+}
+function buildDuplicates(stage,controls){
+  stage.innerHTML='<textarea class="big" id="dupText" placeholder="Paste your list here — one item per line…" aria-label="Text with duplicates">'+esc(dupInput)+'</textarea>'
+    +'<div class="outbar" id="dupStats"></div>'
+    +'<h3 style="margin:20px 0 10px;font-size:16px">Cleaned result</h3>'
+    +'<textarea class="big" id="dupOut" readonly aria-label="Deduplicated result" style="min-height:180px"></textarea>';
+  controls.innerHTML='<h3>Settings</h3>'
+    +'<div class="ctrl"><label>Remove duplicate</label>'+segHTML('dupMode',[['lines','Lines'],['words','Words']],dupMode)+'</div>'
+    +'<label class="checkline"><input type="checkbox" id="dupCase"'+(dupCase?' checked':'')+'> Case-sensitive (Apple ≠ apple)</label>'
+    +'<button class="btn wide" id="dupCopy" type="button">Copy cleaned text</button>'
+    +'<button class="btn ghost wide" id="dupDownload" type="button">'+icon('download')+' Download .txt</button>'
+    +'<button class="btn ghost wide" id="dupClear" type="button">Clear</button>'
+    +'<p class="hint">The first occurrence of each '+(dupMode==='lines'?'line':'word')+' is kept, in its original position.</p>';
+  function paint(){
+    var r=dedupeText();
+    $('dupOut').value=dupInput?r.text:'';
+    $('dupStats').innerHTML=dupInput
+      ? '<span><b>'+r.total+'</b> '+(dupMode==='lines'?'lines':'words')+' in</span>'
+        +'<span class="saved">'+r.removed+' duplicate'+(r.removed===1?'':'s')+' removed</span>'
+        +'<span><b>'+(r.total-r.removed)+'</b> kept</span>'
+      : '<span>Duplicates are removed instantly as you type.</span>';
+  }
+  $('dupText').addEventListener('input',function(){dupInput=this.value;paint();});
+  bindSeg('dupMode',function(v){dupMode=v;buildTool();});
+  $('dupCase').addEventListener('change',function(){dupCase=this.checked;paint();});
+  $('dupCopy').addEventListener('click',function(){copyText(dedupeText().text);toast('Cleaned text copied');});
+  $('dupDownload').addEventListener('click',function(){
+    downloadBlob(new Blob([dedupeText().text],{type:'text/plain'}),'deduplicated.txt');
+    toast('Cleaned text downloaded');
+  });
+  $('dupClear').addEventListener('click',function(){dupInput='';buildTool();});
+  paint();
+}
+
+/* ---------- Slug Generator ---------- */
+var slugInput='', slugSep='-', slugStop=false;
+var STOPWORDS=['a','an','the','and','or','of','to','in','for','on','with','at','by','is','are','how','what','why'];
+function makeSlug(){
+  var t=slugInput.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  t=t.replace(/['’]/g,'');
+  var words=t.split(/[^a-z0-9]+/).filter(Boolean);
+  if(slugStop)words=words.filter(function(w){return STOPWORDS.indexOf(w)<0;});
+  return words.join(slugSep);
+}
+function buildSlug(stage,controls){
+  stage.innerHTML='<div class="ctrl"><label for="slugText">Title</label>'
+    +'<input type="text" id="slugText" placeholder="e.g. 10 Best Image Tools for 2026!" value="'+esc(slugInput)+'" '
+    +'style="width:100%;border:1px solid var(--line);border-radius:10px;padding:13px;background:#fff;font-size:16px;min-height:50px"></div>'
+    +'<div class="result-box" style="margin-top:18px"><span class="hint">Your slug</span>'
+    +'<div class="big-out mono-out" id="slugOut" style="margin-top:6px"></div>'
+    +'<p class="hint" id="slugMeta" style="margin-top:8px"></p></div>';
+  controls.innerHTML='<h3>Settings</h3>'
+    +'<div class="ctrl"><label>Separator</label>'+segHTML('slugSep',[['-','Hyphen -'],['_','Underscore _']],slugSep)+'</div>'
+    +'<label class="checkline"><input type="checkbox" id="slugStop"'+(slugStop?' checked':'')+'> Remove stop words (the, and, of…)</label>'
+    +'<button class="btn wide" id="slugCopy" type="button">Copy slug</button>'
+    +'<p class="hint">Hyphens are best for SEO. Short, descriptive slugs rank and share better than long ones.</p>';
+  function paint(){
+    var slug=makeSlug();
+    $('slugOut').textContent=slug||'your-slug-here';
+    $('slugMeta').textContent=slug
+      ? slug.length+' characters · '+slug.split(slugSep).length+' words'
+      : 'Start typing a title above.';
+  }
+  $('slugText').addEventListener('input',function(){slugInput=this.value;paint();});
+  bindSeg('slugSep',function(v){slugSep=v;paint();});
+  $('slugStop').addEventListener('change',function(){slugStop=this.checked;paint();});
+  $('slugCopy').addEventListener('click',function(){
+    var slug=makeSlug();
+    if(!slug){toast('Type a title first.');return;}
+    copyText(slug);toast('Slug copied: '+slug);
+  });
+  paint();
+}
+
+/* ---------- Age Calculator ---------- */
+var ageDob='', ageAt='';
+function buildAge(stage,controls){
+  var today=new Date(), todayStr=today.toISOString().slice(0,10);
+  if(!ageAt)ageAt=todayStr;
+  stage.innerHTML='<div class="calc-card"><h3>Dates</h3><div class="calc-row">'
+    +'<label>Date of birth<br><input type="date" id="ageDob" max="'+todayStr+'" value="'+ageDob+'"></label>'
+    +'<label>Age at<br><input type="date" id="ageAt" value="'+ageAt+'"></label>'
+    +'</div></div><div id="ageResult"></div>';
+  controls.innerHTML='<h3>Age Calculator</h3>'
+    +'<p class="hint">Enter a date of birth to see the exact age, total days lived, the day of the week they were born, and when the next birthday falls.</p>'
+    +'<button class="btn wide" id="ageCopy" type="button">Copy result</button>';
+  var resultText='';
+  function paint(){
+    var box=$('ageResult');
+    if(!ageDob){box.innerHTML='<p class="hint">Pick a date of birth to calculate the age.</p>';resultText='';return;}
+    var dob=new Date(ageDob+'T00:00:00'), at=new Date((ageAt||todayStr)+'T00:00:00');
+    if(isNaN(dob)||isNaN(at)||at<dob){
+      box.innerHTML='<p class="status-err">The “age at” date must be on or after the date of birth.</p>';
+      resultText='';return;
+    }
+    var years=at.getFullYear()-dob.getFullYear();
+    var months=at.getMonth()-dob.getMonth();
+    var days=at.getDate()-dob.getDate();
+    if(days<0){months--;days+=new Date(at.getFullYear(),at.getMonth(),0).getDate();}
+    if(months<0){years--;months+=12;}
+    var totalDays=Math.floor((at-dob)/86400000);
+    var next=new Date(at.getFullYear(),dob.getMonth(),dob.getDate());
+    if(next<=at)next=new Date(at.getFullYear()+1,dob.getMonth(),dob.getDate());
+    var toNext=Math.ceil((next-at)/86400000);
+    var bornDay=dob.toLocaleDateString('en-GB',{weekday:'long'});
+    resultText='Age: '+years+' years, '+months+' months, '+days+' days ('+totalDays.toLocaleString()+' days total)';
+    box.innerHTML='<div class="result-box" style="text-align:center;padding:28px 18px">'
+      +'<div class="big-out">'+years+' years, '+months+' months, '+days+' days</div>'
+      +'<p class="hint" style="margin-top:8px">Born on a '+bornDay+'</p></div>'
+      +'<div class="statgrid">'
+      +'<div class="stat"><b>'+totalDays.toLocaleString()+'</b><span>Total days</span></div>'
+      +'<div class="stat"><b>'+Math.floor(totalDays/7).toLocaleString()+'</b><span>Total weeks</span></div>'
+      +'<div class="stat"><b>'+(years*12+months).toLocaleString()+'</b><span>Total months</span></div>'
+      +'<div class="stat"><b>'+toNext+'</b><span>Days to next birthday</span></div>'
+      +'<div class="stat"><b>'+(years+1)+'</b><span>Turning</span></div>'
+      +'<div class="stat"><b style="font-size:17px;padding-top:6px">'+next.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</b><span>Next birthday</span></div>'
+      +'</div>';
+  }
+  $('ageDob').addEventListener('change',function(){ageDob=this.value;paint();});
+  $('ageAt').addEventListener('change',function(){ageAt=this.value;paint();});
+  $('ageCopy').addEventListener('click',function(){
+    if(!resultText){toast('Enter a date of birth first.');return;}
+    copyText(resultText);toast('Age copied');
+  });
+  paint();
+}
+
+/* ---------- Percentage Calculator ---------- */
+var pctVals={a:20,b:150,c:30,d:200,e:80,f:100};
+function buildPercentage(stage,controls){
+  function num(id,val){return '<input type="number" step="any" id="'+id+'" value="'+val+'" aria-label="Number">';}
+  stage.innerHTML=
+    '<div class="calc-card"><h3>What is X% of Y?</h3><div class="calc-row">'
+    +num('pctA',pctVals.a)+'<span>% of</span>'+num('pctB',pctVals.b)
+    +'<span>=</span><span class="calc-result" id="pctR1"></span></div></div>'
+    +'<div class="calc-card"><h3>X is what percent of Y?</h3><div class="calc-row">'
+    +num('pctC',pctVals.c)+'<span>is what % of</span>'+num('pctD',pctVals.d)
+    +'<span>=</span><span class="calc-result" id="pctR2"></span></div></div>'
+    +'<div class="calc-card"><h3>Percentage increase / decrease</h3><div class="calc-row">'
+    +'<span>From</span>'+num('pctE',pctVals.e)+'<span>to</span>'+num('pctF',pctVals.f)
+    +'<span>=</span><span class="calc-result" id="pctR3"></span></div></div>';
+  controls.innerHTML='<h3>Percentage Calculator</h3>'
+    +'<p class="hint">All three answers update instantly as you type. Handy for discounts, tips, marks and price changes.</p>'
+    +'<button class="btn wide" id="pctCopy" type="button">Copy all results</button>';
+  function val(id){return parseFloat($(id).value);}
+  function show(n,suffix){
+    if(!isFinite(n))return '—';
+    return fmtNum(Math.round(n*10000)/10000)+suffix;
+  }
+  function paint(){
+    pctVals={a:val('pctA'),b:val('pctB'),c:val('pctC'),d:val('pctD'),e:val('pctE'),f:val('pctF')};
+    $('pctR1').textContent=show(pctVals.a/100*pctVals.b,'');
+    $('pctR2').textContent=pctVals.d===0?'—':show(pctVals.c/pctVals.d*100,'%');
+    if(pctVals.e===0){$('pctR3').textContent='—';}
+    else{
+      var change=(pctVals.f-pctVals.e)/Math.abs(pctVals.e)*100;
+      $('pctR3').textContent=show(Math.abs(change),'% '+(change>=0?'increase':'decrease'));
+    }
+  }
+  ['pctA','pctB','pctC','pctD','pctE','pctF'].forEach(function(id){
+    $(id).addEventListener('input',paint);
+  });
+  $('pctCopy').addEventListener('click',function(){
+    copyText(pctVals.a+'% of '+pctVals.b+' = '+$('pctR1').textContent+'\n'
+      +pctVals.c+' is '+$('pctR2').textContent+' of '+pctVals.d+'\n'
+      +'From '+pctVals.e+' to '+pctVals.f+' = '+$('pctR3').textContent);
+    toast('Results copied');
+  });
+  paint();
+}
+
+/* ---------- Color Picker ---------- */
+var pickedColor='#5b7ef0';
+function hexToRgb(hex){
+  var m=hex.replace('#','');
+  if(m.length===3)m=m.split('').map(function(c){return c+c;}).join('');
+  var n=parseInt(m,16);
+  return{r:(n>>16)&255,g:(n>>8)&255,b:n&255};
+}
+function rgbToHex(r,g,b){
+  return '#'+[r,g,b].map(function(v){
+    return Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0');
+  }).join('').toUpperCase();
+}
+function rgbToHsl(r,g,b){
+  r/=255;g/=255;b/=255;
+  var max=Math.max(r,g,b),min=Math.min(r,g,b),h=0,s=0,l=(max+min)/2;
+  if(max!==min){
+    var d=max-min;
+    s=l>.5?d/(2-max-min):d/(max+min);
+    if(max===r)h=((g-b)/d+(g<b?6:0));
+    else if(max===g)h=(b-r)/d+2;
+    else h=(r-g)/d+4;
+    h*=60;
+  }
+  return{h:Math.round(h),s:Math.round(s*100),l:Math.round(l*100)};
+}
+function buildColorPicker(stage,controls){
+  stage.innerHTML='<div class="big-preview" id="cpPreview"></div>'
+    +'<h3 style="margin:20px 0 4px;font-size:16px">Tints & shades</h3>'
+    +'<p class="hint">Tap any swatch to copy its hex code.</p>'
+    +'<div class="shade-row" id="cpShades"></div>';
+  controls.innerHTML='<h3>Pick a colour</h3>'
+    +'<div class="ctrl"><label for="cpInput">Colour</label><input type="color" id="cpInput" value="'+pickedColor+'"></div>'
+    +'<div class="ctrl"><label for="cpHex">Hex code</label><input type="text" id="cpHex" maxlength="7" value="'+pickedColor.toUpperCase()+'"></div>'
+    +'<div id="cpCodes"></div>'
+    +'<button class="btn ghost wide" id="cpRandom" type="button">Random colour</button>';
+  function paint(){
+    var rgb=hexToRgb(pickedColor), hsl=rgbToHsl(rgb.r,rgb.g,rgb.b);
+    var hex=rgbToHex(rgb.r,rgb.g,rgb.b);
+    var pv=$('cpPreview');
+    pv.style.background=hex;pv.textContent=hex;
+    $('cpCodes').innerHTML=[
+      ['HEX',hex],
+      ['RGB','rgb('+rgb.r+', '+rgb.g+', '+rgb.b+')'],
+      ['HSL','hsl('+hsl.h+', '+hsl.s+'%, '+hsl.l+'%)']
+    ].map(function(row){
+      return '<div class="pw-row" style="margin-bottom:9px"><span><b>'+row[0]+'</b> '+row[1]+'</span>'
+        +'<button type="button" data-copycode="'+row[1]+'">Copy</button></div>';
+    }).join('');
+    controls.querySelectorAll('[data-copycode]').forEach(function(b){
+      b.addEventListener('click',function(){
+        copyText(b.getAttribute('data-copycode'));
+        toast(b.getAttribute('data-copycode')+' copied');
+      });
+    });
+    var mixes=[[.75,255],[.5,255],[.25,255],[0,0],[.25,0],[.5,0],[.75,0],[.9,0]];
+    /* first three are tints (toward white), rest shades (toward black); index 3 is base */
+    $('cpShades').innerHTML=mixes.map(function(mix,i){
+      var f=mix[0], target=i<3?255:0;
+      var c=i===3?hex:rgbToHex(
+        rgb.r+(target-rgb.r)*f, rgb.g+(target-rgb.g)*f, rgb.b+(target-rgb.b)*f);
+      return '<button class="shade" type="button" data-shade="'+c+'"><i style="background:'+c+'"></i><span>'+c+'</span></button>';
+    }).join('');
+    stage.querySelectorAll('[data-shade]').forEach(function(b){
+      b.addEventListener('click',function(){
+        copyText(b.getAttribute('data-shade'));
+        toast(b.getAttribute('data-shade')+' copied');
+      });
+    });
+  }
+  $('cpInput').addEventListener('input',function(){
+    pickedColor=this.value;$('cpHex').value=this.value.toUpperCase();paint();
+  });
+  $('cpHex').addEventListener('input',function(){
+    var v=this.value.trim();
+    if(/^#?[0-9a-f]{6}$/i.test(v)||/^#?[0-9a-f]{3}$/i.test(v)){
+      pickedColor=v.charAt(0)==='#'?v:'#'+v;
+      var rgb=hexToRgb(pickedColor);
+      pickedColor=rgbToHex(rgb.r,rgb.g,rgb.b).toLowerCase();
+      $('cpInput').value=pickedColor;paint();
+    }
+  });
+  $('cpRandom').addEventListener('click',function(){
+    var arr=new Uint8Array(3);crypto.getRandomValues(arr);
+    pickedColor=rgbToHex(arr[0],arr[1],arr[2]).toLowerCase();
+    $('cpInput').value=pickedColor;
+    $('cpHex').value=pickedColor.toUpperCase();
+    paint();
+  });
+  paint();
+}
+
+/* ---------- Gradient Generator ---------- */
+var gradOpts={c1:'#5b7ef0',c2:'#f26d6d',c3:'#f5c04e',use3:false,angle:135,type:'linear'};
+function gradientCSS(){
+  var stops=gradOpts.c1+', '+(gradOpts.use3?gradOpts.c3+', ':'')+gradOpts.c2;
+  return gradOpts.type==='radial'
+    ? 'radial-gradient(circle, '+stops+')'
+    : 'linear-gradient('+gradOpts.angle+'deg, '+stops+')';
+}
+function buildGradient(stage,controls){
+  stage.innerHTML='<div class="big-preview" id="gradPreview" style="height:340px"></div>'
+    +'<div class="result-box mono-out" id="gradCode" style="margin-top:16px"></div>';
+  controls.innerHTML='<h3>Settings</h3>'
+    +'<div class="two"><div class="ctrl"><label for="gradC1">Colour 1</label><input type="color" id="gradC1" value="'+gradOpts.c1+'"></div>'
+    +'<div class="ctrl"><label for="gradC2">Colour 2</label><input type="color" id="gradC2" value="'+gradOpts.c2+'"></div></div>'
+    +'<label class="checkline"><input type="checkbox" id="gradUse3"'+(gradOpts.use3?' checked':'')+'> Add a middle colour</label>'
+    +'<div class="ctrl" id="gradC3Wrap"'+(gradOpts.use3?'':' hidden')+'><label for="gradC3">Middle colour</label><input type="color" id="gradC3" value="'+gradOpts.c3+'"></div>'
+    +'<div class="ctrl"><label>Type</label>'+segHTML('gradType',[['linear','Linear'],['radial','Radial']],gradOpts.type)+'</div>'
+    +'<div class="ctrl"><label for="gradAngle">Angle<output id="gradAngleOut">'+gradOpts.angle+'°</output></label>'
+    +'<input type="range" id="gradAngle" min="0" max="360" value="'+gradOpts.angle+'"></div>'
+    +'<button class="btn wide" id="gradCopy" type="button">Copy CSS</button>'
+    +'<button class="btn ghost wide" id="gradDownload" type="button">'+icon('download')+' Download PNG (1920×1080)</button>';
+  function paint(){
+    $('gradPreview').style.background=gradientCSS();
+    $('gradCode').textContent='background: '+gradientCSS()+';';
+  }
+  $('gradC1').addEventListener('input',function(){gradOpts.c1=this.value;paint();});
+  $('gradC2').addEventListener('input',function(){gradOpts.c2=this.value;paint();});
+  $('gradC3').addEventListener('input',function(){gradOpts.c3=this.value;paint();});
+  $('gradUse3').addEventListener('change',function(){
+    gradOpts.use3=this.checked;$('gradC3Wrap').hidden=!this.checked;paint();
+  });
+  bindSeg('gradType',function(v){gradOpts.type=v;paint();});
+  $('gradAngle').addEventListener('input',function(){
+    gradOpts.angle=parseInt(this.value,10);
+    $('gradAngleOut').textContent=gradOpts.angle+'°';paint();
+  });
+  $('gradCopy').addEventListener('click',function(){
+    copyText('background: '+gradientCSS()+';');toast('CSS copied');
+  });
+  $('gradDownload').addEventListener('click',function(){
+    var c=makeCanvas(1920,1080),x=c.getContext('2d'),g;
+    var stops=[[0,gradOpts.c1]];
+    if(gradOpts.use3)stops.push([.5,gradOpts.c3]);
+    stops.push([1,gradOpts.c2]);
+    if(gradOpts.type==='radial'){
+      g=x.createRadialGradient(960,540,0,960,540,Math.hypot(960,540));
+    }else{
+      var rad=(gradOpts.angle-90)*Math.PI/180;
+      var dx=Math.cos(rad)*1100, dy=Math.sin(rad)*1100;
+      g=x.createLinearGradient(960-dx,540-dy,960+dx,540+dy);
+    }
+    stops.forEach(function(s){g.addColorStop(s[0],s[1]);});
+    x.fillStyle=g;x.fillRect(0,0,1920,1080);
+    c.toBlob(function(blob){downloadBlob(blob,'jamkit-gradient.png');toast('Gradient image downloaded');},'image/png');
+  });
+  paint();
+}
+
+/* ---------- JSON Formatter ---------- */
+var jsonInput='', jsonIndent=2;
+function buildJson(stage,controls){
+  stage.innerHTML='<textarea class="big mono-out" id="jsonText" placeholder=\'Paste JSON here, e.g. {"name":"JamKit","free":true}\' aria-label="JSON input" spellcheck="false">'+esc(jsonInput)+'</textarea>'
+    +'<div class="outbar"><span id="jsonStatus">Paste JSON, then Format, Minify or Validate.</span></div>';
+  controls.innerHTML='<h3>JSON tools</h3>'
+    +'<div class="ctrl"><label>Indent</label>'+segHTML('jsonIndent',[[2,'2 spaces'],[4,'4 spaces'],['tab','Tab']],jsonIndent)+'</div>'
+    +'<button class="btn wide" id="jsonFormat" type="button">Format / Beautify</button>'
+    +'<button class="btn ghost wide" id="jsonMinify" type="button">Minify</button>'
+    +'<button class="btn ghost wide" id="jsonValidate" type="button">Validate only</button>'
+    +'<button class="btn ghost wide" id="jsonSample" type="button">Try sample JSON</button>'
+    +'<button class="btn ghost wide" id="jsonCopy" type="button">Copy result</button>'
+    +'<button class="btn ghost wide" id="jsonDownload" type="button">'+icon('download')+' Download .json</button>'
+    +'<p class="hint">Your JSON is parsed in your browser only — safe for config files and API responses.</p>';
+  function parse(){
+    var raw=$('jsonText').value.trim();
+    if(!raw){setStatus('Paste some JSON first.',false);return null;}
+    try{
+      var data=JSON.parse(raw);
+      setStatus('Valid JSON ✓',true);
+      return data;
+    }catch(e){
+      setStatus('Invalid JSON: '+e.message,false);
+      return null;
+    }
+  }
+  function setStatus(msg,ok){
+    var el=$('jsonStatus');
+    el.textContent=msg;
+    el.className=ok?'status-ok':'status-err';
+  }
+  $('jsonText').addEventListener('input',function(){jsonInput=this.value;});
+  bindSeg('jsonIndent',function(v){jsonIndent=v==='tab'?'tab':parseInt(v,10);});
+  $('jsonFormat').addEventListener('click',function(){
+    var data=parse(); if(data===null)return;
+    jsonInput=JSON.stringify(data,null,jsonIndent==='tab'?'\t':jsonIndent);
+    $('jsonText').value=jsonInput;
+    setStatus('Formatted ✓ '+jsonInput.split('\n').length+' lines',true);
+  });
+  $('jsonMinify').addEventListener('click',function(){
+    var data=parse(); if(data===null)return;
+    jsonInput=JSON.stringify(data);
+    $('jsonText').value=jsonInput;
+    setStatus('Minified ✓ '+jsonInput.length+' characters',true);
+  });
+  $('jsonValidate').addEventListener('click',function(){parse();});
+  $('jsonSample').addEventListener('click',function(){
+    jsonInput='{"site":"JamKit","free":true,"tools":["compressor","merge-pdf","qr-generator"],"privacy":{"uploads":false,"accounts":false}}';
+    $('jsonText').value=jsonInput;
+    setStatus('Sample loaded — tap Format.',true);
+  });
+  $('jsonCopy').addEventListener('click',function(){copyText($('jsonText').value);toast('JSON copied');});
+  $('jsonDownload').addEventListener('click',function(){
+    downloadBlob(new Blob([$('jsonText').value],{type:'application/json'}),'data.json');
+    toast('JSON file downloaded');
+  });
+}
+
+/* ---------- Base64 Encoder / Decoder ---------- */
+var b64Input='', b64Mode='encode';
+function b64Encode(str){
+  var bytes=new TextEncoder().encode(str), bin='';
+  bytes.forEach(function(b){bin+=String.fromCharCode(b);});
+  return btoa(bin);
+}
+function b64Decode(str){
+  var bin=atob(str.replace(/\s+/g,''));
+  var bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function buildBase64(stage,controls){
+  stage.innerHTML='<textarea class="big mono-out" id="b64Text" placeholder="'+(b64Mode==='encode'?'Type or paste text to encode…':'Paste Base64 to decode…')+'" aria-label="Base64 input" spellcheck="false">'+esc(b64Input)+'</textarea>'
+    +'<h3 style="margin:20px 0 10px;font-size:16px">Result</h3>'
+    +'<textarea class="big mono-out" id="b64Out" readonly aria-label="Base64 result" style="min-height:160px"></textarea>'
+    +'<div class="outbar"><span id="b64Status"></span></div>';
+  controls.innerHTML='<h3>Mode</h3>'
+    +'<div class="ctrl">'+segHTML('b64Mode',[['encode','Encode → Base64'],['decode','Decode → Text']],b64Mode)+'</div>'
+    +'<button class="btn wide" id="b64Copy" type="button">Copy result</button>'
+    +'<button class="btn ghost wide" id="b64Swap" type="button">⇅ Use result as input</button>'
+    +'<button class="btn ghost wide" id="b64Clear" type="button">Clear</button>'
+    +'<p class="hint">Full Unicode support — Urdu, Arabic, emoji and accents encode and decode correctly.</p>';
+  function paint(){
+    var out=$('b64Out'), status=$('b64Status');
+    if(!b64Input){out.value='';status.textContent='Result appears instantly as you type.';status.className='';return;}
+    try{
+      out.value=b64Mode==='encode'?b64Encode(b64Input):b64Decode(b64Input);
+      status.textContent=(b64Mode==='encode'?'Encoded':'Decoded')+' ✓ '+out.value.length+' characters';
+      status.className='status-ok';
+    }catch(e){
+      out.value='';
+      status.textContent='That is not valid Base64. Check for missing characters.';
+      status.className='status-err';
+    }
+  }
+  $('b64Text').addEventListener('input',function(){b64Input=this.value;paint();});
+  bindSeg('b64Mode',function(v){b64Mode=v;buildTool();});
+  $('b64Copy').addEventListener('click',function(){
+    if(!$('b64Out').value){toast('Nothing to copy yet.');return;}
+    copyText($('b64Out').value);toast('Result copied');
+  });
+  $('b64Swap').addEventListener('click',function(){
+    if(!$('b64Out').value)return;
+    b64Input=$('b64Out').value;
+    b64Mode=b64Mode==='encode'?'decode':'encode';
+    buildTool();
+  });
+  $('b64Clear').addEventListener('click',function(){b64Input='';buildTool();});
+  paint();
+}
+
+/* ---------- UUID Generator ---------- */
+var uuidCount=10, uuidUpper=false, uuidList=[];
+function makeUuid(){
+  if(crypto.randomUUID)return crypto.randomUUID();
+  var b=new Uint8Array(16);crypto.getRandomValues(b);
+  b[6]=(b[6]&0x0f)|0x40;b[8]=(b[8]&0x3f)|0x80;
+  var hex=Array.prototype.map.call(b,function(x){return x.toString(16).padStart(2,'0');}).join('');
+  return hex.slice(0,8)+'-'+hex.slice(8,12)+'-'+hex.slice(12,16)+'-'+hex.slice(16,20)+'-'+hex.slice(20);
+}
+function buildUuid(stage,controls){
+  if(!uuidList.length){
+    uuidList=[];for(var i=0;i<uuidCount;i++)uuidList.push(makeUuid());
+  }
+  var shown=uuidList.map(function(u){return uuidUpper?u.toUpperCase():u;});
+  stage.innerHTML='<div class="pw-list" style="margin-top:0">'+shown.map(function(u){
+      return '<div class="pw-row"><span>'+u+'</span><button type="button" data-uuidcopy="'+u+'">Copy</button></div>';
+    }).join('')+'</div>';
+  controls.innerHTML='<h3>Settings</h3>'
+    +'<div class="ctrl"><label>How many</label>'+segHTML('uuidCount',[[1,'1'],[5,'5'],[10,'10'],[25,'25'],[50,'50']],uuidCount)+'</div>'
+    +'<label class="checkline"><input type="checkbox" id="uuidUpper"'+(uuidUpper?' checked':'')+'> Uppercase</label>'
+    +'<button class="btn wide" id="uuidGen" type="button">'+icon('uuid')+' Generate new UUIDs</button>'
+    +'<button class="btn ghost wide" id="uuidCopyAll" type="button">Copy all</button>'
+    +'<button class="btn ghost wide" id="uuidDownload" type="button">'+icon('download')+' Download .txt</button>'
+    +'<p class="hint">Version 4 (random) UUIDs from your device\u2019s secure random generator.</p>';
+  bindSeg('uuidCount',function(v){uuidCount=parseInt(v,10);uuidList=[];buildTool();});
+  $('uuidUpper').addEventListener('change',function(){uuidUpper=this.checked;buildTool();});
+  $('uuidGen').addEventListener('click',function(){uuidList=[];buildTool();});
+  $('uuidCopyAll').addEventListener('click',function(){
+    copyText(shown.join('\n'));toast(shown.length+' UUIDs copied');
+  });
+  $('uuidDownload').addEventListener('click',function(){
+    downloadBlob(new Blob([shown.join('\n')],{type:'text/plain'}),'uuids.txt');
+    toast('UUID list downloaded');
+  });
+  stage.querySelectorAll('[data-uuidcopy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      copyText(b.getAttribute('data-uuidcopy'));toast('UUID copied');
+    });
+  });
+}
+
+/* ---------- Hash Generator ---------- */
+var hashInput='';
+function buildHash(stage,controls){
+  stage.innerHTML='<textarea class="big" id="hashText" placeholder="Type or paste text to hash…" aria-label="Text to hash" style="min-height:160px">'+esc(hashInput)+'</textarea>'
+    +'<div id="hashOut" style="margin-top:18px"></div>';
+  controls.innerHTML='<h3>Hash Generator</h3>'
+    +'<p class="hint">SHA-1, SHA-256, SHA-384 and SHA-512 are computed instantly with your browser\u2019s Web Crypto. '
+    +'Hashes are one-way — the original text cannot be recovered from them.</p>'
+    +'<button class="btn ghost wide" id="hashSample" type="button">Try “JamKit”</button>'
+    +'<button class="btn ghost wide" id="hashClear" type="button">Clear</button>';
+  var token=0;
+  function paint(){
+    var my=++token, box=$('hashOut');
+    if(!hashInput){box.innerHTML='<p class="hint">Hashes appear here as you type.</p>';return;}
+    if(!crypto.subtle){box.innerHTML='<p class="status-err">Web Crypto is not available in this browser context.</p>';return;}
+    var data=new TextEncoder().encode(hashInput);
+    Promise.all(['SHA-1','SHA-256','SHA-384','SHA-512'].map(function(algo){
+      return crypto.subtle.digest(algo,data).then(function(buf){
+        var hex=Array.prototype.map.call(new Uint8Array(buf),function(b){
+          return b.toString(16).padStart(2,'0');
+        }).join('');
+        return{algo:algo,hex:hex};
+      });
+    })).then(function(rows){
+      if(my!==token)return;
+      box.innerHTML=rows.map(function(r){
+        return '<div class="calc-card"><h3>'+r.algo+'</h3>'
+          +'<div class="mono-out">'+r.hex+'</div>'
+          +'<button class="btn ghost" type="button" data-hashcopy="'+r.hex+'" style="margin-top:12px;min-height:42px;padding:8px 16px">Copy '+r.algo+'</button></div>';
+      }).join('');
+      box.querySelectorAll('[data-hashcopy]').forEach(function(b){
+        b.addEventListener('click',function(){
+          copyText(b.getAttribute('data-hashcopy'));toast('Hash copied');
+        });
+      });
+    });
+  }
+  $('hashText').addEventListener('input',function(){hashInput=this.value;paint();});
+  $('hashSample').addEventListener('click',function(){
+    hashInput='JamKit';$('hashText').value=hashInput;paint();
+  });
+  $('hashClear').addEventListener('click',function(){
+    hashInput='';$('hashText').value='';paint();
+  });
+  paint();
+}
+
+
+/* ================= init ================= */
+renderHome();
+</script>
+</body>
+</html>
