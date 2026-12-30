@@ -399,41 +399,30 @@ body.lang-ur .tool-hero h1{font-size:clamp(28px,6vw,44px)}
 .official-strip{margin-top:18px;background:var(--lav);border:1px solid #c9cdf2;border-radius:var(--radius);
   padding:20px 24px;font-size:15px;line-height:1.65}
 .official-strip b{font-size:16.5px}
-.contact-strip{position:relative;overflow:hidden;margin-top:22px;border-radius:20px;color:#fff;
-  border:1px solid #3b2a7a;padding:34px 36px;display:flex;flex-wrap:wrap;align-items:center;gap:22px 28px;
-  background:radial-gradient(440px 270px at 90% -45%,rgba(219,39,119,.40),transparent 65%),
-    radial-gradient(400px 250px at -8% 125%,rgba(37,99,235,.45),transparent 65%),
-    linear-gradient(120deg,#171239 0%,#2a1a63 55%,#4c1749 100%);
-  box-shadow:0 26px 50px -26px rgba(42,26,99,.65)}
-.contact-strip::before{content:"";position:absolute;inset:0 0 auto;height:3px;
+.contact-strip{position:relative;overflow:hidden;margin-top:22px;border-radius:20px;color:var(--ink);
+  border:1px solid var(--line);padding:30px 34px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 26px;
+  background:var(--panel);box-shadow:var(--shadow)}
+.contact-strip::before{content:"";position:absolute;inset:0 0 auto;height:4px;
   background:linear-gradient(90deg,#2563eb,#7c3aed,#db2777,#ffb020)}
-.contact-strip::after{content:"";position:absolute;right:-72px;top:-118px;width:258px;height:258px;
-  border:1px solid rgba(255,255,255,.16);border-radius:50%;
-  outline:1px solid rgba(255,255,255,.08);outline-offset:38px;pointer-events:none}
-.contact-strip>*{position:relative;z-index:1}
-.contact-icon{position:relative;width:66px;height:66px;flex:none;border-radius:19px;color:#fff;
-  background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#db2777);
-  border:1px solid rgba(255,255,255,.35);box-shadow:0 16px 30px -14px rgba(124,58,237,.85),inset 0 1px 0 rgba(255,255,255,.35);
+.contact-icon{width:60px;height:60px;flex:none;border-radius:16px;color:var(--lav-ink);
+  background:var(--lav);border:1px solid #c9cdf2;
   display:flex;align-items:center;justify-content:center}
-.contact-icon::after{content:"";position:absolute;top:-5px;right:-5px;width:15px;height:15px;border-radius:50%;
-  background:#ffb020;border:3px solid #241757}
-.contact-icon svg{width:31px;height:31px}
+.contact-icon svg{width:28px;height:28px}
 .contact-text{flex:1 1 280px;min-width:0}
-.contact-text h3{margin:0 0 7px;font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
-.contact-text p{margin:0;color:#d9d6f2;line-height:1.65;font-size:15px;max-width:520px}
+.contact-text h3{margin:0 0 6px;font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.contact-text p{margin:0;color:var(--muted);line-height:1.6;font-size:15px;max-width:520px}
 .contact-action{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-left:auto}
 [dir=rtl] .contact-action{margin-left:0;margin-right:auto}
 .contact-mail{display:inline-flex;align-items:center;gap:14px;color:#fff;text-decoration:none;
-  background:linear-gradient(120deg,#2563eb,#7c3aed 55%,#db2777);
-  border:1px solid rgba(255,255,255,.4);border-radius:15px;padding:14px 20px 14px 15px;min-height:66px;
-  box-shadow:0 18px 34px -16px rgba(219,39,119,.75),inset 0 1px 0 rgba(255,255,255,.35);
-  transition:transform .18s,box-shadow .18s,filter .18s}
-.contact-mail:hover{transform:translateY(-2px);filter:brightness(1.07);
-  box-shadow:0 24px 40px -16px rgba(219,39,119,.85),inset 0 1px 0 rgba(255,255,255,.35)}
+  background:var(--ink);border:1px solid var(--ink);border-radius:14px;padding:13px 20px 13px 14px;min-height:64px;
+  box-shadow:0 14px 28px -16px rgba(28,26,23,.55);
+  transition:transform .18s,box-shadow .18s,background .18s}
+.contact-mail:hover{transform:translateY(-2px);background:#33302a;
+  box-shadow:0 18px 32px -16px rgba(28,26,23,.6)}
 .contact-mail:active{transform:translateY(0)}
-.contact-mail:focus-visible{outline:3px solid #ffb020;outline-offset:3px}
-.contact-mail-icon{width:42px;height:42px;flex:none;border-radius:12px;background:rgba(255,255,255,.20);
-  border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
+.contact-mail:focus-visible{outline:3px solid var(--lav2);outline-offset:3px}
+.contact-mail-icon{width:40px;height:40px;flex:none;border-radius:11px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center}
 .contact-mail-icon svg{width:21px;height:21px}
 .contact-mail-text{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;text-align:left}
 .contact-mail-text small{font-size:12px;font-weight:700;color:rgba(255,255,255,.85);line-height:1.35}
@@ -444,13 +433,13 @@ body.lang-ur .tool-hero h1{font-size:clamp(28px,6vw,44px)}
 [dir=rtl] .contact-mail{padding:14px 15px 14px 20px}
 [dir=rtl] .contact-arrow{transform:scaleX(-1)}
 [dir=rtl] .contact-mail:hover .contact-arrow{transform:scaleX(-1) translateX(3px)}
-.contact-note{margin:0;text-align:center;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.68);line-height:1.5}
+.contact-note{margin:0;text-align:center;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.5}
 body.lang-ur .contact-mail-text small,body.lang-ur .contact-note{line-height:1.9}
 @media(max-width:640px){
-  .contact-strip{padding:27px 22px;gap:18px;border-radius:18px}
-  .contact-icon{width:56px;height:56px;border-radius:16px}
-  .contact-icon svg{width:27px;height:27px}
-  .contact-text h3{font-size:23px}
+  .contact-strip{padding:24px 20px;gap:16px;border-radius:18px}
+  .contact-icon{width:52px;height:52px;border-radius:14px}
+  .contact-icon svg{width:25px;height:25px}
+  .contact-text h3{font-size:22px}
   .contact-action{width:100%;margin-left:0}
   [dir=rtl] .contact-action{margin-right:0}
   .contact-mail{width:100%;justify-content:flex-start}
@@ -528,19 +517,20 @@ footer .logo-mark{width:24px;height:24px;vertical-align:-7px}
 .side-label{font-size:13.5px;font-weight:600;color:#7a7466;margin:18px 10px 7px}
 .side-cat{margin-top:1px;background:transparent;padding:7px 9px;min-height:46px;gap:11px;font-size:15.5px;font-weight:700;border-radius:9px}
 .side-cat.plain{background:transparent}
-.side-cat:hover,.side-cat.plain:hover{background:#e9e2d0}
-.side-cat.is-active{background:#fff;box-shadow:var(--shadow)}
-.cat-icon{width:29px;height:29px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex:none}
-.cat-icon svg{width:17px;height:17px}
+.side-cat:hover,.side-cat.plain:hover{background:var(--cat-bg,#e9e2d0)}
+.side-cat.is-active{background:var(--cat-bg,#fff);box-shadow:var(--shadow)}
+.cat-icon{width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;flex:none;
+  box-shadow:inset 0 0 0 1px rgba(28,26,23,.10),0 3px 7px -3px rgba(28,26,23,.45)}
+.cat-icon svg{width:19px;height:19px}
 .side-cat .count{margin-left:auto;font-size:13px;font-weight:600;color:#7a7466}
 [dir=rtl] .side-cat .count{margin-left:0;margin-right:auto}
 .side-cat .chev{width:18px;height:18px;color:#3a372f}
-.side-tool{padding:8px 12px 8px 49px;font-size:14px}
-[dir=rtl] .side-tool{padding:8px 49px 8px 12px}
-.side-list-row .side-tool{padding-left:49px}
-[dir=rtl] .side-list-row .side-tool{padding-left:12px;padding-right:49px}
-.side-empty{margin-left:49px}
-[dir=rtl] .side-empty{margin-left:12px;margin-right:49px}
+.side-tool{padding:8px 12px 8px 54px;font-size:14px}
+[dir=rtl] .side-tool{padding:8px 54px 8px 12px}
+.side-list-row .side-tool{padding-left:54px}
+[dir=rtl] .side-list-row .side-tool{padding-left:12px;padding-right:54px}
+.side-empty{margin-left:54px}
+[dir=rtl] .side-empty{margin-left:12px;margin-right:54px}
 .menu-btn{display:none}
 .side-close{display:none}
 .side-overlay{display:none}
@@ -998,10 +988,10 @@ var TOOLS = [
 ];
 function toolById(id){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].id===id)return TOOLS[i];return null;}
 var CATEGORIES=[
- {id:'images',name:'Images',icon:'image',color:'#c3cdfb',ink:'#3730a3',bg:'#dfe3fb',blurb:'Compress, convert, crop, meme, favicon and edit photos.'},
- {id:'pdf',name:'PDF',icon:'pdf',color:'#f6c1c1',ink:'#8c1d18',bg:'#fde3e3',blurb:'Edit text, convert to Word and PDF/A, merge, OCR and more.'},
- {id:'text',name:'Text',icon:'word',color:'#fbe08a',ink:'#7a5b00',bg:'#fff0cf',blurb:'Word count, case, duplicates and URL slugs.'},
- {id:'utilities',name:'Utilities',icon:'wrench',color:'#f9cf9f',ink:'#8a4b0f',bg:'#dcf3e4',blurb:'Passwords, QR, JSON, Base64, hashes and calculators.'}
+ {id:'images',name:'Images',icon:'image',color:'#a9c6ff',ink:'#1746c8',bg:'#dbe7ff',blurb:'Compress, convert, crop, meme, favicon and edit photos.'},
+ {id:'pdf',name:'PDF',icon:'pdf',color:'#ffafc0',ink:'#b91c3f',bg:'#ffe0e6',blurb:'Edit text, convert to Word and PDF/A, merge, OCR and more.'},
+ {id:'text',name:'Text',icon:'word',color:'#ffd94d',ink:'#6b4e00',bg:'#fff1c2',blurb:'Word count, case, duplicates and URL slugs.'},
+ {id:'utilities',name:'Utilities',icon:'wrench',color:'#ffb26b',ink:'#9a3d00',bg:'#ffe8d1',blurb:'Passwords, QR, JSON, Base64, hashes and calculators.'}
 ];
 function catById(id){for(var i=0;i<CATEGORIES.length;i++)if(CATEGORIES[i].id===id)return CATEGORIES[i];return CATEGORIES[0];}
 function catCount(id){return TOOLS.filter(function(t){return t.cat===id;}).length;}
@@ -1402,7 +1392,7 @@ function renderSide(){
     var open=!!openCats[c.id];
     return '<div class="side-group">'
       +'<button class="side-cat'+(catFilter===c.id&&!activeTool?' is-active':'')+'" data-cattoggle="'+c.id+'" type="button"'
-      +' aria-expanded="'+open+'" aria-controls="sideTools-'+c.id+'">'
+      +' style="--cat-bg:'+c.bg+'" aria-expanded="'+open+'" aria-controls="sideTools-'+c.id+'">'
       +'<span class="cat-icon" style="background:'+c.color+';color:'+c.ink+'">'+icon(c.icon)+'</span><span>'+catName(c)+'</span>'
       +' <span class="count">'+tools.length+'</span>'
       +'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>'
