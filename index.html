@@ -134,6 +134,7 @@ a{color:inherit}
 .hero .hero-sub{margin-top:14px;font-size:15.5px;font-weight:400;
   color:#33333d;max-width:900px;line-height:1.55;letter-spacing:0}
 body.lang-ur .hero .hero-sub{line-height:1.95;font-size:15.5px}
+@media(max-width:800px){.hero .hero-sub .hero-br{display:none}}
 .hero-slogan{font-size:clamp(20px,2.7vw,29px);font-weight:800;letter-spacing:-.025em;line-height:1.15;
   margin:2px 0 12px;color:var(--lav-ink)}
 .hero-private{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #9fd8b4;
@@ -677,7 +678,7 @@ a.cmp-link{color:var(--lav-ink)}
       <h1 data-i18n-html="heroTitle">Everyday tools,<br>right in your browser</h1>
       <div class="hero-slogan" data-i18n="heroSlogan">No upload. No paywall. No waiting.</div>
       <div class="hero-private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6Z"/><path d="m9 12 2 2 4-4"/></svg><b data-i18n="heroPrivate">Your files never leave your device. No upload, no server, 100% private.</b></div>
-      <p class="hero-sub" data-i18n="heroP">44 free tools for images, PDFs, text and everyday utilities — in English, Urdu and Hindi. No uploads, no ads, no Premium paywall, no sign-up. Your files never leave your device.</p>
+      <p class="hero-sub" data-i18n-html="heroP">44 free tools for images, PDFs, text and everyday utilities — in English, Urdu and Hindi. No<br class="hero-br"> uploads, no ads, no Premium paywall, no sign-up. Your files never leave your device.</p>
       <div class="hero-meta">
         <span class="pill" id="toolCountPill">44 tools</span>
         <span class="dot"><i></i><span data-i18n="runsLocally">Everything runs locally</span></span>
