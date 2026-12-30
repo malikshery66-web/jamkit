@@ -400,51 +400,30 @@ body.lang-ur .tool-hero h1{font-size:clamp(28px,6vw,44px)}
 .official-strip{margin-top:18px;background:var(--lav);border:1px solid #c9cdf2;border-radius:var(--radius);
   padding:20px 24px;font-size:15px;line-height:1.65}
 .official-strip b{font-size:16.5px}
-.contact-strip{position:relative;overflow:hidden;margin-top:22px;border-radius:20px;color:var(--ink);
-  border:1px solid var(--line);padding:30px 34px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 26px;
-  background:var(--panel);box-shadow:var(--shadow)}
-.contact-strip::before{content:"";position:absolute;inset:0 0 auto;height:4px;
-  background:linear-gradient(90deg,#2563eb,#7c3aed,#db2777,#ffb020)}
-.contact-icon{width:60px;height:60px;flex:none;border-radius:16px;color:var(--lav-ink);
-  background:var(--lav);border:1px solid #c9cdf2;
-  display:flex;align-items:center;justify-content:center}
-.contact-icon svg{width:28px;height:28px}
-.contact-text{flex:1 1 280px;min-width:0}
-.contact-text h3{margin:0 0 6px;font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
-.contact-text p{margin:0;color:var(--muted);line-height:1.6;font-size:15px;max-width:520px}
-.contact-action{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-left:auto}
+.contact-strip{margin-top:18px;border-radius:14px;color:var(--ink);border:none;
+  padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
+  background:#fff;box-shadow:0 2px 12px rgba(28,26,23,.07)}
+.contact-icon{width:42px;height:42px;flex:none;border-radius:11px;color:#4f46e5;
+  background:#e3e8ff;display:flex;align-items:center;justify-content:center}
+.contact-icon svg{width:20px;height:20px}
+.contact-text{flex:1 1 260px;min-width:0}
+.contact-text h3{margin:0 0 2px;font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.contact-text p{margin:0;color:var(--muted);line-height:1.4;font-size:13.5px}
+.contact-action{margin-left:auto}
 [dir=rtl] .contact-action{margin-left:0;margin-right:auto}
-.contact-mail{display:inline-flex;align-items:center;gap:14px;color:#fff;text-decoration:none;
-  background:var(--ink);border:1px solid var(--ink);border-radius:14px;padding:13px 20px 13px 14px;min-height:64px;
-  box-shadow:0 14px 28px -16px rgba(28,26,23,.55);
-  transition:transform .18s,box-shadow .18s,background .18s}
-.contact-mail:hover{transform:translateY(-2px);background:#33302a;
-  box-shadow:0 18px 32px -16px rgba(28,26,23,.6)}
-.contact-mail:active{transform:translateY(0)}
+.contact-mail{display:inline-flex;align-items:center;gap:7px;color:#fff;text-decoration:none;
+  background:#1c1a17;border:none;border-radius:10px;padding:10px 16px;min-height:42px;
+  font-size:14.5px;font-weight:800;letter-spacing:-.01em;transition:background .18s}
+.contact-mail:hover{background:#33302a}
 .contact-mail:focus-visible{outline:3px solid var(--lav2);outline-offset:3px}
-.contact-mail-icon{width:40px;height:40px;flex:none;border-radius:11px;background:rgba(255,255,255,.14);
-  border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center}
-.contact-mail-icon svg{width:21px;height:21px}
-.contact-mail-text{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;text-align:left}
-.contact-mail-text small{font-size:12px;font-weight:700;color:rgba(255,255,255,.85);line-height:1.35}
-.contact-mail-text b{font-size:clamp(15.5px,4.4vw,18px);font-weight:800;letter-spacing:-.01em;line-height:1.3;
-  unicode-bidi:isolate;word-break:break-all}
-.contact-arrow{width:20px;height:20px;flex:none;margin-left:2px;transition:transform .18s}
-.contact-mail:hover .contact-arrow{transform:translateX(3px)}
-[dir=rtl] .contact-mail{padding:14px 15px 14px 20px}
-[dir=rtl] .contact-arrow{transform:scaleX(-1)}
-[dir=rtl] .contact-mail:hover .contact-arrow{transform:scaleX(-1) translateX(3px)}
-.contact-note{margin:0;text-align:center;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.5}
-body.lang-ur .contact-mail-text small,body.lang-ur .contact-note{line-height:1.9}
+.contact-mail svg{width:16px;height:16px;flex:none}
+.contact-mail b{font-weight:800;unicode-bidi:isolate;word-break:break-all}
 @media(max-width:640px){
-  .contact-strip{padding:24px 20px;gap:16px;border-radius:18px}
-  .contact-icon{width:52px;height:52px;border-radius:14px}
-  .contact-icon svg{width:25px;height:25px}
-  .contact-text h3{font-size:22px}
+  .contact-strip{padding:14px;gap:10px 12px}
+  .contact-icon{width:40px;height:40px;border-radius:10px}
   .contact-action{width:100%;margin-left:0}
   [dir=rtl] .contact-action{margin-right:0}
-  .contact-mail{width:100%;justify-content:flex-start}
-  .contact-arrow{margin-left:auto}
+  .contact-mail{width:100%;justify-content:center;font-size:14px;padding:11px 14px;min-height:42px}
 }
 .footer-mail{color:var(--lav-ink);font-weight:800;text-decoration:underline;text-underline-offset:3px;
   unicode-bidi:isolate;word-break:break-all;padding:6px 2px;margin:-6px -2px}
@@ -695,11 +674,9 @@ footer .logo-mark{width:24px;height:24px;vertical-align:-7px}
       </div>
       <div class="contact-action">
         <a class="contact-mail" href="mailto:support@everyfile.site" aria-label="Email EveryFile support at support@everyfile.site">
-          <span class="contact-mail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-          <span class="contact-mail-text"><small data-i18n="contactBtn">Email us at</small><b dir="ltr">support@everyfile.site</b></span>
-          <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <b dir="ltr">support@everyfile.site</b>
         </a>
-        <p class="contact-note" data-i18n="contactNote">Tap to open your email app</p>
       </div>
     </section>
 
