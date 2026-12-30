@@ -399,6 +399,22 @@ body.lang-ur .tool-hero h1{font-size:clamp(28px,6vw,44px)}
 .official-strip{margin-top:18px;background:var(--lav);border:1px solid #c9cdf2;border-radius:var(--radius);
   padding:20px 24px;font-size:15px;line-height:1.65}
 .official-strip b{font-size:16.5px}
+.contact-strip{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px}
+.contact-icon{width:52px;height:52px;flex:none;background:var(--lav);border-radius:14px;
+  display:flex;align-items:center;justify-content:center;color:var(--lav-ink)}
+.contact-icon svg{width:26px;height:26px}
+.contact-text{flex:1 1 260px;min-width:0}
+.contact-text h3{margin:0 0 5px;font-size:19px;letter-spacing:-.01em}
+.contact-text p{margin:0;color:var(--muted);line-height:1.6;font-size:14.5px}
+.contact-mail{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+  font-weight:800;font-size:16.5px;padding:14px 20px;border-radius:12px;min-height:52px;
+  unicode-bidi:isolate;word-break:break-all}
+.contact-mail:hover{background:#33302a}
+.contact-mail svg{width:19px;height:19px;flex:none}
+.footer-mail{color:var(--lav-ink);font-weight:800;text-decoration:underline;text-underline-offset:3px;
+  unicode-bidi:isolate;word-break:break-all;padding:6px 2px;margin:-6px -2px}
+.footer-mail:hover{color:var(--ink)}
 .pw-gate{max-width:460px;margin:10px auto;text-align:center;padding:14px 6px}
 .pw-gate .dz-icon{width:64px;height:64px;margin:0 auto 16px;background:var(--lav);border-radius:16px;
   display:flex;align-items:center;justify-content:center;color:var(--lav-ink)}
@@ -636,11 +652,21 @@ footer .logo-mark{width:24px;height:24px;vertical-align:-7px}
     </div>
     <div class="official-strip" data-i18n-html="official"><b>One official name: EveryFile.</b> This is the official EveryFile site (everyfile.site). Similar-looking copy sites are not us — if a site with a look-alike name asks you to upload your files or pay, it is not EveryFile. EveryFile never uploads your files.</div>
 
+    <section class="contact-strip" aria-label="Contact EveryFile">
+      <div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+      <div class="contact-text">
+        <h3 data-i18n="contactT">Contact us</h3>
+        <p data-i18n="contactP">Questions, feedback, or a tool that isn't working? Email us and we'll get back to you.</p>
+      </div>
+      <a class="contact-mail" href="mailto:support@everyfile.site" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>support@everyfile.site</a>
+    </section>
+
     <footer>
       <span><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#efGrad)"/><rect x="3.6" y="3.6" width="40.8" height="40.8" rx="11.4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><rect x="15" y="12.5" width="6" height="23" rx="2" fill="#fff"/><rect x="15" y="12.5" width="18.5" height="5.5" rx="2.75" fill="#fff"/><rect x="15" y="30" width="18.5" height="5.5" rx="2.75" fill="#fff"/><rect x="15" y="21.25" width="14.5" height="5.5" rx="2.75" fill="#ffb020"/></svg><b>EveryFile</b> — <span data-i18n="footer1">free online tools</span></span>
       <span data-i18n="footer2">Images · PDF · Text · Utilities</span>
       <span data-i18n="footer3">All processing happens in your browser.</span>
       <span data-i18n="footer4">Official site: everyfile.site</span>
+      <span><span data-i18n="footerContact">Contact:</span> <a class="footer-mail" href="mailto:support@everyfile.site" dir="ltr">support@everyfile.site</a></span>
     </footer>
   </div>
 
@@ -1050,6 +1076,10 @@ var UI_I18N={
  footer2:['تصاویر · PDF · متن · یوٹیلیٹیز','इमेज · PDF · टेक्स्ट · यूटिलिटीज़'],
  footer3:['تمام پروسیسنگ آپ کے براؤزر میں ہوتی ہے۔','सारी प्रोसेसिंग आपके ब्राउज़र में होती है।'],
  footer4:['سرکاری سائٹ: everyfile.site','आधिकारिक साइट: everyfile.site'],
+ contactT:['رابطہ کریں','संपर्क करें'],
+ contactP:['سوال، رائے یا کوئی ٹول کام نہیں کر رہا؟ ہمیں ای میل کریں، ہم جواب دیں گے۔',
+           'सवाल, सुझाव या कोई टूल काम नहीं कर रहा? हमें ईमेल करें, हम जवाब देंगे।'],
+ footerContact:['رابطہ:','संपर्क:'],
  allToolsBack:['← تمام ٹولز','← सभी टूल'], related:['متعلقہ ٹولز','संबंधित टूल'],
  sideNoteT:['100% نجی، ڈیزائن کے مطابق','100% निजी, डिज़ाइन से'],
  toolsLabel:['ٹولز','टूल'],
