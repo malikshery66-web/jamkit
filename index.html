@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="EveryFile — 41 free online tools for images, PDFs, text and everyday utilities in English, Urdu and Hindi. Compress, convert HEIC, merge and unlock PDFs, OCR scanned documents, count words and generate QR codes. Everything runs in your browser — your files never leave your device.">
+<meta name="description" content="EveryFile — 44 free online tools for images, PDFs, text and everyday utilities in English, Urdu and Hindi. Compress, convert HEIC, merge and unlock PDFs, edit PDF text, convert PDF to Word and PDF/A, OCR scanned documents and count words. No uploads, no ads, no Premium paywall — everything runs in your browser and your files never leave your device.">
 <meta name="author" content="EveryFile">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EveryFile">
 <meta property="og:title" content="EveryFile — Free Image, PDF, Text &amp; Utility Tools">
-<meta property="og:description" content="41 free browser tools in English, Urdu and Hindi: image compressor, HEIC converter, PDF merge, unlock and OCR, word counter, password and QR generators. No sign-up, no uploads.">
+<meta property="og:description" content="44 free browser tools in English, Urdu and Hindi: PDF text editor, PDF to Word, PDF/A, free OCR, image compressor and HEIC converter. No uploads, no ads, no Premium, no sign-up.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="EveryFile — Free Online Tools">
 <meta name="twitter:description" content="Free image, PDF, text and utility tools that run entirely in your browser.">
@@ -81,6 +81,10 @@ a{color:inherit}
 .hero .cat b{background:#fff;border:1px solid #c9cdf2;border-radius:6px;padding:2px 7px;font-size:12px}
 .hero h1{font-size:clamp(44px,6vw,72px);line-height:1.02;letter-spacing:-.03em;margin:14px 0 12px;font-weight:800}
 .hero p{font-size:clamp(16px,2vw,20px);margin:0;color:#33333d;max-width:560px;line-height:1.5}
+.hero-private{display:flex;align-items:center;gap:11px;margin-top:22px;background:#fff;border:1.5px solid #9fd8b4;
+  border-radius:13px;padding:14px 18px;max-width:620px;box-shadow:0 10px 26px -18px rgba(20,83,45,.55)}
+.hero-private svg{width:26px;height:26px;flex:none;color:#157347}
+.hero-private b{font-size:clamp(16px,2.1vw,19.5px);line-height:1.4;letter-spacing:-.01em;color:var(--green-ink)}
 .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:26px;font-size:14px;font-weight:600}
 .hero-meta .pill{background:var(--ink);color:#fff;border-radius:8px;padding:7px 13px}
 .hero-meta .dot{display:inline-flex;align-items:center;gap:8px}
@@ -375,6 +379,33 @@ body.lang-ur .tool-hero h1{font-size:clamp(28px,6vw,44px)}
 @media(max-width:560px){.lang-seg button{padding:7px 8px;font-size:12.5px}.crumb .sep{display:none}
   .local-badge{display:none}.topbar{gap:8px;padding:10px 12px}
   .mobile-bar .logo{font-size:15px}.crumb button{white-space:nowrap;padding:6px 2px}}
+.compare{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.cmp-head,.cmp-row{display:grid;grid-template-columns:1fr 1fr}
+.cmp-head div{padding:14px 20px;font-weight:800;font-size:15px}
+.cmp-head .bad{background:#f3efe3;color:var(--muted)}
+.cmp-head .good{background:var(--green);color:var(--green-ink)}
+.cmp-row{border-top:1px solid var(--line)}
+.cmp-row>div{padding:16px 20px;line-height:1.6;font-size:14.5px}
+.cmp-row .bad{color:var(--muted)}
+.cmp-row .good{background:#f2faf4;font-weight:600}
+.cmp-row .x{color:#b3261e;font-weight:800;margin-right:7px}
+.cmp-row .tick{color:#157347;font-weight:800;margin-right:7px}
+[dir=rtl] .cmp-row .x,[dir=rtl] .cmp-row .tick{margin-right:0;margin-left:7px}
+.cmp-link{display:inline-block;margin-top:8px;background:none;border:0;padding:4px 0;font-weight:800;color:var(--lav-ink);font-size:14px;text-align:left}
+[dir=rtl] .cmp-link{text-align:right}
+.cmp-link:hover{text-decoration:underline}
+.pdf-edit-wrap{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;line-height:0}
+.pdf-edit-wrap canvas{width:100%;height:auto;display:block}
+.pdf-edit-wrap svg{position:absolute;inset:0;width:100%;height:100%}
+.pdf-edit-wrap .txtbox{fill:rgba(61,71,168,.08);stroke:rgba(61,71,168,.45);stroke-width:1;cursor:pointer}
+.pdf-edit-wrap .txtbox:hover{fill:rgba(61,71,168,.2)}
+.pdf-edit-wrap .txtbox.sel{fill:rgba(255,224,138,.55);stroke:#b8860b;stroke-width:1.6}
+.pdf-edit-wrap .txtbox.edited{fill:#fff;stroke:#157347}
+.pdf-edit-wrap text{pointer-events:none;font-family:"Plus Jakarta Sans","Noto Nastaliq Urdu","Noto Sans Devanagari",sans-serif}
+.page-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;font-weight:700;font-size:14.5px}
+.page-nav .spacer{margin-left:auto}
+[dir=rtl] .page-nav .spacer{margin-left:0;margin-right:auto}
+@media(max-width:640px){.cmp-head,.cmp-row{grid-template-columns:1fr}.cmp-row .bad{padding-bottom:4px}.cmp-row .good{padding-top:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -414,11 +445,13 @@ body.lang-ur .tool-hero h1{font-size:clamp(28px,6vw,44px)}
     <section class="hero">
       <span class="cat"><b>EveryFile</b> <span data-i18n="heroCat">Free online tools</span></span>
       <h1 data-i18n-html="heroTitle">Everyday tools,<br>right in your browser</h1>
-      <p data-i18n="heroP">41 free tools for images, PDFs, text and everyday utilities — in English, Urdu and Hindi. Fast, private, no sign-up. Your files never leave your device.</p>
+      <p data-i18n="heroP">44 free tools for images, PDFs, text and everyday utilities — in English, Urdu and Hindi. No uploads, no ads, no Premium paywall, no sign-up. Your files never leave your device.</p>
+      <div class="hero-private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6Z"/><path d="m9 12 2 2 4-4"/></svg><b data-i18n="heroPrivate">Your files never leave your device. No upload, no server, 100% private.</b></div>
       <div class="hero-meta">
-        <span class="pill" id="toolCountPill">41 tools</span>
+        <span class="pill" id="toolCountPill">44 tools</span>
         <span class="dot"><i></i><span data-i18n="runsLocally">Everything runs locally</span></span>
         <span data-i18n="noSignup">No sign-up · No watermarks</span>
+        <span data-i18n="noAds">No ads · No Premium upsell</span>
       </div>
       <svg class="hero-art" viewBox="0 0 24 24" fill="none" stroke="#3d47a8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
     </section>
@@ -461,6 +494,24 @@ body.lang-ur .tool-hero h1{font-size:clamp(28px,6vw,44px)}
       <button class="chip" data-sort="az" type="button">A–Z</button>
     </div>
     <div class="grid" id="toolGrid"></div>
+
+
+    <h2 class="section" data-i18n="cmpTitle">No upload. No paywall. No waiting.</h2>
+    <section class="compare" aria-label="EveryFile compared with upload-based PDF sites">
+      <div class="cmp-head"><div class="bad" data-i18n="cmpBad">Upload-based PDF sites</div><div class="good">EveryFile</div></div>
+      <div class="cmp-row"><div class="bad"><span class="x">✕</span><span data-i18n="cmp1a">Your file is uploaded to their server and kept there for hours. Private documents feel risky.</span></div>
+        <div class="good"><span class="tick">✓</span><span data-i18n="cmp1b">Your file is never uploaded — 0 bytes leave your device, so there is no server copy to worry about, ever.</span></div></div>
+      <div class="cmp-row"><div class="bad"><span class="x">✕</span><span data-i18n="cmp2a">Free use is capped: OCR and Word conversion stop at 15 MB, and compress allows only 2 files.</span></div>
+        <div class="good"><span class="tick">✓</span><span data-i18n="cmp2b">No 15 MB paywall and no 2-file cap. OCR and PDF to Word take files up to your device limit, and Compress PDF batches as many files as your device can handle.</span><br><button class="cmp-link" type="button" data-open="compresspdf" data-i18n="cmp2link">Compress many PDFs at once →</button></div></div>
+      <div class="cmp-row"><div class="bad"><span class="x">✕</span><span data-i18n="cmp3a">Free use means ads everywhere and constant “buy Premium” nagging.</span></div>
+        <div class="good"><span class="tick">✓</span><span data-i18n="cmp3b">No ads, no Premium upsell, no account, no watermark. Every tool is simply free.</span></div></div>
+      <div class="cmp-row"><div class="bad"><span class="x">✕</span><span data-i18n="cmp4a">Upload, wait, process, download — slow and painful on a slow connection.</span></div>
+        <div class="good"><span class="tick">✓</span><span data-i18n="cmp4b">Work starts the moment you pick a file — there is no upload or download queue, so slow internet barely matters.</span></div></div>
+      <div class="cmp-row"><div class="bad"><span class="x">✕</span><span data-i18n="cmp5a">The good stuff is paid only: proper OCR and PDF/A archiving sit behind Premium.</span></div>
+        <div class="good"><span class="tick">✓</span><span data-i18n="cmp5b">OCR in English, Urdu and Hindi and PDF/A archive copies are free here — no paid tier.</span><br><button class="cmp-link" type="button" data-open="ocr" data-i18n="cmp5link">Run free OCR →</button> <button class="cmp-link" type="button" data-open="pdfa" data-i18n="cmp5link2">Make a free PDF/A →</button></div></div>
+      <div class="cmp-row"><div class="bad"><span class="x">✕</span><span data-i18n="cmp6a">Editing text inside a PDF is fiddly, limited, or locked away.</span></div>
+        <div class="good"><span class="tick">✓</span><span data-i18n="cmp6b">Click the text right on the page, type your replacement, download. That is the whole job.</span><br><button class="cmp-link" type="button" data-open="editpdf" data-i18n="cmp6link">Edit PDF text →</button></div></div>
+    </section>
 
     <h2 class="section" data-i18n="why">Why EveryFile</h2>
     <div class="why">
@@ -564,6 +615,9 @@ var ICONS = {
   ocr:'<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 9h10M7 13h7M7 17h4"/>',
   unlock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/><circle cx="12" cy="16" r="1.4" fill="currentColor"/>',
   shield:'<path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6Z"/><path d="m9 12 2 2 4-4"/>',
+  editpdf:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="m11.5 16.5 4.8-4.8a1.8 1.8 0 0 1 2.5 2.5l-4.8 4.8-3.2.7.7-3.2Z"/>',
+  pdftoword:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="m8 12 1.6 6L12 12.5 14.4 18 16 12"/>',
+  pdfa:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9.5 14.5 12 12l2.5 2.5"/><path d="M8.5 20.5h7"/>',
   download:'<path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/>'
 };
 function icon(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||ICONS.image)+'</svg>';}
@@ -646,10 +700,10 @@ var TOOLS = [
   desc:'Extract selected pages from a PDF, or split every page into its own file — no upload, no sign-up.',
   short:'Extract pages or split every page',
   steps:['Choose a PDF file.','Type the pages you want, like 1-3, 5 — or split every page.','Tap Split PDF.','Download the extracted PDF or a ZIP of single pages.']},
- {id:'compresspdf', cat:'pdf', name:'Compress PDF', icon:'compress', tag:'pdf',
-  desc:'Shrink a PDF file size for email and uploads. See the original size and page count, then download a smaller copy.',
-  short:'Reduce PDF file size for email & uploads',
-  steps:['Choose a PDF file and check its size and pages.','Pick a compression level.','Tap Compress PDF.','Compare the new size and download.']},
+ {id:'compresspdf', cat:'pdf', name:'Compress PDF', icon:'compress', tag:'pdf', popular:true,
+  desc:'Shrink PDF file sizes for email and uploads — batch as many files as your device can handle, with no 2-file cap and no Premium. Download one by one or all as a ZIP.',
+  short:'Batch-compress many PDFs, no 2-file cap',
+  steps:['Add one PDF, or many at once — there is no 2-file cap.','Pick a compression level.','Tap Compress. Files are processed one by one on your device.','Download each smaller PDF, or all of them together as a ZIP.']},
  {id:'pdftoimage', cat:'pdf', name:'PDF to Image', icon:'pdfimg', tag:'pdf',
   desc:'Turn every PDF page into a PNG or JPEG image you can download one by one or all together as a ZIP.',
   short:'Convert PDF pages to PNG or JPEG',
@@ -667,13 +721,25 @@ var TOOLS = [
   short:'Copy the text out of any PDF',
   steps:['Choose a PDF file.','Tap Extract text.','Read the text in the box, page by page.','Copy it, or download it as a .txt file.','Scanned PDF with no text layer? Use the OCR tool — it reads the page images.']},
  {id:'ocr', cat:'pdf', name:'OCR — Scanned PDF to Text', icon:'ocr', tag:'pdf', popular:true,
-  desc:'Read text from scanned PDFs and photos with OCR — English, Urdu and Hindi. The scan never leaves your device; only the language data downloads once.',
-  short:'OCR for scanned PDFs & photos (EN / Urdu / Hindi)',
-  steps:['Choose a scanned PDF, or a photo of a document.','Pick the document language: English, Urdu or Hindi.','Tap Run OCR and watch the progress, page by page.','Copy the recognised text or download it as a .txt file.']},
+  desc:'Read text from scanned PDFs and photos with free OCR — English, Urdu and Hindi, with automatic contrast clean-up for sharper results. No 15 MB paywall: files up to your device limit work, and the scan never leaves your device.',
+  short:'Free OCR for scanned PDFs & photos (EN / Urdu / Hindi)',
+  steps:['Choose a scanned PDF, or a photo of a document.','Pick the document language: English, Urdu or Hindi.','Tap Run OCR and watch the progress, page by page.','Copy the recognised text, or download it as .txt or a Word .docx file.']},
  {id:'unlockpdf', cat:'pdf', name:'Unlock PDF (Remove Password)', icon:'unlock', tag:'pdf',
   desc:'Open a password-protected PDF with its password and download a copy without the password. The password is typed and checked only in your browser.',
   short:'Remove a PDF password you know',
   steps:['Choose the password-protected PDF.','Type its password — it never leaves your device.','Tap Remove password & download.','You get an unlocked copy that opens anywhere.']},
+ {id:'editpdf', cat:'pdf', name:'Edit PDF Text', icon:'editpdf', tag:'pdf', popular:true,
+  desc:'Fix a name, date, price or any text inside a PDF: click the text right on the page, type your replacement, and download the edited PDF. English, Urdu and Hindi replacements all work — nothing is uploaded.',
+  short:'Click text on the page and replace it',
+  steps:['Choose a PDF — the first page opens with every text block outlined.','Click the text you want to change.','Type the replacement in the panel and tap Apply edit. Repeat for other text, on any page.','Tap Download edited PDF. Your original file is untouched.']},
+ {id:'pdftoword', cat:'pdf', name:'PDF to Word', icon:'pdftoword', tag:'pdf', popular:true,
+  desc:'Convert a PDF into an editable Word .docx file, page by page, with headings kept bigger and bold text kept bold. No 15 MB paywall and no upload — conversion happens in your browser.',
+  short:'Editable .docx, no 15 MB paywall',
+  steps:['Choose a PDF file.','Tap Convert to Word.','Download the .docx and edit it in Word, Google Docs or LibreOffice.','Scanned PDF with no text layer? Run the free OCR tool first — it can also save Word files.']},
+ {id:'pdfa', cat:'pdf', name:'PDF to PDF/A', icon:'pdfa', tag:'pdf',
+  desc:'Make a PDF/A-2b archive copy for long-term keeping — the format offices and courts ask for — free, with archival metadata and an sRGB output intent added on your device. No Premium, no upload.',
+  short:'Free PDF/A-2b archive copy',
+  steps:['Choose a PDF file.','Check the title that will be stored in the archive metadata.','Tap Create PDF/A copy.','Download the archive PDF. Pages are flattened for stable long-term rendering.']},
  {id:'wordcounter', cat:'text', name:'Word Counter', icon:'word', tag:'text', popular:true,
   desc:'Count words, characters, sentences and paragraphs instantly, with reading time and your most-used keywords.',
   short:'Count words, characters & reading time',
@@ -738,7 +804,7 @@ var TOOLS = [
 function toolById(id){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].id===id)return TOOLS[i];return null;}
 var CATEGORIES=[
  {id:'images',name:'Images',color:'#aab4f5',bg:'#dfe3fb',blurb:'Compress, convert, crop, meme, favicon and edit photos.'},
- {id:'pdf',name:'PDF',color:'#f2a0a0',bg:'#fde3e3',blurb:'Merge, split, rotate, compress and extract PDF text.'},
+ {id:'pdf',name:'PDF',color:'#f2a0a0',bg:'#fde3e3',blurb:'Edit text, convert to Word and PDF/A, merge, OCR and more.'},
  {id:'text',name:'Text',color:'#f5c04e',bg:'#fff0cf',blurb:'Word count, case, duplicates and URL slugs.'},
  {id:'utilities',name:'Utilities',color:'#8fd6a8',bg:'#dcf3e4',blurb:'Passwords, QR, JSON, Base64, hashes and calculators.'}
 ];
@@ -751,7 +817,7 @@ var LANG=(function(){var l=(navigator.language||'en').toLowerCase();
 function tr3(en,ur,hi){return LANG==='ur'?ur:LANG==='hi'?hi:en;}
 var CAT_I18N={
  images:{ur:['تصاویر','کمپریس، کنورٹ، کراپ، میم، فیویکون اور فوٹو ایڈیٹ۔'],hi:['इमेज','कंप्रेस, कन्वर्ट, क्रॉप, मीम, फ़ेविकॉन और फोटो एडिट।']},
- pdf:{ur:['PDF','PDF جوڑیں، تقسیم کریں، گھمائیں، پاس ورڈ ہٹائیں، OCR اور متن نکالیں۔'],hi:['PDF','PDF मर्ज, विभाजित, घुमाएँ, पासवर्ड हटाएँ, OCR और टेक्स्ट निकालें।']},
+ pdf:{ur:['PDF','متن بدلیں، Word اور PDF/A بنائیں، جوڑیں، OCR اور مزید۔'],hi:['PDF','टेक्स्ट बदलें, Word और PDF/A बनाएँ, मर्ज, OCR और अधिक।']},
  text:{ur:['متن','الفاظ گنیں، کیس بدلیں، دہرائی لائنیں اور URL سلگ۔'],hi:['टेक्स्ट','शब्द गिनें, केस बदलें, दोहराई लाइनें और URL स्लग।']},
  utilities:{ur:['یوٹیلیٹیز','پاس ورڈ، QR، JSON، Base64، ہیش اور کیلکولیٹر۔'],hi:['यूटिलिटीज़','पासवर्ड, QR, JSON, Base64, हैश और कैलकुलेटर।']}
 };
@@ -778,13 +844,16 @@ favicon:['فیویکون بنائیں','ویب سائٹ کے .ico اور PNG آ�
 pdf:['تصاویر سے PDF','تصاویر کو ایک PDF میں جوڑیں','इमेज से PDF','इमेज को एक PDF में जोड़ें'],
 mergepdf:['PDF جوڑیں','کئی PDF ایک فائل میں ملائیں','PDF मर्ज करें','कई PDF एक फ़ाइल में मिलाएँ'],
 splitpdf:['PDF تقسیم کریں','صفحات نکالیں یا ہر صفحہ الگ کریں','PDF विभाजित करें','पेज निकालें या हर पेज अलग करें'],
-compresspdf:['PDF کمپریس کریں','ای میل اور اپ لوڈ کے لیے سائز کم کریں','PDF कंप्रेस करें','ईमेल और अपलोड के लिए आकार घटाएँ'],
+compresspdf:['PDF کمپریس کریں','کئی PDF ایک ساتھ، 2 فائل کی حد نہیں','PDF कंप्रेस करें','कई PDF एक साथ, 2 फ़ाइल की सीमा नहीं'],
 pdftoimage:['PDF سے تصویر','PDF صفحات کو PNG یا JPEG بنائیں','PDF से इमेज','PDF पेज को PNG या JPEG बनाएँ'],
 rotatepdf:['PDF گھمائیں','ٹیڑھے PDF صفحات سیدھے کریں','PDF घुमाएँ','टेढ़े PDF पेज सीधे करें'],
 deletepages:['PDF صفحات حذف کریں','غیر ضروری صفحات ہٹائیں','PDF पेज हटाएँ','अनचाहे पेज हटाएँ'],
 extracttext:['PDF سے متن نکالیں','کسی بھی PDF کا متن کاپی کریں','PDF से टेक्स्ट निकालें','किसी भी PDF का टेक्स्ट कॉपी करें'],
 ocr:['OCR — اسکین شدہ PDF سے متن','اسکین اور تصویر سے اردو، ہندی، انگریزی متن پڑھیں','OCR — स्कैन PDF से टेक्स्ट','स्कैन और इमेज से हिंदी, उर्दू, अंग्रेज़ी टेक्स्ट पढ़ें'],
 unlockpdf:['PDF پاس ورڈ ہٹائیں','پاس ورڈ والی PDF کھول کر بغیر پاس ورڈ کاپی بنائیں','PDF पासवर्ड हटाएँ','पासवर्ड वाली PDF खोलकर बिना पासवर्ड कॉपी बनाएँ'],
+editpdf:['PDF متن بدلیں','صفحے کے متن پر کلک کر کے نیا متن لکھیں','PDF टेक्स्ट बदलें','पेज के टेक्स्ट पर क्लिक करके नया टेक्स्ट लिखें'],
+pdftoword:['PDF سے Word','قابلِ ترمیم .docx، 15 MB کی حد نہیں','PDF से Word','संपादन योग्य .docx, 15 MB की सीमा नहीं'],
+pdfa:['PDF سے PDF/A','مفت PDF/A-2b آرکائیو نقل','PDF से PDF/A','मुफ़्त PDF/A-2b आर्काइव कॉपी'],
 wordcounter:['الفاظ گنیں','الفاظ، حروف اور پڑھنے کا وقت','शब्द गिनें','शब्द, अक्षर और पढ़ने का समय'],
 caseconverter:['کیس بدلیں','بڑے، چھوٹے اور عنوانی حروف','केस बदलें','बड़े, छोटे और शीर्षक अक्षर'],
 duplicates:['دہرائی لائنیں ہٹائیں','فہرست اور دہرائے الفاظ صاف کریں','दोहराई लाइनें हटाएँ','सूची और दोहराए शब्द साफ़ करें'],
@@ -811,10 +880,12 @@ var UI_I18N={
  home:['← ہوم','← होम'], local:['مقامی','स्थानीय'],
  heroCat:['مفت آن لائن ٹولز','मुफ़्त ऑनलाइन टूल'],
  heroTitle:['روزمرہ کے ٹولز،<br>آپ کے براؤزر میں','रोज़ के टूल,<br>आपके ब्राउज़र में'],
- heroP:['تصاویر، PDF، متن اور روزمرہ کاموں کے 41 مفت ٹولز — انگریزی، اردو اور ہندی میں۔ تیز، نجی، بغیر سائن اپ۔ آپ کی فائلیں آپ کے آلے سے باہر نہیں جاتیں۔',
-        'इमेज, PDF, टेक्स्ट और रोज़ के कामों के 41 मुफ़्त टूल — अंग्रेज़ी, उर्दू और हिंदी में। तेज़, निजी, बिना साइन-अप। आपकी फ़ाइलें आपके डिवाइस से बाहर नहीं जातीं।'],
+ heroP:['تصاویر، PDF، متن اور روزمرہ کاموں کے 44 مفت ٹولز — انگریزی، اردو اور ہندی میں۔ تیز، نجی، بغیر سائن اپ۔ آپ کی فائلیں آپ کے آلے سے باہر نہیں جاتیں۔',
+        'इमेज, PDF, टेक्स्ट और रोज़ के कामों के 44 मुफ़्त टूल — अंग्रेज़ी, उर्दू और हिंदी में। तेज़, निजी, बिना साइन-अप। आपकी फ़ाइलें आपके डिवाइस से बाहर नहीं जातीं।'],
+ heroPrivate:['آپ کی فائلیں آپ کے آلے سے باہر نہیں جاتیں۔ نہ اپ لوڈ، نہ سرور، 100% نجی۔','आपकी फ़ाइलें आपके डिवाइस से बाहर नहीं जातीं। न अपलोड, न सर्वर, 100% निजी।'],
  runsLocally:['سب کچھ مقامی طور پر چلتا ہے','सब कुछ स्थानीय रूप से चलता है'],
  noSignup:['بغیر سائن اپ · بغیر واٹر مارک','बिना साइन-अप · बिना वॉटरमार्क'],
+ noAds:['بغیر اشتہار · بغیر پریمیم دباؤ','बिना विज्ञापन · बिना प्रीमियम दबाव'],
  categories:['زمرے','श्रेणियाँ'], featured:['نمایاں','फ़ीचर्ड'], popular:['مقبول','लोकप्रिय'],
  testedSection:['جانچے گئے، صرف دعویٰ نہیں','जाँचे गए, सिर्फ़ दावा नहीं'],
  healthTitle:['ہر ٹول آپ کے اپنے براؤزر میں جانچا جاتا ہے','हर टूल आपके अपने ब्राउज़र में जाँचा जाता है'],
@@ -823,6 +894,24 @@ var UI_I18N={
  healthRun:['ٹولز جانچیں','टूल जाँचें'],
  category:['زمرہ','श्रेणी'], all:['سب','सभी'], sort:['ترتیب','क्रम'],
  catImages:['تصاویر','इमेज'], catPdf:['PDF','PDF'], catText:['متن','टेक्स्ट'], catUtilities:['یوٹیلیٹیز','यूटिलिटीज़'],
+ cmpTitle:['نہ اپ لوڈ، نہ پے وال، نہ انتظار','न अपलोड, न पेवॉल, न इंतज़ार'],
+ cmpBad:['اپ لوڈ والی PDF سائٹیں','अपलोड वाली PDF साइटें'],
+ cmp1a:['آپ کی فائل ان کے سرور پر اپ لوڈ ہو کر گھنٹوں وہیں رہتی ہے۔ نجی دستاویزات کے لیے خطرہ محسوس ہوتا ہے۔','आपकी फ़ाइल उनके सर्वर पर अपलोड होकर घंटों वहाँ रहती है। निजी दस्तावेज़ों के लिए खतरा महसूस होता है।'],
+ cmp1b:['آپ کی فائل کبھی اپ لوڈ نہیں ہوتی — صفر بائٹ آپ کے آلے سے باہر جاتا ہے، اس لیے سرور پر کوئی نقل ہی نہیں۔','आपकी फ़ाइल कभी अपलोड नहीं होती — शून्य बाइट आपके डिवाइस से बाहर जाता है, इसलिए सर्वर पर कोई कॉपी ही नहीं।'],
+ cmp2a:['مفت استعمال پر حد ہے: OCR اور Word تبدیلی 15 MB پر رک جاتی ہے، کمپریس میں صرف 2 فائلیں۔','मुफ़्त उपयोग पर सीमा है: OCR और Word रूपांतरण 15 MB पर रुक जाता है, कंप्रेस में सिर्फ़ 2 फ़ाइलें।'],
+ cmp2b:['نہ 15 MB کی پے وال، نہ 2 فائل کی حد۔ OCR اور PDF سے Word آپ کے آلے کی حد تک فائلیں لیتے ہیں، اور PDF کمپریس ایک ساتھ اتنی فائلیں کرتا ہے جتنی آپ کا آلہ سنبھال سکے۔','न 15 MB की पेवॉल, न 2 फ़ाइल की सीमा। OCR और PDF से Word आपके डिवाइस की सीमा तक फ़ाइलें लेते हैं, और PDF कंप्रेस एक साथ उतनी फ़ाइलें करता है जितनी आपका डिवाइस संभाल सके।'],
+ cmp2link:['کئی PDF ایک ساتھ کمپریس کریں ←','कई PDF एक साथ कंप्रेस करें →'],
+ cmp3a:['مفت استعمال کا مطلب ہر جگہ اشتہار اور بار بار پریمیم خریدنے کا دباؤ۔','मुफ़्त उपयोग का मतलब हर जगह विज्ञापन और बार-बार प्रीमियम खरीदने का दबाव।'],
+ cmp3b:['نہ اشتہار، نہ پریمیم کا دباؤ، نہ اکاؤنٹ، نہ واٹر مارک۔ ہر ٹول بس مفت ہے۔','न विज्ञापन, न प्रीमियम का दबाव, न अकाउंट, न वॉटरमार्क। हर टूल बस मुफ़्त है।'],
+ cmp4a:['اپ لوڈ، انتظار، پروسیس، ڈاؤن لوڈ — سست انٹرنیٹ پر بہت مشکل۔','अपलोड, इंतज़ार, प्रोसेस, डाउनलोड — धीमे इंटरनेट पर बहुत मुश्किल।'],
+ cmp4b:['فائل منتخب کرتے ہی کام شروع — نہ اپ لوڈ کی قطار، نہ ڈاؤن لوڈ کا انتظار، اس لیے سست انٹرنیٹ سے فرق نہیں پڑتا۔','फ़ाइल चुनते ही काम शुरू — न अपलोड की कतार, न डाउनलोड का इंतज़ार, इसलिए धीमे इंटरनेट से फ़र्क नहीं पड़ता।'],
+ cmp5a:['اچھی چیزیں صرف ادائیگی پر: درست OCR اور PDF/A آرکائیو پریمیم کے پیچھے ہیں۔','अच्छी चीज़ें सिर्फ़ भुगतान पर: सही OCR और PDF/A आर्काइव प्रीमियम के पीछे हैं।'],
+ cmp5b:['انگریزی، اردو اور ہندی OCR اور PDF/A آرکائیو نقل یہاں مفت ہے — کوئی ادائیگی والا درجہ نہیں۔','अंग्रेज़ी, उर्दू और हिंदी OCR और PDF/A आर्काइव कॉपी यहाँ मुफ़्त है — कोई भुगतान वाला स्तर नहीं।'],
+ cmp5link:['مفت OCR چلائیں ←','मुफ़्त OCR चलाएँ →'],
+ cmp5link2:['مفت PDF/A بنائیں ←','मुफ़्त PDF/A बनाएँ →'],
+ cmp6a:['PDF کے اندر متن بدلنا مشکل، محدود یا بند ہوتا ہے۔','PDF के अंदर टेक्स्ट बदलना मुश्किल, सीमित या बंद होता है।'],
+ cmp6b:['صفحے پر موجود متن پر کلک کریں، نیا متن لکھیں، ڈاؤن لوڈ کریں۔ بس اتنا ہی کام ہے۔','पेज पर मौजूद टेक्स्ट पर क्लिक करें, नया टेक्स्ट लिखें, डाउनलोड करें। बस इतना ही काम है।'],
+ cmp6link:['PDF متن بدلیں ←','PDF टेक्स्ट बदलें →'],
  why:['EveryFile کیوں؟','EveryFile क्यों?'],
  why1T:['پہلے پرائیویسی','पहले गोपनीयता'],
  why1P:['آپ کی تصاویر آپ کے آلے سے باہر نہیں جاتیں۔ ہر ٹول براؤزر میں مقامی طور پر چلتا ہے، اس لیے اپ لوڈ، ذخیرہ یا لیک ہونے کو کچھ نہیں۔',
@@ -999,7 +1088,7 @@ var LIMITS={
   mergeTotalMB:IS_PHONE?25:50,
   maxImagesToPdf:50,
   maxMergeFiles:20,
-  ocrPages:20,
+  ocrPages:IS_PHONE?20:50,
   warnPages:100
 };
 function limitText(kind){
@@ -1137,7 +1226,7 @@ function faqFor(t){
     var n=toolName(t);
     return [
       [tr3('', 'کیا '+n+' مفت ہے؟', 'क्या '+n+' मुफ़्त है?'),
-       tr3('', 'جی ہاں۔ EveryFile کے تمام ٹولز مکمل مفت ہیں، بغیر روزانہ حد، بغیر واٹر مارک۔', 'हाँ। EveryFile के सभी टूल पूरी तरह मुफ़्त हैं, बिना रोज़ की सीमा, बिना वॉटरमार्क।')],
+       tr3('', 'جی ہاں۔ EveryFile کے تمام ٹولز مکمل مفت ہیں — بغیر اشتہار، بغیر پریمیم، بغیر روزانہ حد، بغیر واٹر مارک۔', 'हाँ। EveryFile के सभी टूल पूरी तरह मुफ़्त हैं — बिना विज्ञापन, बिना प्रीमियम, बिना रोज़ की सीमा, बिना वॉटरमार्क।')],
       [tr3('', 'کیا میری فائل کہیں اپ لوڈ ہوتی ہے؟', 'क्या मेरी फ़ाइल कहीं अपलोड होती है?'),
        tr3('', 'نہیں۔ سب کچھ آپ کے براؤزر میں ہوتا ہے، فائل آپ کے آلے پر رہتی ہے۔', 'नहीं। सब कुछ आपके ब्राउज़र में होता है, फ़ाइल आपके डिवाइस पर रहती है।')],
       [tr3('', 'کیا اکاؤنٹ یا انسٹال چاہیے؟', 'क्या अकाउंट या इंस्टॉल चाहिए?'),
@@ -1153,10 +1242,10 @@ function faqFor(t){
     utilities:'Results are calculated instantly on your device, so they work even if your connection drops after the page loads.'
   }[t.cat];
   var fileNote = (t.cat==='images'||t.cat==='pdf')
-    ? 'No. Your file is processed entirely in your browser and is never uploaded to a server, so it stays private on your device.'
+    ? 'No. Your file is processed entirely in your browser and is never uploaded to a server — there is no server copy kept for hours, or at all. It stays private on your device.'
     : 'No. Everything you type is processed in your browser only — nothing is sent to or stored on a server.';
   return [
-    ['Is the '+t.name+' free to use?','Yes. Every tool on EveryFile is completely free, with no daily limits, no watermarks and no paid plan needed.'],
+    ['Is the '+t.name+' free to use?','Yes. Every tool on EveryFile is completely free — no ads, no Premium upsell, no daily limits, no watermarks and no account.'],
     ['Are my files or text uploaded anywhere?',fileNote],
     ['Do I need an account or to install anything?','No sign-up and no installation. Open the tool, use it, and download or copy your result. It works on phone, tablet and desktop browsers.'],
     ['Anything else I should know?',catNote]
@@ -1514,13 +1603,16 @@ function filebarHTML(){
 function buildTool(){
   var id=activeTool, stage=$('stage'), controls=$('controls');
   if(singlePdf&&singlePdf.needsPassword&&PDF_SINGLE_TOOLS.indexOf(id)>-1){buildPasswordGate(stage,controls);return;}
-  if(singlePdf&&singlePdf.encrypted&&['splitpdf','rotatepdf','deletepages'].indexOf(id)>-1){buildEncryptedNotice(stage,controls);return;}
+  if(singlePdf&&singlePdf.encrypted&&['splitpdf','rotatepdf','deletepages','editpdf','pdftoword','pdfa'].indexOf(id)>-1){buildEncryptedNotice(stage,controls);return;}
   if(id==='ocr'){buildOcr(stage,controls);return;}
   if(id==='unlockpdf'){buildUnlock(stage,controls);return;}
   if(id==='pdf'){buildPdf(stage,controls);return;}
   if(id==='mergepdf'){buildMerge(stage,controls);return;}
   if(id==='splitpdf'){buildSplit(stage,controls);return;}
   if(id==='compresspdf'){buildCompressPdf(stage,controls);return;}
+  if(id==='editpdf'){buildEditPdf(stage,controls);return;}
+  if(id==='pdftoword'){buildPdfToWord(stage,controls);return;}
+  if(id==='pdfa'){buildPdfA(stage,controls);return;}
   if(id==='pdftoimage'){buildPdfToImage(stage,controls);return;}
   if(id==='wordcounter'){buildWordCounter(stage,controls);return;}
   if(id==='caseconverter'){buildCase(stage,controls);return;}
@@ -1588,7 +1680,7 @@ $('fileInput').addEventListener('change',function(){
 });
 $('multiInput').addEventListener('change',function(){addPdfFiles(this.files);this.value='';});
 var IMAGE_TOOLS=['compress','convert','resize','crop','editor','rotate','blur','watermark','palette','grayscale','sepia','invert','addtext','meme','circlecrop','favicon'];
-var PDF_SINGLE_TOOLS=['splitpdf','compresspdf','pdftoimage','rotatepdf','deletepages','extracttext','ocr','unlockpdf'];
+var PDF_SINGLE_TOOLS=['splitpdf','compresspdf','pdftoimage','rotatepdf','deletepages','extracttext','ocr','unlockpdf','editpdf','pdftoword','pdfa'];
 document.addEventListener('paste',function(e){
   if(!activeTool||IMAGE_TOOLS.indexOf(activeTool)<0)return;
   var items=(e.clipboardData||{}).items||[];
@@ -1602,6 +1694,7 @@ document.addEventListener('drop',function(e){
   var files=e.dataTransfer.files; if(!files.length)return;
   if(activeTool==='pdf')addPdfFiles(files);
   else if(activeTool==='mergepdf')addMergeFiles(files);
+  else if(activeTool==='compresspdf')addCompressFiles(files);
   else if(activeTool==='ocr'){if(isPdfFile(files[0]))loadSinglePdf(files[0]);else loadOcrImage(files[0]);}
   else if(PDF_SINGLE_TOOLS.indexOf(activeTool)>-1)loadSinglePdf(files[0]);
   else if(IMAGE_TOOLS.indexOf(activeTool)>-1)loadImageFile(files[0],setCurrent);
@@ -2108,7 +2201,7 @@ function wirePdfDrop(multi){
   ['dragleave','drop'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove('drag');});});
   dz.addEventListener('drop',function(e){
     var files=e.dataTransfer.files; if(!files.length)return;
-    if(multi)addMergeFiles(files); else loadSinglePdf(files[0]);
+    if(multi){if(activeTool==='compresspdf')addCompressFiles(files);else addMergeFiles(files);} else loadSinglePdf(files[0]);
   });
 }
 function isPdfFile(f){return f&&(/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name));}
@@ -2160,7 +2253,7 @@ function loadSinglePdf(file){
       function finish(encrypted,needsPassword,pageCount){
         singlePdf={file:file,bytes:bytes,pages:pageCount||pages,name:file.name,size:file.size,
           encrypted:encrypted,needsPassword:needsPassword,password:'',hasEncrypt:hasEncrypt};
-        compressResult=null; pdfImages=[]; extractedText=''; ocrText=''; ocrSource='pdf';
+        compressResult=null; pdfImages=[]; extractedText=''; ocrText=''; ocrSource='pdf'; editState=null; wordResult=null; pdfaResult=null;
         if(PDF_SINGLE_TOOLS.indexOf(activeTool)>-1)buildTool();
         if(needsPassword){
           toast(tr3('This PDF is password-protected — type its password to open it here.',
@@ -2188,7 +2281,7 @@ function loadSinglePdf(file){
   }).catch(function(){toast(tr3('That PDF could not be read. It may be damaged.',
     'یہ PDF پڑھی نہیں جا سکی۔ شاید فائل خراب ہے۔','यह PDF पढ़ी नहीं जा सकी। शायद फ़ाइल खराब है।'));});
 }
-$('pdfInput').addEventListener('change',function(){addMergeFiles(this.files);this.value='';});
+$('pdfInput').addEventListener('change',function(){if(activeTool==='compresspdf')addCompressFiles(this.files);else addMergeFiles(this.files);this.value='';});
 $('ocrImageInput').addEventListener('change',function(){if(this.files.length)loadOcrImage(this.files[0]);this.value='';});
 $('pdfSingleInput').addEventListener('change',function(){if(this.files.length)loadSinglePdf(this.files[0]);this.value='';});
 function pdfFileBar(){
@@ -2203,9 +2296,11 @@ function setBusy(btn,busy,label){
   else if(btn.dataset.label)btn.innerHTML=btn.dataset.label;
 }
 function renderPdfCanvases(scale,onProgress,pageList){
-  var data=singlePdf.bytes.slice();
-  var opts={data:data};
-  if(singlePdf.password)opts.password=singlePdf.password;
+  return renderPdfCanvasesFor(singlePdf.bytes,singlePdf.password,scale,onProgress,pageList);
+}
+function renderPdfCanvasesFor(bytes,password,scale,onProgress,pageList){
+  var opts={data:bytes.slice()};
+  if(password)opts.password=password;
   return pdfjsLib.getDocument(opts).promise.then(function(doc){
     var pages=pageList||Array.apply(null,{length:doc.numPages}).map(function(_,i){return i+1;});
     var out=[], chain=Promise.resolve();
@@ -2336,58 +2431,131 @@ function buildSplit(stage,controls){
   });
 }
 
-/* ---------- Compress PDF ---------- */
-var compressLevel='balanced', compressResult=null;
+/* ---------- Compress PDF (batch — no 2-file cap) ---------- */
+var compressLevel='balanced', compressResult=null, compressQueue=[];
+function addCompressFiles(files){
+  var list=Array.prototype.slice.call(files||[]).filter(isPdfFile);
+  if(!list.length){toast('Please choose PDF files.');return;}
+  list=list.filter(function(f){return checkFileSize(f,'pdf');});
+  if(!list.length)return;
+  var pending=list.length, added=0;
+  list.forEach(function(f){
+    f.arrayBuffer().then(function(buf){
+      var bytes=new Uint8Array(buf);
+      if(bytesContain(bytes,'/Encrypt')){
+        toast(tr3('“'+f.name+'” is password-protected — unlock it first with the Unlock PDF tool, then compress.',
+          '“'+f.name+'” پاس ورڈ والی ہے — پہلے Unlock PDF ٹول سے پاس ورڈ ہٹائیں، پھر کمپریس کریں۔',
+          '“'+f.name+'” पासवर्ड वाली है — पहले Unlock PDF टूल से पासवर्ड हटाएँ, फिर कंप्रेस करें।'));
+        return null;
+      }
+      return PDFLib.PDFDocument.load(bytes.slice(),{ignoreEncryption:true}).then(function(doc){
+        compressQueue.push({name:f.name,size:f.size,bytes:bytes,pages:doc.getPageCount(),password:'',result:null});
+        added++;
+      }).catch(function(){toast('“'+f.name+'” could not be read.');});
+    }).catch(function(){toast('“'+f.name+'” could not be read.');})
+    .then(function(){
+      if(--pending===0){
+        if(activeTool==='compresspdf')buildTool();
+        if(added)toast(added+' PDF'+(added>1?'s':'')+' added — no file-count cap here');
+      }
+    });
+  });
+}
+function compressOnePdf(item,opt,onProgress){
+  return renderPdfCanvasesFor(item.bytes,item.password,opt.scale,onProgress).then(function(canvases){
+    var jsPDF=window.jspdf.jsPDF, doc=null;
+    canvases.forEach(function(c,i){
+      var pw=c.width*72/(96*opt.scale), ph=c.height*72/(96*opt.scale);
+      var orient=pw>ph?'landscape':'portrait';
+      if(i===0)doc=new jsPDF({orientation:orient,unit:'pt',format:[pw,ph],compress:true});
+      else doc.addPage([pw,ph],orient);
+      doc.addImage(c.toDataURL('image/jpeg',opt.q),'JPEG',0,0,pw,ph);
+    });
+    var blob=doc.output('blob');
+    item.result={blob:blob,size:blob.size};
+    return item.result;
+  });
+}
 function buildCompressPdf(stage,controls){
-  if(!singlePdf){
-    stage.innerHTML=pdfDropHTML('Drop your PDF here','See its size and pages, then download a smaller copy for email or uploads.','Choose PDF file');
-    controls.innerHTML='<h3>How it works</h3><p class="hint">Add a PDF to see its file information and compression options. Nothing is uploaded.</p>';
-    wirePdfDrop(false); return;
+  if(!compressQueue.length&&singlePdf&&!singlePdf.needsPassword&&!singlePdf.encrypted){
+    compressQueue.push({name:singlePdf.name,size:singlePdf.size,bytes:singlePdf.bytes,
+      pages:singlePdf.pages,password:singlePdf.password||'',result:null});
   }
-  var resultHTML='';
-  if(compressResult){
-    var saved=Math.round((1-compressResult.size/singlePdf.size)*100);
-    resultHTML='<div class="result-box" style="margin-top:16px"><div class="big-out">'+fmtBytes(compressResult.size)+'</div>'
-      +'<p class="hint" style="margin-top:6px">Compressed from '+fmtBytes(singlePdf.size)
-      +(saved>0?' — <b style="color:#157347">'+saved+'% smaller</b>':' — this PDF was already well compressed')
-      +'.</p><button class="btn" id="dlCompressed" type="button" style="margin-top:14px">'+icon('download')+' Download compressed PDF</button></div>';
+  if(!compressQueue.length){
+    stage.innerHTML=pdfDropHTML('Drop your PDF files here',
+      'Add one PDF or many at once — there is no 2-file cap and no Premium. Files compress one by one on your device; download each, or all together as a ZIP.',
+      'Choose PDF files');
+    controls.innerHTML='<h3>How it works</h3><p class="hint">Add PDFs to see their sizes and compression options. Nothing is uploaded, so there is no upload wait — work starts instantly.</p>';
+    wirePdfDrop(true); return;
   }
-  stage.innerHTML=pdfFileBar()
-    +'<div class="statgrid" style="margin-top:0">'
-    +'<div class="stat"><b>'+fmtBytes(singlePdf.size)+'</b><span>Original size</span></div>'
-    +'<div class="stat"><b>'+singlePdf.pages+'</b><span>Pages</span></div>'
-    +'<div class="stat"><b>'+fmtBytes(Math.round(singlePdf.size/singlePdf.pages))+'</b><span>Per page</span></div></div>'
-    +resultHTML;
+  var doneCount=compressQueue.filter(function(it){return it.result;}).length;
+  stage.innerHTML='<div class="filebar"><b>'+compressQueue.length+' PDF'+(compressQueue.length>1?'s':'')+'</b>'
+    +'<span>'+fmtBytes(compressQueue.reduce(function(a,it){return a+it.size;},0))+' total</span>'
+    +(doneCount?'<span>'+doneCount+' compressed</span>':'')
+    +'<span class="spacer"><button class="small-btn" id="addMoreCompress" type="button">Add more</button>'
+    +'<button class="small-btn" id="clearCompress" type="button">Clear all</button></span></div>'
+    +'<div class="file-list">'+compressQueue.map(function(it,i){
+        var meta=fmtBytes(it.size)+' · '+it.pages+' page'+(it.pages>1?'s':'');
+        if(it.result){
+          var saved=Math.round((1-it.result.size/it.size)*100);
+          meta+=' → <b>'+fmtBytes(it.result.size)+'</b>'+(saved>0?' ('+saved+'% smaller)':' (already compact)');
+        }
+        return '<div class="file-row"><b>'+esc(it.name)+'</b><span class="fmeta">'+meta+'</span>'
+          +(it.result?'<button type="button" data-cdl="'+i+'">Download</button>':'')
+          +'<button type="button" data-cremove="'+i+'" aria-label="Remove '+esc(it.name)+'">✕</button></div>';
+      }).join('')+'</div>'
+    +'<p class="hint" style="margin-top:14px">No 2-file cap: add as many PDFs as your device can handle. They are processed one by one so your phone does not freeze.</p>';
   controls.innerHTML='<h3>Compression level</h3>'
     +'<div class="ctrl">'+segHTML('compLevel',[['light','Light'],['balanced','Balanced'],['strong','Strong']],compressLevel)+'</div>'
     +'<p class="hint">Light keeps the sharpest pages. Strong gives the smallest file, best for scanned documents and photos. '
     +'Pages are rebuilt as images, so selectable text becomes part of the page picture.</p>'
-    +'<button class="btn wide" id="compressPdfBtn" type="button">'+icon('compress')+' Compress PDF</button>';
-  wireReplacePdf();
+    +'<button class="btn wide" id="compressPdfBtn" type="button">'+icon('compress')+' Compress '
+    +(compressQueue.length>1?compressQueue.length+' PDFs':'PDF')+'</button>'
+    +(doneCount>1?'<button class="btn ghost wide" id="compressZipBtn" type="button">'+icon('download')+' Download all as ZIP</button>':'');
   bindSeg('compLevel',function(v){compressLevel=v;});
-  var dl=$('dlCompressed');
-  if(dl)dl.addEventListener('click',function(){
-    downloadBlob(compressResult.blob,singlePdf.name.replace(/\.pdf$/i,'')+'-compressed.pdf');
+  $('addMoreCompress').addEventListener('click',function(){$('pdfInput').click();});
+  $('clearCompress').addEventListener('click',function(){compressQueue=[];buildTool();});
+  stage.querySelectorAll('[data-cremove]').forEach(function(b){
+    b.addEventListener('click',function(){compressQueue.splice(parseInt(b.getAttribute('data-cremove'),10),1);buildTool();});
+  });
+  stage.querySelectorAll('[data-cdl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var it=compressQueue[parseInt(b.getAttribute('data-cdl'),10)];
+      if(it&&it.result)downloadBlob(it.result.blob,it.name.replace(/\.pdf$/i,'')+'-compressed.pdf');
+    });
+  });
+  var zipBtn=$('compressZipBtn');
+  if(zipBtn)zipBtn.addEventListener('click',function(){
+    var zip=new JSZip(), seen={};
+    compressQueue.forEach(function(it){
+      if(!it.result)return;
+      var name=it.name.replace(/\.pdf$/i,'')+'-compressed.pdf', base=name, k=2;
+      while(seen[name]){name=base.replace(/\.pdf$/i,'')+'-'+(k++)+'.pdf';}
+      seen[name]=1; zip.file(name,it.result.blob);
+    });
+    zip.generateAsync({type:'blob'}).then(function(blob){
+      downloadBlob(blob,'everyfile-compressed-pdfs.zip');
+      toast('ZIP downloaded — '+doneCount+' compressed PDFs');
+    });
   });
   $('compressPdfBtn').addEventListener('click',function(){
     var btn=this;
     if(!window.pdfjsLib||!window.jspdf){toast('PDF libraries could not load. Check your connection.');return;}
     var opt={light:{scale:1.6,q:.82},balanced:{scale:1.25,q:.66},strong:{scale:.95,q:.5}}[compressLevel];
     setBusy(btn,true,'Compressing…');
-    renderPdfCanvases(opt.scale,function(done,total){btn.textContent='Compressing page '+done+' / '+total+'…';}).then(function(canvases){
-      var jsPDF=window.jspdf.jsPDF, doc=null;
-      canvases.forEach(function(c,i){
-        var pw=c.width*72/(96*opt.scale), ph=c.height*72/(96*opt.scale);
-        var orient=pw>ph?'landscape':'portrait';
-        if(i===0)doc=new jsPDF({orientation:orient,unit:'pt',format:[pw,ph],compress:true});
-        else doc.addPage([pw,ph],orient);
-        doc.addImage(c.toDataURL('image/jpeg',opt.q),'JPEG',0,0,pw,ph);
+    var chain=Promise.resolve(), failed=0;
+    compressQueue.forEach(function(it,idx){
+      chain=chain.then(function(){
+        return compressOnePdf(it,opt,function(done,total){
+          btn.textContent='Compressing '+(idx+1)+' / '+compressQueue.length+' · page '+done+' / '+total+'…';
+        }).catch(function(){failed++;it.result=null;});
       });
-      var blob=doc.output('blob');
-      compressResult={blob:blob,size:blob.size};
+    });
+    chain.then(function(){
       buildTool();
-      toast('Compressed: '+fmtBytes(singlePdf.size)+' → '+fmtBytes(blob.size));
-    }).catch(function(){toast('Compression failed. The PDF may be password-protected.');setBusy(btn,false);});
+      var ok=compressQueue.filter(function(it){return it.result;}).length;
+      toast(ok+' PDF'+(ok===1?'':'s')+' compressed'+(failed?' · '+failed+' failed (password-protected?)':'')+' — download below');
+    });
   });
 }
 
@@ -2619,10 +2787,11 @@ function buildOcr(stage,controls){
     +'<button class="btn wide" id="ocrRunBtn" type="button"'+((hasPdf||hasImg)?'':' disabled')+'>'+icon('ocr')+' '
     +tr3('Run OCR','OCR چلائیں','OCR चलाएँ')+'</button>'
     +(ocrText?'<button class="btn ghost wide" id="ocrCopy" type="button">'+tr3('Copy text','متن کاپی کریں','टेक्स्ट कॉपी करें')+'</button>'
-      +'<button class="btn ghost wide" id="ocrDownload" type="button">'+icon('download')+' '+tr3('Download .txt','.txt ڈاؤن لوڈ کریں','.txt डाउनलोड करें')+'</button>':'')
+      +'<button class="btn ghost wide" id="ocrDownload" type="button">'+icon('download')+' '+tr3('Download .txt','.txt ڈاؤن لوڈ کریں','.txt डाउनलोड करें')+'</button>'
+      +'<button class="btn ghost wide" id="ocrWord" type="button">'+icon('pdftoword')+' '+tr3('Download Word (.docx)','Word (.docx) ڈاؤن لوڈ کریں','Word (.docx) डाउनलोड करें')+'</button>':'')
     +((hasPdf||hasImg)?'<button class="btn ghost wide" id="ocrChangePdf" type="button">'+tr3('Choose a different PDF','دوسری PDF منتخب کریں','दूसरी PDF चुनें')+'</button>'
       +'<button class="btn ghost wide" id="ocrChangeImg" type="button">'+tr3('Choose an image instead','اس کے بجائے تصویر منتخب کریں','इसके बजाय इमेज चुनें')+'</button>':'')
-    +'<p class="hint">'+tr3('First run downloads the language data once (a few MB) — after that OCR works offline in this tab. Your scan itself is never uploaded. Clear, straight, high-contrast scans read best.',
+    +'<p class="hint">'+tr3('First run downloads the language data once (a few MB) — after that OCR works offline in this tab. Your scan itself is never uploaded. Pages are cleaned up automatically (grayscale + contrast) before reading, and clear, straight scans still read best.',
       'پہلی بار زبان کا ڈیٹا ایک دفعہ ڈاؤن لوڈ ہوتا ہے (چند MB) — اس کے بعد OCR اسی ٹیب میں آف لائن چلتا ہے۔ آپ کا اسکین اپ لوڈ نہیں ہوتا۔ صاف، سیدھے اسکین سب سے اچھے پڑھے جاتے ہیں۔',
       'पहली बार भाषा डेटा एक बार डाउनलोड होता है (कुछ MB) — उसके बाद OCR इसी टैब में ऑफ़लाइन चलता है। आपका स्कैन अपलोड नहीं होता। साफ़, सीधे स्कैन सबसे अच्छे पढ़े जाते हैं।')+'</p>';
   wireReplacePdf();
@@ -2638,7 +2807,40 @@ function buildOcr(stage,controls){
     downloadBlob(new Blob([$('ocrOut').value],{type:'text/plain'}),'everyfile-ocr.txt');
     toast(tr3('Text file downloaded','متن فائل ڈاؤن لوڈ ہو گئی','टेक्स्ट फ़ाइल डाउनलोड हो गई'));
   });
+  var wordBtn=$('ocrWord');
+  if(wordBtn)wordBtn.addEventListener('click',function(){
+    buildDocxBlob(textToDocxParas($('ocrOut').value),'EveryFile OCR').then(function(blob){
+      downloadBlob(blob,'everyfile-ocr.docx');
+      toast(tr3('Word file downloaded','Word فائل ڈاؤن لوڈ ہو گئی','Word फ़ाइल डाउनलोड हो गई'));
+    });
+  });
   $('ocrRunBtn').addEventListener('click',runOcr);
+}
+function ocrPreprocess(canvas){
+  /* grayscale + contrast stretch: sharper text for the OCR engine, free */
+  var w=canvas.width,h=canvas.height;
+  var out=makeCanvas(w,h),x=out.getContext('2d');
+  x.drawImage(canvas,0,0);
+  try{
+    var img=x.getImageData(0,0,w,h),d=img.data,hist=new Array(256).fill(0),i,g;
+    for(i=0;i<d.length;i+=4){
+      g=Math.round(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2]);
+      d[i]=d[i+1]=d[i+2]=g; hist[g]++;
+    }
+    var total=w*h,lo=0,hi=255,acc=0;
+    for(i=0;i<256;i++){acc+=hist[i];if(acc>total*0.01){lo=i;break;}}
+    acc=0;
+    for(i=255;i>=0;i--){acc+=hist[i];if(acc>total*0.01){hi=i;break;}}
+    if(hi>lo+20){
+      var scale=255/(hi-lo);
+      for(i=0;i<d.length;i+=4){
+        g=Math.max(0,Math.min(255,Math.round((d[i]-lo)*scale)));
+        d[i]=d[i+1]=d[i+2]=g;
+      }
+    }
+    x.putImageData(img,0,0);
+  }catch(e){}
+  return out;
 }
 function runOcr(){
   if(ocrBusy)return;
@@ -2671,16 +2873,19 @@ function runOcr(){
     if(!window.Tesseract)throw new Error('tesseract missing');
     setProgress(6,tr3('Preparing pages…','صفحات تیار ہو رہے ہیں…','पेज तैयार हो रहे हैं…'));
     if(hasPdf){
-      return renderPdfCanvases(2,function(done,total){
+      return renderPdfCanvases(IS_PHONE?2:2.5,function(done,total){
         setProgress(6+done/total*14,tr3('Rendering page ','صفحہ تیار ہو رہا ہے ','पेज तैयार हो रहा है ')+done+' / '+total);
       },pageList);
     }
-    var d=scaledDims(ocrImage.w,ocrImage.h,2400);
+    var up=ocrImage.w<1800?Math.min(2.2,1800/Math.max(1,ocrImage.w)):1;
+    var d=scaledDims(Math.round(ocrImage.w*up),Math.round(ocrImage.h*up),3000);
     var c=makeCanvas(d.w,d.h),x=c.getContext('2d');
     x.fillStyle='#fff';x.fillRect(0,0,d.w,d.h);
+    x.imageSmoothingQuality='high';
     x.drawImage(ocrImage.img,0,0,d.w,d.h);
     return [c];
   }).then(function(canvases){
+    canvases=canvases.map(ocrPreprocess);
     var total=canvases.length, results=[], chain=Promise.resolve(), worker=null, curIdx=0;
     function recognizeOne(canvas,idx){
       curIdx=idx;
@@ -2713,7 +2918,10 @@ function runOcr(){
         }else{
           setProgress(18,tr3('Loading language data (first run only)…','زبان کا ڈیٹا لوڈ ہو رہا ہے (صرف پہلی بار)…','भाषा डेटा लोड हो रहा है (सिर्फ़ पहली बार)…'));
         }
-      }}).then(function(w){worker=w;}).catch(function(){worker=null;});
+      }}).then(function(w){
+        worker=w;
+        if(worker.setParameters)return worker.setParameters({preserve_interword_spaces:'1'}).catch(function(){});
+      }).catch(function(){worker=null;});
     }
     return start.then(function(){
       canvases.forEach(function(canvas,idx){
@@ -2744,6 +2952,591 @@ function runOcr(){
     toast(tr3('OCR could not run. First run needs internet to download language data — check your connection and try again.',
       'OCR نہیں چل سکا۔ پہلی بار زبان کا ڈیٹا ڈاؤن لوڈ کرنے کے لیے انٹرنیٹ چاہیے — کنکشن دیکھ کر دوبارہ کوشش کریں۔',
       'OCR नहीं चल सका। पहली बार भाषा डेटा डाउनलोड करने के लिए इंटरनेट चाहिए — कनेक्शन देखकर फिर कोशिश करें।'));
+  });
+}
+
+/* ---------- shared: Word .docx builder (no server, no paywall) ---------- */
+function xmlEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function isRtlText(s){return /[\u0590-\u08FF]/.test(s||'');}
+function docxParaXml(p){
+  var rtl=isRtlText(p.text);
+  var sz=Math.max(16,Math.min(72,Math.round((p.sizePt||11)*2)));
+  var pPr='<w:pPr>'+(p.pageBreakBefore?'<w:pageBreakBefore/>':'')
+    +'<w:spacing w:after="'+(p.after==null?90:p.after)+'" w:line="300" w:lineRule="auto"/>'
+    +(rtl?'<w:bidi/><w:jc w:val="right"/>':(p.align?'<w:jc w:val="'+p.align+'"/>':''))
+    +'</w:pPr>';
+  if(!p.text)return '<w:p>'+pPr+'</w:p>';
+  var rPr='<w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>'
+    +(p.bold?'<w:b/><w:bCs/>':'')+(rtl?'<w:rtl/>':'')
+    +'<w:sz w:val="'+sz+'"/><w:szCs w:val="'+sz+'"/></w:rPr>';
+  return '<w:p>'+pPr+'<w:r>'+rPr+'<w:t xml:space="preserve">'+xmlEsc(p.text)+'</w:t></w:r></w:p>';
+}
+function buildDocxBlob(paras,title){
+  var body=paras.map(docxParaXml).join('');
+  var documentXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+    +body
+    +'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr>'
+    +'</w:body></w:document>';
+  var contentTypes='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+    +'<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+    +'<Default Extension="xml" ContentType="application/xml"/>'
+    +'<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+    +'<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>'
+    +'</Types>';
+  var rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+    +'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+    +'<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>'
+    +'</Relationships>';
+  var now=new Date().toISOString();
+  var core='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '
+    +'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" '
+    +'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
+    +'<dc:title>'+xmlEsc(title||'EveryFile document')+'</dc:title><dc:creator>EveryFile</dc:creator>'
+    +'<dcterms:created xsi:type="dcterms:W3CDTF">'+now+'</dcterms:created>'
+    +'<dcterms:modified xsi:type="dcterms:W3CDTF">'+now+'</dcterms:modified></cp:coreProperties>';
+  var zip=new JSZip();
+  zip.file('[Content_Types].xml',contentTypes);
+  zip.file('_rels/.rels',rels);
+  zip.file('word/document.xml',documentXml);
+  zip.file('docProps/core.xml',core);
+  return zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+function textToDocxParas(text){
+  var paras=[], firstOnPage=true;
+  String(text||'').split('\n').forEach(function(line){
+    var m=line.match(/^---\s*(?:Page|صفحہ|पेज)\s+\d+\s*---$/);
+    if(m){firstOnPage=false;paras.push({text:'',pageBreakBefore:paras.length>0,after:0});return;}
+    if(!line.trim()){paras.push({text:'',after:60});return;}
+    paras.push({text:line.trim(),sizePt:11,after:90});
+  });
+  return paras.length?paras:[{text:'',after:0}];
+}
+
+/* ---------- PDF to Word ---------- */
+var wordResult=null;
+function extractPdfParas(){
+  var opts={data:singlePdf.bytes.slice()};
+  if(singlePdf.password)opts.password=singlePdf.password;
+  return pdfjsLib.getDocument(opts).promise.then(function(doc){
+    var jobs=[];
+    for(var i=1;i<=doc.numPages;i++){
+      (function(pageNo){
+        jobs.push(doc.getPage(pageNo).then(function(page){return page.getTextContent();})
+        .then(function(tc){
+          var items=tc.items.filter(function(it){return it.str&&it.str.trim();}).map(function(it){
+            var size=Math.hypot(it.transform[2],it.transform[3])||it.height||11;
+            var fam=(tc.styles[it.fontName]&&tc.styles[it.fontName].fontFamily)||'';
+            return {str:it.str,x:it.transform[4],y:it.transform[5],w:it.width||0,size:size,
+              bold:/bold|black|heavy|semibold/i.test(fam+' '+it.fontName)};
+          });
+          items.sort(function(a,b){return (b.y-a.y)||(a.x-b.x);});
+          var lines=[];
+          items.forEach(function(it){
+            var line=lines[lines.length-1];
+            if(!line||Math.abs(line.y-it.y)>Math.max(2,it.size*0.45)){
+              line={y:it.y,size:it.size,bold:it.bold,parts:[],lastX:null,lastEnd:null};
+              lines.push(line);
+            }
+            if(line.lastEnd!==null&&it.x-line.lastEnd>it.size*0.18)line.parts.push(' ');
+            line.parts.push(it.str);
+            line.lastEnd=it.x+it.w;
+            line.size=Math.max(line.size,it.size);
+            line.bold=line.bold||it.bold;
+          });
+          return {pageNo:pageNo,lines:lines.map(function(l){
+            return {text:l.parts.join('').replace(/\s+/g,' ').trim(),y:l.y,size:l.size,bold:l.bold};
+          }).filter(function(l){return l.text;})};
+        }));
+      })(i);
+    }
+    return Promise.all(jobs);
+  }).then(function(pages){
+    var sizes=[];
+    pages.forEach(function(pg){pg.lines.forEach(function(l){sizes.push(l.size);});});
+    sizes.sort(function(a,b){return a-b;});
+    var median=sizes.length?sizes[Math.floor(sizes.length/2)]:11;
+    var paras=[], preview=[];
+    pages.forEach(function(pg,pi){
+      preview.push('--- Page '+pg.pageNo+' ---');
+      pg.lines.forEach(function(l,li){
+        var heading=l.size>=median*1.3||l.size>=16;
+        var gap=li+1<pg.lines.length?(l.y-pg.lines[li+1].y):0;
+        paras.push({text:l.text,
+          sizePt:heading?Math.min(26,Math.max(14,l.size)):Math.max(9,Math.min(13,l.size||11)),
+          bold:heading||l.bold,
+          after:gap>l.size*1.9?220:70,
+          pageBreakBefore:pi>0&&li===0});
+        preview.push(l.text);
+      });
+      preview.push('');
+    });
+    var text=preview.join('\n').trim();
+    var words=(text.replace(/--- Page \d+ ---/g,'').match(/\S+/g)||[]).length;
+    return {paras:paras,preview:text,words:words,pages:pages.length};
+  });
+}
+function buildPdfToWord(stage,controls){
+  if(!singlePdf){
+    stage.innerHTML=pdfDropHTML('Drop your PDF here',
+      'Convert it to an editable Word .docx — no 15 MB paywall, no upload, no Premium. Headings and bold text are kept.',
+      'Choose PDF file');
+    controls.innerHTML='<h3>How it works</h3><p class="hint">Add a PDF and tap Convert to Word. Everything happens in your browser, so it starts instantly even on slow internet.</p>';
+    wirePdfDrop(false); return;
+  }
+  if(wordResult&&wordResult.empty){
+    stage.innerHTML=pdfFileBar()
+      +'<div class="warn-banner">'+tr3('This PDF has no readable text layer — it looks scanned. Run the free OCR tool instead: it reads English, Urdu and Hindi and can save a Word file too.',
+        'اس PDF میں پڑھنے کے قابل متن نہیں — یہ اسکین شدہ لگتی ہے۔ مفت OCR ٹول چلائیں: یہ انگریزی، اردو اور ہندی پڑھتا ہے اور Word فائل بھی بنا سکتا ہے۔',
+        'इस PDF में पढ़ने योग्य टेक्स्ट नहीं है — यह स्कैन लगती है। मुफ़्त OCR टूल चलाएँ: यह अंग्रेज़ी, उर्दू और हिंदी पढ़ता है और Word फ़ाइल भी बना सकता है।')+'</div>';
+  }else if(wordResult){
+    stage.innerHTML=pdfFileBar()
+      +'<div class="result-box"><div class="big-out">'+wordResult.words.toLocaleString()+' words</div>'
+      +'<p class="hint" style="margin-top:6px">'+wordResult.pages+' page'+(wordResult.pages>1?'s':'')
+      +' converted. Download the .docx, or check the text below first.</p>'
+      +'<button class="btn" id="wordDlBtn" type="button" style="margin-top:14px">'+icon('download')+' Download Word (.docx)</button></div>'
+      +'<textarea class="big" id="wordPreview" readonly aria-label="Converted text preview" style="margin-top:16px">'+esc(wordResult.preview)+'</textarea>';
+  }else{
+    stage.innerHTML=pdfFileBar()
+      +'<div class="result-box"><div class="big-out">'+singlePdf.pages+' page'+(singlePdf.pages>1?'s':'')+' ready</div>'
+      +'<p class="hint" style="margin-top:6px">Tap Convert to Word. The .docx keeps page breaks, headings and bold text, and is ready to edit.</p></div>';
+  }
+  controls.innerHTML='<h3>Convert</h3>'
+    +'<button class="btn wide" id="wordConvertBtn" type="button">'+icon('pdftoword')+' Convert to Word</button>'
+    +((wordResult&&wordResult.empty)
+      ? '<button class="btn wide" id="wordOcrBtn" type="button">'+icon('ocr')+' Run free OCR instead</button>' : '')
+    +'<p class="hint">No 15 MB cap and no Premium: files up to your device limit ('+LIMITS.pdfMB+' MB here) convert free. '
+    +'Layout is rebuilt as flowing Word text, so exact columns and tables may shift — the words stay editable.</p>';
+  wireReplacePdf();
+  var dl=$('wordDlBtn');
+  if(dl)dl.addEventListener('click',function(){
+    buildDocxBlob(wordResult.paras,singlePdf.name.replace(/\.pdf$/i,'')).then(function(blob){
+      downloadBlob(blob,singlePdf.name.replace(/\.pdf$/i,'')+'.docx');
+      toast('Word file downloaded');
+    });
+  });
+  var ocrBtn=$('wordOcrBtn');
+  if(ocrBtn)ocrBtn.addEventListener('click',function(){openTool('ocr');});
+  $('wordConvertBtn').addEventListener('click',function(){
+    var btn=this;
+    if(!window.pdfjsLib){toast('PDF library could not load. Check your connection.');return;}
+    setBusy(btn,true,'Converting…');
+    extractPdfParas().then(function(res){
+      if(!res.words){wordResult={empty:true};buildTool();return;}
+      wordResult=res; buildTool();
+      toast('Converted — '+res.words.toLocaleString()+' words ready for Word');
+    }).catch(function(){
+      setBusy(btn,false);
+      toast('Conversion failed. The PDF may be password-protected — unlock it first.');
+    });
+  });
+}
+
+/* ---------- Edit PDF Text (click text on the page, type replacement) ---------- */
+var editState=null;
+function editKey(page,idx){return page+':'+idx;}
+function findEdit(page,idx){
+  if(!editState)return null;
+  for(var i=0;i<editState.edits.length;i++)
+    if(editState.edits[i].page===page&&editState.edits[i].idx===idx)return editState.edits[i];
+  return null;
+}
+function buildEditPdf(stage,controls){
+  if(!singlePdf){
+    stage.innerHTML=pdfDropHTML('Drop your PDF here',
+      'Click any text on the page and type your replacement — names, dates, prices, anything. English, Urdu and Hindi all work, and nothing is uploaded.',
+      'Choose PDF file');
+    controls.innerHTML='<h3>How it works</h3><p class="hint">Add a PDF: every text block is outlined so you can click it. '
+      +'Scanned PDFs have no text layer — use the free OCR tool for those.</p>';
+    wirePdfDrop(false); return;
+  }
+  if(!editState||editState.forName!==singlePdf.name||editState.forSize!==singlePdf.size)
+    editState={forName:singlePdf.name,forSize:singlePdf.size,page:1,items:[],edits:[],selected:null,vpW:0,vpH:0,scale:2,noText:false};
+  stage.innerHTML=pdfFileBar()
+    +'<div class="page-nav"><button class="small-btn" id="editPrev" type="button">← Prev</button>'
+    +'<span id="editPageLabel">Page '+editState.page+' / '+singlePdf.pages+'</span>'
+    +'<button class="small-btn" id="editNext" type="button">Next →</button>'
+    +'<span class="spacer" id="editCount"></span></div>'
+    +'<div class="pdf-edit-wrap" id="editWrap"><p class="hint" style="padding:28px;line-height:1.6">Loading page…</p></div>'
+    +'<p class="hint" style="margin-top:12px">Outlined blocks are clickable text. Edited blocks turn green. '
+    +'The original words are covered and your replacement is drawn in their place.</p>';
+  controls.innerHTML='<h3>Edit text</h3><div id="editPanel"></div>'
+    +'<button class="btn wide" id="editDownloadBtn" type="button">'+icon('download')+' Download edited PDF</button>'
+    +'<button class="btn ghost wide" id="editUndoBtn" type="button">Undo last edit</button>'
+    +'<button class="btn ghost wide" id="editClearBtn" type="button">Clear all edits</button>'
+    +'<p class="hint">Your original file is never changed or uploaded — the edited copy is built on this device.</p>';
+  wireReplacePdf();
+  $('editPrev').addEventListener('click',function(){if(editState.page>1){editState.page--;editState.selected=null;loadEditPage();}});
+  $('editNext').addEventListener('click',function(){if(editState.page<singlePdf.pages){editState.page++;editState.selected=null;loadEditPage();}});
+  $('editUndoBtn').addEventListener('click',function(){
+    if(!editState.edits.length){toast('No edits yet');return;}
+    editState.edits.pop(); paintEditOverlay(); paintEditPanel(); toast('Last edit undone');
+  });
+  $('editClearBtn').addEventListener('click',function(){
+    editState.edits=[]; paintEditOverlay(); paintEditPanel(); toast('All edits cleared');
+  });
+  $('editDownloadBtn').addEventListener('click',function(){
+    var btn=this;
+    if(!editState.edits.length){toast('Click a text block and apply an edit first');return;}
+    setBusy(btn,true,'Building PDF…');
+    applyPdfTextEdits(singlePdf.bytes,editState.edits).then(function(blob){
+      downloadBlob(blob,singlePdf.name.replace(/\.pdf$/i,'')+'-edited.pdf');
+      toast('Edited PDF downloaded — '+editState.edits.length+' change'+(editState.edits.length>1?'s':''));
+    }).catch(function(){toast('Could not build the edited PDF.');})
+    .then(function(){setBusy(btn,false);});
+  });
+  paintEditPanel();
+  loadEditPage();
+}
+function loadEditPage(){
+  var wrap=$('editWrap'); if(!wrap||!editState)return;
+  var label=$('editPageLabel');
+  if(label)label.textContent='Page '+editState.page+' / '+singlePdf.pages;
+  var opts={data:singlePdf.bytes.slice()};
+  if(singlePdf.password)opts.password=singlePdf.password;
+  pdfjsLib.getDocument(opts).promise.then(function(doc){
+    return doc.getPage(editState.page);
+  }).then(function(page){
+    var scale=IS_PHONE?1.5:2;
+    var vp=page.getViewport({scale:scale});
+    var canvas=makeCanvas(vp.width,vp.height), ctx=canvas.getContext('2d');
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+    return page.render({canvasContext:ctx,viewport:vp}).promise.then(function(){
+      return page.getTextContent();
+    }).then(function(tc){
+      var pageH=vp.height/scale;
+      editState.scale=scale; editState.vpW=vp.width; editState.vpH=vp.height; editState.pageH=pageH;
+      editState.items=tc.items.filter(function(it){return it.str&&it.str.trim();}).map(function(it,idx){
+        var size=Math.hypot(it.transform[2],it.transform[3])||it.height||11;
+        return {idx:idx,str:it.str,x:it.transform[4],y:it.transform[5],w:it.width||size*it.str.length*0.5,size:size};
+      });
+      editState.noText=!editState.items.length;
+      wrap.innerHTML='';
+      wrap.appendChild(canvas);
+      var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('viewBox','0 0 '+vp.width+' '+vp.height);
+      svg.id='editSvg';
+      wrap.appendChild(svg);
+      paintEditOverlay();
+      if(editState.noText)
+        toast(tr3('No text layer on this page — it looks scanned. The free OCR tool can read it.',
+          'اس صفحے پر متن کی تہہ نہیں — یہ اسکین شدہ لگتا ہے۔ مفت OCR ٹول اسے پڑھ سکتا ہے۔',
+          'इस पेज पर टेक्स्ट लेयर नहीं है — यह स्कैन लगता है। मुफ़्त OCR टूल इसे पढ़ सकता है।'));
+    });
+  }).catch(function(){
+    wrap.innerHTML='<p class="hint" style="padding:28px;line-height:1.6">This page could not be opened. If the PDF is password-protected, unlock it first with the Unlock PDF tool.</p>';
+  });
+}
+function paintEditOverlay(){
+  var svg=$('editSvg'); if(!svg||!editState)return;
+  var scale=editState.scale, pageH=editState.pageH, ns='http://www.w3.org/2000/svg';
+  while(svg.firstChild)svg.removeChild(svg.firstChild);
+  editState.items.forEach(function(it){
+    var edit=findEdit(editState.page,it.idx);
+    var rect=document.createElementNS(ns,'rect');
+    var rx=(it.x-1.5)*scale, ry=(pageH-it.y-it.size*0.92)*scale;
+    var rw=(it.w+3)*scale, rh=it.size*1.32*scale;
+    rect.setAttribute('x',rx);rect.setAttribute('y',ry);
+    rect.setAttribute('width',Math.max(rw,10));rect.setAttribute('height',Math.max(rh,10));
+    rect.setAttribute('rx',3);
+    rect.setAttribute('class','txtbox'+(edit?' edited':'')+(editState.selected===it.idx?' sel':''));
+    rect.addEventListener('click',function(){
+      editState.selected=it.idx; paintEditOverlay(); paintEditPanel();
+      var ta=$('editNewText'); if(ta){ta.focus();ta.select();}
+    });
+    svg.appendChild(rect);
+    if(edit){
+      var cover=document.createElementNS(ns,'rect');
+      cover.setAttribute('x',rx);cover.setAttribute('y',ry);
+      cover.setAttribute('width',Math.max(rw,edit.textWidth*scale+6));cover.setAttribute('height',Math.max(rh,10));
+      cover.setAttribute('fill','#fff');cover.setAttribute('pointer-events','none');
+      svg.appendChild(cover);
+      if(edit.newText){
+        var t=document.createElementNS(ns,'text');
+        t.setAttribute('x',it.x*scale);
+        t.setAttribute('y',(pageH-it.y)*scale);
+        t.setAttribute('font-size',it.size*scale*(edit.factor||1));
+        t.setAttribute('font-weight','600');
+        t.setAttribute('fill','#1c1a17');
+        if(isRtlText(edit.newText)){t.setAttribute('direction','rtl');t.setAttribute('text-anchor','end');t.setAttribute('x',(it.x+it.w)*scale);}
+        t.textContent=edit.newText;
+        svg.appendChild(t);
+      }
+    }
+  });
+  var count=$('editCount');
+  if(count)count.textContent=editState.edits.length
+    ? editState.edits.length+' edit'+(editState.edits.length>1?'s':'')+' applied' : '';
+}
+function measureEditText(text,size,factor){
+  var c=makeCanvas(4,4),x=c.getContext('2d');
+  x.font='600 '+(size*(factor||1))+'px "Plus Jakarta Sans","Noto Nastaliq Urdu","Noto Sans Devanagari",sans-serif';
+  return x.measureText(text).width;
+}
+function paintEditPanel(){
+  var panel=$('editPanel'); if(!panel||!editState)return;
+  var it=null;
+  editState.items.forEach(function(x){if(x.idx===editState.selected)it=x;});
+  if(!it){
+    panel.innerHTML='<p class="hint">'+(editState.noText
+      ? 'No clickable text on this page. Scanned pages need the free OCR tool.'
+      : 'Click any outlined text block on the page, then type its replacement here.')+'</p>'
+      +(editState.noText?'<button class="btn ghost wide" id="editOcrBtn" type="button">'+icon('ocr')+' Run free OCR</button>':'');
+    var ob=$('editOcrBtn');
+    if(ob)ob.addEventListener('click',function(){openTool('ocr');});
+    return;
+  }
+  var existing=findEdit(editState.page,it.idx);
+  panel.innerHTML='<div class="ctrl"><label>Original text (page '+editState.page+')</label>'
+    +'<div class="result-box" style="padding:12px 14px">'+esc(it.str)+'</div></div>'
+    +'<div class="ctrl"><label for="editNewText">Replacement text</label>'
+    +'<input type="text" id="editNewText" value="'+esc(existing?existing.newText:it.str)+'" autocomplete="off"></div>'
+    +rangeHTML('editSize','Text size',60,150,Math.round((existing?existing.factor||1:1)*100),'%')
+    +'<button class="btn wide" id="editApplyBtn" type="button">Apply edit</button>'
+    +(existing?'<button class="btn ghost wide" id="editRemoveBtn" type="button">Remove this edit</button>':'')
+    +'<p class="hint">Leave the replacement empty to blank the text out. Urdu and Hindi replacements are drawn with the right script.</p>';
+  var sizeInput=$('editSize');
+  sizeInput.addEventListener('input',function(){$('editSizeOut').textContent=this.value+'%';});
+  $('editNewText').addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();$('editApplyBtn').click();}
+  });
+  $('editApplyBtn').addEventListener('click',function(){
+    var newText=$('editNewText').value;
+    var factor=parseInt(sizeInput.value,10)/100;
+    var edit={page:editState.page,idx:it.idx,x:it.x,y:it.y,w:it.w,size:it.size,
+      orig:it.str,newText:newText,factor:factor,
+      textWidth:newText?measureEditText(newText,it.size,factor):0};
+    var old=findEdit(editState.page,it.idx);
+    if(old)editState.edits[editState.edits.indexOf(old)]=edit;
+    else editState.edits.push(edit);
+    paintEditOverlay(); paintEditPanel();
+    toast('Edit applied — click another block, or download');
+  });
+  var rm=$('editRemoveBtn');
+  if(rm)rm.addEventListener('click',function(){
+    var old=findEdit(editState.page,it.idx);
+    if(old)editState.edits.splice(editState.edits.indexOf(old),1);
+    paintEditOverlay(); paintEditPanel();
+  });
+}
+function renderEditTextPng(edit){
+  var SS=4, size=edit.size*(edit.factor||1);
+  var font='600 '+(size*SS)+'px "Plus Jakarta Sans","Noto Nastaliq Urdu","Noto Sans Devanagari",sans-serif';
+  var probe=makeCanvas(4,4).getContext('2d');
+  probe.font=font;
+  var tw=Math.max(1,Math.ceil(probe.measureText(edit.newText).width));
+  var th=Math.ceil(size*SS*1.6);
+  var c=makeCanvas(tw+8,th), x=c.getContext('2d');
+  x.font=font; x.fillStyle='#1c1a17'; x.textBaseline='alphabetic';
+  if(isRtlText(edit.newText)){x.direction='rtl';x.textAlign='right';x.fillText(edit.newText,tw+4,size*SS*1.12);}
+  else{x.textAlign='left';x.fillText(edit.newText,4,size*SS*1.12);}
+  return new Promise(function(resolve){c.toBlob(resolve,'image/png');}).then(function(blob){
+    return blob.arrayBuffer();
+  }).then(function(buf){
+    return {bytes:new Uint8Array(buf),wPt:(tw+8)/SS,hPt:th/SS,baselineFromBottom:(th-size*SS*1.12)/SS};
+  });
+}
+function applyPdfTextEdits(bytes,edits){
+  return PDFLib.PDFDocument.load(bytes.slice(),{ignoreEncryption:true}).then(function(doc){
+    var chain=Promise.resolve();
+    edits.forEach(function(edit){
+      chain=chain.then(function(){
+        var page=doc.getPage(edit.page-1);
+        var pageW=page.getWidth();
+        var coverW=Math.min(pageW-edit.x+2,Math.max(edit.w,(edit.textWidth||0))+4);
+        page.drawRectangle({x:edit.x-2,y:edit.y-edit.size*0.34,width:coverW,
+          height:edit.size*1.42,color:PDFLib.rgb(1,1,1)});
+        if(!edit.newText)return;
+        return renderEditTextPng(edit).then(function(png){
+          return doc.embedPng(png.bytes).then(function(img){
+            var drawX=isRtlText(edit.newText)?Math.max(0,edit.x+edit.w-png.wPt):edit.x-1;
+            page.drawImage(img,{x:drawX,y:edit.y-png.baselineFromBottom,width:png.wPt,height:png.hPt});
+          });
+        });
+      });
+    });
+    return chain.then(function(){return doc.save();});
+  }).then(function(out){return new Blob([out],{type:'application/pdf'});});
+}
+
+/* ---------- PDF to PDF/A (free archive copy) ---------- */
+var pdfaResult=null;
+function srgbIccProfile(){
+  function u32(n){return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255];}
+  function u16(n){return [(n>>8)&255,n&255];}
+  function s15(v){var n=Math.round(v*65536);if(n<0)n+=4294967296;return u32(n);}
+  function sig(s){return [s.charCodeAt(0),s.charCodeAt(1),s.charCodeAt(2),s.charCodeAt(3)];}
+  function xyzTag(x,y,z){return sig('XYZ ').concat(u32(0),s15(x),s15(y),s15(z));}
+  function textTag(t){
+    var out=sig('text').concat(u32(0));
+    for(var i=0;i<t.length;i++)out.push(t.charCodeAt(i));
+    out.push(0); return out;
+  }
+  function descTag(t){
+    var out=sig('desc').concat(u32(0),u32(t.length+1));
+    for(var i=0;i<t.length;i++)out.push(t.charCodeAt(i));
+    out.push(0);
+    out=out.concat(u32(0),u32(0),u16(0),[0]);
+    for(var j=0;j<67;j++)out.push(0);
+    return out;
+  }
+  var trc=sig('curv').concat(u32(0),u32(1),u16(Math.round(2.2*256)));
+  var chadVals=[1.0478112,0.0228866,-0.0501270,0.0295424,0.9904844,-0.0170491,-0.0092345,0.0150436,0.7521316];
+  var chad=sig('sf32').concat(u32(0));
+  chadVals.forEach(function(v){chad=chad.concat(s15(v));});
+  var tags=[
+    ['desc',descTag('sRGB IEC61966-2.1')],
+    ['cprt',textTag('EveryFile sRGB profile')],
+    ['wtpt',xyzTag(0.9642,1.0,0.8249)],
+    ['bkpt',xyzTag(0,0,0)],
+    ['rXYZ',xyzTag(0.4360657,0.2224885,0.0139160)],
+    ['gXYZ',xyzTag(0.3851471,0.7168732,0.0970764)],
+    ['bXYZ',xyzTag(0.1430661,0.0606079,0.7140961)],
+    ['rTRC',trc],['gTRC',trc],['bTRC',trc],
+    ['chad',chad]
+  ];
+  var headerSize=128, tableSize=4+tags.length*12;
+  var offset=headerSize+tableSize, entries=[], data=[];
+  var seen={};
+  tags.forEach(function(t){
+    var key=t[1].join(',');
+    if(seen[key]!==undefined){entries.push([t[0],seen[key],t[1].length]);return;}
+    while(offset%4){data.push(0);offset++;}
+    seen[key]=offset;
+    entries.push([t[0],offset,t[1].length]);
+    data=data.concat(t[1]); offset+=t[1].length;
+  });
+  while(offset%4){data.push(0);offset++;}
+  var now=new Date();
+  var header=[];
+  header=header.concat(u32(offset));
+  header=header.concat(sig('EFIL'));
+  header=header.concat(u32(0x02100000));
+  header=header.concat(sig('mntr'),sig('RGB '),sig('XYZ '));
+  header=header.concat(u16(now.getFullYear()),u16(now.getMonth()+1),u16(now.getDate()),
+    u16(now.getHours()),u16(now.getMinutes()),u16(now.getSeconds()));
+  header=header.concat(sig('acsp'));
+  header=header.concat(u32(0),u32(0),u32(0));
+  header=header.concat(u32(0),u32(0));
+  header=header.concat(u32(0));
+  header=header.concat(s15(0.9642),s15(1.0),s15(0.8249));
+  header=header.concat(sig('EFIL'));
+  while(header.length<128)header.push(0);
+  var table=u32(tags.length);
+  entries.forEach(function(e){table=table.concat(sig(e[0]),u32(e[1]),u32(e[2]));});
+  return new Uint8Array(header.concat(table,data));
+}
+function finalizePdfA(doc,title){
+  var now=new Date();
+  doc.setTitle(title||'EveryFile archive');
+  doc.setAuthor('EveryFile');
+  doc.setCreator('EveryFile');
+  doc.setProducer('EveryFile PDF/A');
+  doc.setCreationDate(now);
+  doc.setModificationDate(now);
+  var iso=now.toISOString().replace(/\.\d+Z$/,'Z');
+  var docId='uuid:'+makeUuid(), instId='uuid:'+makeUuid();
+  var xmp='<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc9d"?>\n'
+    +'<x:xmpmeta xmlns:x="adobe:ns:meta/">'
+    +'<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
+    +'<rdf:Description rdf:about="" xmlns:pdfaid="http://www.aiim.org/pdfa/ns/id/">'
+    +'<pdfaid:part>2</pdfaid:part><pdfaid:conformance>B</pdfaid:conformance></rdf:Description>'
+    +'<rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/">'
+    +'<dc:title><rdf:Alt><rdf:li xml:lang="x-default">'+xmlEsc(title||'EveryFile archive')+'</rdf:li></rdf:Alt></dc:title>'
+    +'<dc:creator><rdf:Seq><rdf:li>EveryFile</rdf:li></rdf:Seq></dc:creator></rdf:Description>'
+    +'<rdf:Description rdf:about="" xmlns:xmp="http://ns.adobe.com/xap/1.0/">'
+    +'<xmp:CreateDate>'+iso+'</xmp:CreateDate><xmp:ModifyDate>'+iso+'</xmp:ModifyDate>'
+    +'<xmp:MetadataDate>'+iso+'</xmp:MetadataDate><xmp:CreatorTool>EveryFile</xmp:CreatorTool></rdf:Description>'
+    +'<rdf:Description rdf:about="" xmlns:pdf="http://ns.adobe.com/pdf/1.3/">'
+    +'<pdf:Producer>EveryFile PDF/A</pdf:Producer></rdf:Description>'
+    +'<rdf:Description rdf:about="" xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/">'
+    +'<xmpMM:DocumentID>'+docId+'</xmpMM:DocumentID><xmpMM:InstanceID>'+instId+'</xmpMM:InstanceID></rdf:Description>'
+    +'</rdf:RDF></x:xmpmeta>\n<?xpacket end="w"?>';
+  var ctx=doc.context;
+  var xmpBytes=new TextEncoder().encode(xmp);
+  var metadataRef=ctx.register(ctx.flateStream(xmpBytes,{
+    Type:PDFLib.PDFName.of('Metadata'),Subtype:PDFLib.PDFName.of('XML')}));
+  var iccRef=ctx.register(ctx.flateStream(srgbIccProfile(),{N:PDFLib.PDFNumber.of(3)}));
+  var intent=ctx.obj({
+    Type:PDFLib.PDFName.of('OutputIntent'),
+    S:PDFLib.PDFName.of('GTS_PDFA1'),
+    OutputConditionIdentifier:PDFLib.PDFString.of('sRGB IEC61966-2.1'),
+    RegistryName:PDFLib.PDFString.of('http://www.color.org'),
+    Info:PDFLib.PDFString.of('sRGB IEC61966-2.1'),
+    DestOutputProfile:iccRef
+  });
+  var catalog=doc.catalog;
+  catalog.set(PDFLib.PDFName.of('Metadata'),metadataRef);
+  catalog.set(PDFLib.PDFName.of('OutputIntents'),ctx.obj([ctx.register(intent)]));
+  catalog.set(PDFLib.PDFName.of('Lang'),PDFLib.PDFString.of('en'));
+  catalog.set(PDFLib.PDFName.of('MarkInfo'),ctx.obj({Marked:PDFLib.PDFBool.True}));
+  return doc;
+}
+function buildPdfA(stage,controls){
+  if(!singlePdf){
+    stage.innerHTML=pdfDropHTML('Drop your PDF here',
+      'Make a free PDF/A-2b archive copy — the long-term format offices and courts ask for. No Premium, no upload.',
+      'Choose PDF file');
+    controls.innerHTML='<h3>How it works</h3><p class="hint">Add a PDF, check its archive title, and create the PDF/A copy on your device.</p>';
+    wirePdfDrop(false); return;
+  }
+  var defaultTitle=singlePdf.name.replace(/\.pdf$/i,'').replace(/[-_]+/g,' ');
+  stage.innerHTML=pdfFileBar()
+    +(pdfaResult
+      ? '<div class="result-box"><div class="big-out">PDF/A-2b ready</div>'
+        +'<p class="hint" style="margin-top:6px">Archive copy is '+fmtBytes(pdfaResult.size)+' with archival metadata and an sRGB output intent.</p>'
+        +'<button class="btn" id="pdfaDlBtn" type="button" style="margin-top:14px">'+icon('download')+' Download PDF/A copy</button></div>'
+      : '<div class="result-box"><div class="big-out">'+singlePdf.pages+' page'+(singlePdf.pages>1?'s':'')+' ready</div>'
+        +'<p class="hint" style="margin-top:6px">Pages are flattened at archive quality so the file renders the same for years, '
+        +'and PDF/A identification, title and colour intent are embedded.</p></div>');
+  controls.innerHTML='<h3>Archive details</h3>'
+    +'<div class="ctrl"><label for="pdfaTitle">Document title (stored in metadata)</label>'
+    +'<input type="text" id="pdfaTitle" value="'+esc(defaultTitle)+'"></div>'
+    +'<button class="btn wide" id="pdfaCreateBtn" type="button">'+icon('pdfa')+' Create PDF/A copy</button>'
+    +'<p class="hint">Free here — no Premium tier. Flattened pages keep their exact look; selectable text becomes part of the page, '
+    +'so keep your original too if you still need to copy text.</p>';
+  wireReplacePdf();
+  var dl=$('pdfaDlBtn');
+  if(dl)dl.addEventListener('click',function(){
+    downloadBlob(pdfaResult.blob,singlePdf.name.replace(/\.pdf$/i,'')+'-pdfa.pdf');
+  });
+  $('pdfaCreateBtn').addEventListener('click',function(){
+    var btn=this, title=$('pdfaTitle').value.trim()||defaultTitle;
+    if(!window.pdfjsLib||!window.PDFLib){toast('PDF libraries could not load. Check your connection.');return;}
+    setBusy(btn,true,'Creating PDF/A…');
+    var scale=IS_PHONE?1.6:2;
+    renderPdfCanvases(scale,function(done,total){
+      btn.textContent='Preparing page '+done+' / '+total+'…';
+    }).then(function(canvases){
+      return PDFLib.PDFDocument.create().then(function(doc){
+        var chain=Promise.resolve();
+        canvases.forEach(function(c){
+          chain=chain.then(function(){
+            return new Promise(function(resolve){c.toBlob(resolve,'image/jpeg',0.92);});
+          }).then(function(blob){return blob.arrayBuffer();})
+          .then(function(buf){return doc.embedJpg(new Uint8Array(buf));})
+          .then(function(img){
+            var w=c.width/scale, h=c.height/scale;
+            var page=doc.addPage([w,h]);
+            page.drawImage(img,{x:0,y:0,width:w,height:h});
+          });
+        });
+        return chain.then(function(){
+          finalizePdfA(doc,title);
+          return doc.save({useObjectStreams:false});
+        });
+      });
+    }).then(function(bytes){
+      pdfaResult={blob:new Blob([bytes],{type:'application/pdf'}),size:bytes.length};
+      buildTool();
+      toast('PDF/A archive copy ready — '+fmtBytes(bytes.length));
+    }).catch(function(){
+      setBusy(btn,false);
+      toast('PDF/A creation failed. The PDF may be password-protected — unlock it first.');
+    });
   });
 }
 
@@ -3948,6 +4741,39 @@ function runToolTests(full){
             return doc.getPage(1);
           }).then(function(page){return page.getTextContent();})
             .then(function(tc){assert(tc&&tc.items,'text content');});
+        }],
+        ['editpdf',function(){
+          return applyPdfTextEdits(bytes,[{page:1,idx:0,x:40,y:350,w:90,size:14,orig:'Old Name',
+            newText:'New Name',factor:1,textWidth:75}]).then(function(blob){
+            assert(blob&&blob.size>300,'edited pdf empty');
+          });
+        }],
+        ['pdftoword',function(){
+          return buildDocxBlob([{text:'Hello EveryFile',sizePt:14,bold:true},
+            {text:'Second line',sizePt:11}],'Test').then(function(blob){
+            assert(blob&&blob.size>300,'docx empty');
+            return JSZip.loadAsync(blob);
+          }).then(function(zip){
+            assert(zip.file('word/document.xml'),'docx document missing');
+            return zip.file('word/document.xml').async('string');
+          }).then(function(xml){
+            assert(xml.indexOf('Hello EveryFile')>-1,'docx text missing');
+          });
+        }],
+        ['pdfa',function(){
+          var icc=srgbIccProfile();
+          assert(icc.length>300&&String.fromCharCode(icc[36],icc[37],icc[38],icc[39])==='acsp','icc profile');
+          return PDFLib.PDFDocument.create().then(function(doc){
+            var page=doc.addPage([300,400]);
+            page.drawRectangle({x:0,y:0,width:300,height:400,color:PDFLib.rgb(1,1,1)});
+            finalizePdfA(doc,'EveryFile test');
+            return doc.save({useObjectStreams:false});
+          }).then(function(out){
+            var txt='';for(var i=0;i<out.length;i+=8192)
+              txt+=String.fromCharCode.apply(null,out.subarray(i,Math.min(out.length,i+8192)));
+            assert(txt.indexOf('GTS_PDFA1')>-1,'pdfa output intent missing');
+            assert(txt.indexOf('/Metadata')>-1,'pdfa metadata missing');
+          });
         }]
       ];
       var seq=Promise.resolve();
