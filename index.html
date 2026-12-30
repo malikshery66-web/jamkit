@@ -40,6 +40,33 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%2048%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%232563eb%27%2F%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%237c3aed%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23db2777%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2744%27%20height%3D%2744%27%20rx%3D%2713%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Crect%20x%3D%273.6%27%20y%3D%273.6%27%20width%3D%2740.8%27%20height%3D%2740.8%27%20rx%3D%2711.4%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.35%27%20stroke-width%3D%271.2%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%2712.5%27%20width%3D%276%27%20height%3D%2723%27%20rx%3D%272%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%2712.5%27%20width%3D%2718.5%27%20height%3D%275.5%27%20rx%3D%272.75%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%2730%27%20width%3D%2718.5%27%20height%3D%275.5%27%20rx%3D%272.75%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%2721.25%27%20width%3D%2714.5%27%20height%3D%275.5%27%20rx%3D%272.75%27%20fill%3D%27%23ffb020%27%2F%3E%3C%2Fsvg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%2048%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%232563eb%27%2F%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%237c3aed%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23db2777%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2744%27%20height%3D%2744%27%20rx%3D%2713%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Crect%20x%3D%273.6%27%20y%3D%273.6%27%20width%3D%2740.8%27%20height%3D%2740.8%27%20rx%3D%2711.4%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.35%27%20stroke-width%3D%271.2%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%2712.5%27%20width%3D%276%27%20height%3D%2723%27%20rx%3D%272%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%2712.5%27%20width%3D%2718.5%27%20height%3D%275.5%27%20rx%3D%272.75%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%2730%27%20width%3D%2718.5%27%20height%3D%275.5%27%20rx%3D%272.75%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%2721.25%27%20width%3D%2714.5%27%20height%3D%275.5%27%20rx%3D%272.75%27%20fill%3D%27%23ffb020%27%2F%3E%3C%2Fsvg%3E">
 <title>EveryFile — Free Image, PDF, Text &amp; Utility Tools Online</title>
+<script>
+/* Direct-link guard: when a tool / category / blog URL is opened directly
+   (e.g. /image-compressor or /merge-pdf), hide the home view before first
+   paint so home never flashes first. The main router at the end of the page
+   opens the matching tool/category/blog page and clears this guard; the
+   timer is only a safety net if that script somehow fails to run. */
+(function(){
+  var ROUTES=' image-compressor image-converter image-resizer image-cropper photo-editor rotate-image blur-image image-watermark color-palette-extractor grayscale-converter sepia-filter invert-colors add-text-to-image meme-generator circle-crop favicon-generator images-to-pdf merge-pdf split-pdf compress-pdf pdf-to-image rotate-pdf delete-pdf-pages extract-text-from-pdf ocr-scanned-pdf-to-text unlock-pdf edit-pdf-text pdf-to-word pdf-to-pdf-a word-counter case-converter remove-duplicate-lines slug-generator password-generator qr-code-generator unit-converter age-calculator percentage-calculator color-picker gradient-generator json-formatter base64-encoder-decoder uuid-generator hash-generator image-tools pdf-tools text-tools utility-tools blog ';
+  try{
+    var seg=decodeURIComponent(location.pathname||'/').toLowerCase().split('/').filter(Boolean)
+      .map(function(s){return s.replace(/\.html$/,'');});
+    var last=seg[seg.length-1]||'', prev=seg[seg.length-2]||'';
+    var hash=(location.hash||'').replace(/^#\/?/,'').replace(/\/+$/,'').toLowerCase();
+    var deep=(last&&last!=='index'&&ROUTES.indexOf(' '+last+' ')>-1)
+      ||(prev==='blog'&&!!last)
+      ||(hash&&ROUTES.indexOf(' '+hash.split('/').pop()+' ')>-1)
+      ||/[?&]tool=/.test(location.search||'');
+    if(deep){
+      document.documentElement.setAttribute('data-initial-route','deep');
+      setTimeout(function(){
+        document.documentElement.removeAttribute('data-initial-route');
+      },5000);
+    }
+  }catch(e){}
+})();
+</script>
+<style>html[data-initial-route="deep"] #homeView{display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -1685,16 +1712,40 @@ function menuGo(m){
    SITE_BASE is '' path prefix detection: on the live domain the base is '/',
    inside a preview sub-path the same clean routes hang under that prefix, so
    links, back/forward and refreshes keep working in both places. */
+function normSegment(seg){
+  return String(seg||'').toLowerCase().replace(/\.html$/,'');
+}
 function isKnownRouteSegment(seg){
+  seg=normSegment(seg);
   return seg==='blog'||!!toolBySlug(seg)||!!categoryBySlug(seg);
+}
+/* Resolve a pathname to a route ('image-compressor', 'pdf-tools', 'blog',
+   'blog/<post>') or null. The route is matched from the END of the path, so
+   a direct link opens its own page on the live domain (/merge-pdf), under a
+   preview sub-path (/preview/merge-pdf), with a trailing slash, and even as
+   /merge-pdf.html — never home by mistake. */
+function routeFromPathname(pathname){
+  var seg;
+  try{seg=decodeURIComponent(pathname||'/').split('/').filter(Boolean).map(normSegment);}
+  catch(e){seg=String(pathname||'/').split('/').filter(Boolean).map(normSegment);}
+  if(!seg.length)return '';
+  var last=seg[seg.length-1], prev=seg[seg.length-2]||'';
+  if(last==='index')return '';
+  if(prev==='blog'&&blogBySlug(last))return 'blog/'+last;
+  if(isKnownRouteSegment(last))return last;
+  return null;
 }
 var SITE_BASE=(function(){
   try{
     var seg=decodeURIComponent(location.pathname||'/').split('/').filter(Boolean);
-    var last=seg[seg.length-1]||'';
-    if(last==='index.html')seg.pop();
-    else if(seg.length>=2&&seg[seg.length-2]==='blog')seg=seg.slice(0,-2);
-    else if(isKnownRouteSegment(last))seg.pop();
+    var last=normSegment(seg[seg.length-1]||'');
+    var route=routeFromPathname(location.pathname);
+    if(route===null&&seg.length===1&&/(^|\.)(everyfile\.site|pages\.dev)$/i.test(location.hostname||'')){
+      seg=[];/* unknown single segment on the live domain: base is root */
+    }
+    else if(route===null){/* unknown last segment: treat whole path as the base */}
+    else if(route)seg=seg.slice(0,seg.length-route.split('/').length);
+    else if(last==='index')seg.pop();
     return '/'+(seg.length?seg.join('/')+'/':'');
   }catch(e){return '/';}
 })();
@@ -1710,12 +1761,24 @@ function navigate(path,replace){
   }catch(e){/* sandboxed preview: view still changes, URL just stays */}
 }
 function routeFromLocation(){
-  var path='';
-  try{path=decodeURIComponent(location.pathname||'/');}catch(e){path='/';}
-  if(path.indexOf(SITE_BASE)===0)path=path.slice(SITE_BASE.length);
-  path=path.replace(/^\/+|\/+$/g,'');
-  if(path==='index.html')path='';
-  if(path)return path;
+  /* Direct clean URL first: /image-compressor, /merge-pdf, /pdf-tools,
+     /blog, /blog/<post> each open their own page, not home. */
+  var route=routeFromPathname(location.pathname);
+  if(route)return route;
+  if(route===null){
+    /* Unknown path under the site base: hand it to applyRoute, which lands
+       on home and cleans the URL. A path that is only a preview prefix
+       (route null, nothing after the base) is simply home. */
+    var path='';
+    try{path=decodeURIComponent(location.pathname||'/');}catch(e){path='/';}
+    if(path.indexOf(SITE_BASE)===0){
+      path=path.slice(SITE_BASE.length).replace(/^\/+|\/+$/g,'');
+      if(path&&normSegment(path)!=='index')return path.toLowerCase();
+    }else{
+      var seg2=path.split('/').filter(Boolean);
+      if(seg2.length===1)return normSegment(seg2[0]);
+    }
+  }
   /* legacy links: #compress, #/image-compressor, #blog/<slug>, ?tool=compress */
   var hash=(location.hash||'').replace(/^#\/?/,'').replace(/\/+$/,'');
   if(hash){
@@ -1734,7 +1797,9 @@ function routeFromLocation(){
 }
 function applyRoute(route){
   route=String(route||'').replace(/^\/+|\/+$/g,'');
+  if(route.indexOf('?')!==0)route=route.toLowerCase().replace(/\.html$/,'');
   currentRoute=route;
+  try{document.documentElement.removeAttribute('data-initial-route');}catch(e){}
   if(route.indexOf('?q=')===0){
     goHome({push:false});
     setFilter(route.slice(3));
@@ -1755,7 +1820,8 @@ function applyRoute(route){
 }
 window.addEventListener('popstate',function(){var _initialRoute=routeFromLocation();
 applyRoute(_initialRoute);
-if(_initialRoute.indexOf('?')!==0)navigate(_initialRoute,true); /* legacy #hash -> clean URL */});
+if(_initialRoute.indexOf('?')!==0&&routeFromPathname('/'+_initialRoute)!==null)
+  navigate(_initialRoute,true); /* legacy #hash -> clean URL, normalize slash/.html */});
 
 /* One setter for title + description + canonical + Open Graph + Twitter. */
 function setSEO(o){
@@ -1976,7 +2042,23 @@ document.addEventListener('click',function(e){
   var cg=e.target.closest('[data-catgo]');
   if(cg){e.preventDefault();setCategory(cg.getAttribute('data-catgo'));return;}
   var b=e.target.closest('[data-open]');
-  if(b){e.preventDefault();closeSide();openTool(b.getAttribute('data-open'));}
+  if(b){e.preventDefault();closeSide();openTool(b.getAttribute('data-open'));return;}
+  /* Any other internal clean-URL link (footer, article, future links):
+     open its own tool/category/blog page in place instead of reloading
+     to home. External, mailto, download and new-tab links pass through. */
+  var a=e.target.closest('a[href]');
+  if(a&&!a.hasAttribute('download')&&(!a.target||a.target==='_self')){
+    var href=a.getAttribute('href')||'';
+    if(href.charAt(0)==='/'&&href.charAt(1)!=='/'){/* root-relative = internal clean URL */
+      var linkPath=href.split(/[?#]/)[0];
+      var r=routeFromPathname(linkPath);
+      if(r){e.preventDefault();closeSide();navigate(r);applyRoute(r);
+        if(categoryBySlug(r)){var g=$('gridTitle');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});}}
+      else if(r===''&&linkPath.replace(/\/+$/,'')!==location.pathname.replace(/\/+$/,'')){
+        e.preventDefault();closeSide();catFilter='';goHome();renderGrid();
+      }
+    }
+  }
 });
 function setCategory(cat,opts){
   var push=!opts||opts.push!==false;
@@ -5593,12 +5675,16 @@ buildTool=function(){
   if(LANG!=='en')translateDOM($('toolView'));
 };
 $('runTestsBtn').addEventListener('click',function(){runToolTests(true);});
-renderHome();
-applyStaticI18n();
-if(LANG!=='en')applyLang(LANG);
+/* Initial route is applied no matter what: a direct tool/category/blog link
+   must open its own page even if home rendering or i18n hits a snag. */
+try{renderHome();}catch(e){}
+try{applyStaticI18n();if(LANG!=='en')applyLang(LANG);}catch(e){}
 var _initialRoute=routeFromLocation();
-applyRoute(_initialRoute);
-if(_initialRoute.indexOf('?')!==0)navigate(_initialRoute,true); /* legacy #hash -> clean URL */
+try{applyRoute(_initialRoute);}catch(e){
+  try{document.documentElement.removeAttribute('data-initial-route');}catch(e2){}
+}
+if(_initialRoute.indexOf('?')!==0&&routeFromPathname('/'+_initialRoute)!==null)
+  navigate(_initialRoute,true); /* legacy #hash -> clean URL, normalize slash/.html */
 var _hs=$('healthSummary');
 if(_hs)_hs.textContent=tr3('Automatic check runs in a moment — or tap Run for the full check including OCR / HEIC libraries.',
   'خودکار جانچ کچھ دیر میں چلے گی — یا OCR / HEIC لائبریریوں سمیت مکمل جانچ کے لیے بٹن دبائیں۔',
