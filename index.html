@@ -149,10 +149,11 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:22px;color:v
   display:flex;flex-wrap:wrap;gap:10px 26px}
 
 /* ---------- tool view ---------- */
-.tool-hero{background:var(--lav);border-radius:20px;padding:34px 40px;position:relative;overflow:hidden}
+.tool-hero{background:var(--tool-bg,var(--lav));border-radius:20px;padding:34px 40px;position:relative;overflow:hidden;transition:background-color .25s ease}
+@media(prefers-reduced-motion:reduce){.tool-hero{transition:none}}
 .tool-hero h1{font-size:clamp(34px,4.6vw,52px);letter-spacing:-.03em;margin:10px 0 8px;line-height:1.05}
 .tool-hero p{margin:0;font-size:17px;color:#33333d;max-width:620px;line-height:1.55}
-.back-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #c9cdf2;border-radius:9px;
+.back-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--tool-border,#c9cdf2);border-radius:9px;
   padding:8px 14px;font-weight:700;font-size:14px;min-height:40px}
 .workbench{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;margin-top:20px;align-items:start}
 .stage{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-height:420px}
@@ -293,7 +294,7 @@ footer .logo-mark{width:20px;height:20px;vertical-align:-5px;margin-right:6px}
 .side-empty{margin:4px 12px 8px 43px;font-size:13px;color:var(--muted);line-height:1.55}
 [dir=rtl] .side-empty{margin:4px 43px 8px 12px}
 .tool-hero-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.fav-btn{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #c9cdf2;border-radius:9px;
+.fav-btn{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--tool-border,#c9cdf2);border-radius:9px;
   padding:8px 14px;font-weight:700;font-size:14px;min-height:40px}
 .fav-btn.on{background:#fff6d6;border-color:#ecd27a;color:#7a5b00}
 .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -520,7 +521,7 @@ footer .logo-mark{width:24px;height:24px;vertical-align:-7px}
 .side-cat:hover,.side-cat.plain:hover{background:var(--cat-bg,#e9e2d0)}
 .side-cat.is-active{background:var(--cat-bg,#fff);box-shadow:var(--shadow)}
 .cat-icon{width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;flex:none;
-  box-shadow:inset 0 0 0 1px rgba(28,26,23,.10),0 3px 7px -3px rgba(28,26,23,.45)}
+  box-shadow:inset 0 0 0 1px rgba(28,26,23,.07),0 2px 5px -3px rgba(28,26,23,.25)}
 .cat-icon svg{width:20px;height:20px;stroke-width:2.4}
 .side-cat .count{margin-left:auto;font-size:13px;font-weight:600;color:#7a7466}
 [dir=rtl] .side-cat .count{margin-left:0;margin-right:auto}
@@ -713,7 +714,7 @@ footer .logo-mark{width:24px;height:24px;vertical-align:-7px}
 
   <!-- ============ TOOL ============ -->
   <div class="wrap" id="toolView" hidden>
-    <section class="tool-hero">
+    <section class="tool-hero" id="toolHero">
       <div class="tool-hero-top">
         <button class="back-btn" id="backBtn" type="button" data-i18n="allToolsBack">← All tools</button>
         <button class="fav-btn" id="favBtn" type="button" aria-pressed="false">☆ Add to favorites</button>
@@ -988,10 +989,10 @@ var TOOLS = [
 ];
 function toolById(id){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].id===id)return TOOLS[i];return null;}
 var CATEGORIES=[
- {id:'images',name:'Images',icon:'image',color:'#2563eb',ink:'#ffffff',bg:'#d3e2ff',blurb:'Compress, convert, crop, meme, favicon and edit photos.'},
- {id:'pdf',name:'PDF',icon:'pdf',color:'#dc2626',ink:'#ffffff',bg:'#ffd9d4',blurb:'Edit text, convert to Word and PDF/A, merge, OCR and more.'},
- {id:'text',name:'Text',icon:'word',color:'#d97706',ink:'#ffffff',bg:'#ffe6b3',blurb:'Word count, case, duplicates and URL slugs.'},
- {id:'utilities',name:'Utilities',icon:'wrench',color:'#ea580c',ink:'#ffffff',bg:'#ffdcbf',blurb:'Passwords, QR, JSON, Base64, hashes and calculators.'}
+ {id:'images',name:'Images',icon:'image',color:'#c9d8ff',ink:'#3b5bdb',bg:'#dbe6ff',blurb:'Compress, convert, crop, meme, favicon and edit photos.'},
+ {id:'pdf',name:'PDF',icon:'pdf',color:'#ffd0d6',ink:'#e03131',bg:'#ffe0e6',blurb:'Edit text, convert to Word and PDF/A, merge, OCR and more.'},
+ {id:'text',name:'Text',icon:'word',color:'#ffec99',ink:'#b7791f',bg:'#fff3bf',blurb:'Word count, case, duplicates and URL slugs.'},
+ {id:'utilities',name:'Utilities',icon:'wrench',color:'#ffd8b3',ink:'#d9480f',bg:'#ffe8cc',blurb:'Passwords, QR, JSON, Base64, hashes and calculators.'}
 ];
 function catById(id){for(var i=0;i<CATEGORIES.length;i++)if(CATEGORIES[i].id===id)return CATEGORIES[i];return CATEGORIES[0];}
 function catCount(id){return TOOLS.filter(function(t){return t.cat===id;}).length;}
@@ -1548,6 +1549,9 @@ function openTool(id){
   activeTool=id; openCats[t.cat]=true;
   recentTools=[id].concat(recentTools.filter(function(x){return x!==id;})).slice(0,8);
   $('homeView').hidden=true; $('toolView').hidden=false;
+  var th=$('toolHero'), tc=catById(t.cat);
+  th.style.setProperty('--tool-bg',tc.bg);
+  th.style.setProperty('--tool-border',tc.color);
   $('toolTitle').textContent=toolName(t);
   $('toolDesc').textContent=toolDesc(t);
   $('crumbText').textContent=catName(catById(t.cat))+' · '+toolName(t);
