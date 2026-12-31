@@ -13572,7 +13572,7 @@ function buildBoxShadow(stage,controls){
 }
 
 /* ---------- Color Contrast Checker ---------- */
-function hexToRgb(hex){
+function hexToRgbArray(hex){
   var m=String(hex||'').trim().replace(/^#/,'');
   if(/^[0-9a-f]{3}$/i.test(m))m=m.split('').map(function(c){return c+c;}).join('');
   if(!/^[0-9a-f]{6}$/i.test(m))return null;
@@ -13586,7 +13586,7 @@ function luminance(rgb){
   return 0.2126*ch(rgb[0])+0.7152*ch(rgb[1])+0.0722*ch(rgb[2]);
 }
 function contrastRatio(fg,bg){
-  var a=luminance(hexToRgb(fg)),b=luminance(hexToRgb(bg));
+  var a=luminance(hexToRgbArray(fg)),b=luminance(hexToRgbArray(bg));
   var hi=Math.max(a,b),lo=Math.min(a,b);
   return (hi+0.05)/(lo+0.05);
 }
@@ -13602,7 +13602,7 @@ function buildColorContrast(stage,controls){
     +p2btn('ccCopy','Copy ratio',true)
     +'<p class="hint">WCAG guidance: 4.5:1 for normal text (AA), 3:1 for large text, 7:1 for AAA. Good contrast helps everyone read your page.</p>';
   function paint(){
-    if(!hexToRgb(st.fg)||!hexToRgb(st.bg)){
+    if(!hexToRgbArray(st.fg)||!hexToRgbArray(st.bg)){
       $('ccResult').innerHTML='<p class="hint">Enter valid hex colours like #3d47a8.</p>';
       return;
     }
@@ -13623,11 +13623,11 @@ function buildColorContrast(stage,controls){
   }
   bindVal('ccFg',function(v){st.fg=v;$('ccFgHex').value=v;paint();});
   bindVal('ccBg',function(v){st.bg=v;$('ccBgHex').value=v;paint();});
-  bindVal('ccFgHex',function(v){st.fg=v;if(hexToRgb(v))$('ccFg').value=v.length===4?'#'+v.slice(1).split('').map(function(c){return c+c;}).join(''):v;paint();});
-  bindVal('ccBgHex',function(v){st.bg=v;if(hexToRgb(v))$('ccBg').value=v.length===4?'#'+v.slice(1).split('').map(function(c){return c+c;}).join(''):v;paint();});
+  bindVal('ccFgHex',function(v){st.fg=v;if(hexToRgbArray(v))$('ccFg').value=v.length===4?'#'+v.slice(1).split('').map(function(c){return c+c;}).join(''):v;paint();});
+  bindVal('ccBgHex',function(v){st.bg=v;if(hexToRgbArray(v))$('ccBg').value=v.length===4?'#'+v.slice(1).split('').map(function(c){return c+c;}).join(''):v;paint();});
   bindClick('ccSwap',function(){var t=st.fg;st.fg=st.bg;st.bg=t;buildTool();});
   copyBtn('ccCopy',function(){
-    return hexToRgb(st.fg)&&hexToRgb(st.bg)?contrastRatio(st.fg,st.bg).toFixed(2)+' : 1':'';
+    return hexToRgbArray(st.fg)&&hexToRgbArray(st.bg)?contrastRatio(st.fg,st.bg).toFixed(2)+' : 1':'';
   },'Ratio copied');
   paint();
 }
