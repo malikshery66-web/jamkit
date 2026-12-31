@@ -65,7 +65,71 @@
   }catch(e){}
 })();
 </script>
-<style>html[data-initial-route="deep"] #homeView{display:none!important}</style>
+<style>html[data-initial-route="deep"] #homeView{display:none!important}
+/* ===== global search (Ctrl+K) ===== */
+.side-search{cursor:pointer}
+.side-search input{cursor:pointer}
+body.ef-search-open{overflow:hidden}
+.ef-search-overlay{position:fixed;inset:0;z-index:90;background:rgba(28,26,23,.48);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  display:flex;align-items:flex-start;justify-content:center;padding:8vh 16px 24px}
+.ef-search-overlay[hidden]{display:none!important}
+.ef-search-panel{width:min(680px,100%);max-height:min(720px,calc(100dvh - 8vh - 24px));
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  box-shadow:0 24px 70px -18px rgba(28,26,23,.5);display:flex;flex-direction:column;
+  animation:efSearchIn .16s ease}
+@keyframes efSearchIn{from{opacity:0;transform:translateY(-8px) scale(.99)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ef-search-panel{animation:none}}
+.ef-search-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.ef-search-head>svg{width:24px;height:24px;flex:none;color:var(--muted)}
+.ef-search-input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:20px;font-weight:600;color:var(--ink)}
+.ef-search-input::placeholder{color:#a39a86;font-weight:500}
+.ef-search-esc{flex:none;font-size:10.5px;font-weight:700;background:#f0ebdd;border:1px solid var(--line);
+  border-radius:5px;padding:3px 6px;color:var(--muted);letter-spacing:.04em}
+.ef-search-close{display:none;flex:none;width:40px;height:40px;border:1px solid var(--line);background:#fff;
+  border-radius:10px;align-items:center;justify-content:center;color:var(--ink)}
+.ef-search-close svg{width:20px;height:20px}
+.ef-search-list{overflow-y:auto;padding:10px;flex:1;min-height:0;overscroll-behavior:contain}
+.ef-search-label{font-size:12px;font-weight:700;color:var(--muted);padding:10px 10px 6px;letter-spacing:.02em}
+.ef-search-label:first-child{padding-top:4px}
+.ef-row{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:none;
+  border:1px solid transparent;border-radius:12px;padding:9px 10px;min-height:54px;color:var(--ink)}
+.ef-row .ef-icon{width:38px;height:38px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:10px}
+.ef-row .ef-icon svg{width:20px;height:20px}
+.ef-row .ef-main{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.ef-row .ef-name{font-weight:800;font-size:15.5px;letter-spacing:-.01em}
+.ef-row .ef-name mark{background:var(--yellow);color:inherit;border-radius:3px;padding:0 1px}
+.ef-row .ef-short{color:var(--muted);font-size:13px;line-height:1.4}
+.ef-row .ef-cat{flex:none;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px}
+.ef-row .ef-enter{flex:none;width:18px;height:18px;color:var(--muted);opacity:0}
+.ef-row.active{background:var(--row-bg,#eef0fe);border-color:var(--row-border,#c9cdf2)}
+.ef-row.active .ef-enter{opacity:1}
+.ef-search-empty{padding:28px 18px 22px;text-align:center;color:var(--muted)}
+.ef-search-empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
+.ef-search-empty p{margin:0 0 14px;font-size:14px;line-height:1.55}
+.ef-search-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ef-search-chips button{border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:8px 14px;font-weight:700;font-size:13.5px;min-height:38px}
+.ef-search-chips button:hover{background:#fbf8ef}
+.ef-search-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:11px 18px;
+  border-top:1px solid var(--line);background:#fbf8ef;font-size:12.5px;color:var(--muted);font-weight:600}
+.ef-search-foot kbd{font-size:10.5px;background:#fff;border:1px solid var(--line);border-radius:4px;
+  padding:2px 5px;color:var(--ink);font-family:inherit;font-weight:700}
+.ef-search-foot .ef-count{margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px}
+.ef-search-foot .ef-count i{width:8px;height:8px;border-radius:50%;background:#22a35a;flex:none}
+@media(max-width:640px){
+  .ef-search-overlay{padding:0}
+  .ef-search-panel{width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0}
+  .ef-search-head{padding:14px 14px 12px}
+  .ef-search-input{font-size:17px}
+  .ef-search-esc{display:none}
+  .ef-search-close{display:inline-flex}
+  .ef-row{min-height:58px;padding:10px 8px}
+  .ef-row .ef-cat{display:none}
+  .ef-search-foot{padding-bottom:calc(11px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .ef-search-foot .ef-keys{display:none}
+}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Montserrat:wght@500;700;800&family=Poppins:wght@400;600;700&family=Playfair+Display:wght@500;700;800&family=Bebas+Neue&family=Caveat:wght@600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -441,6 +505,30 @@ input::placeholder,textarea::placeholder{color:#8a8578;opacity:1}
 .privacy-note svg{width:24px;height:24px;flex:none;margin-top:1px}
 .privacy-note b{display:block;font-size:15.5px;margin-bottom:2px}
 .privacy-note p{margin:0;font-size:14px;line-height:1.55}
+
+/* tool page sections (below every tool; --sp-* set per category) */
+.spage{margin-top:44px;max-width:940px}
+.sp-eyebrow{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px}
+.sp-title{font-size:clamp(26px,3.4vw,34px);letter-spacing:-.02em;margin:0 0 12px;line-height:1.15}
+.sp-lead{font-size:16px;line-height:1.65;color:#454138;margin:0 0 22px;max-width:780px}
+.sp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.sp-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.sp-card h3{margin:0 0 8px;font-size:12.5px;font-weight:700;color:var(--sp-ink,#7e22ce)}
+.sp-card p{margin:0;font-size:14.5px;line-height:1.6;color:#454138}
+.sp-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.sp-steps li{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;font-size:14.5px;line-height:1.55;color:#33302a}
+.sp-num{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;background:var(--sp-bg,#f3e8ff);color:var(--sp-ink,#7e22ce);border:1px solid var(--sp-border,#e3c8ff);border-radius:8px;font-weight:800;font-size:14px;margin-bottom:10px}
+.sp-checks{display:flex;flex-wrap:wrap;gap:10px 28px;margin:20px 0 6px;font-weight:700;font-size:14.5px}
+.sp-checks span::before{content:"\2713  ";color:#157347}
+.sp-h2{font-size:25px;letter-spacing:-.02em;margin:40px 0 6px}
+.sp-faq div{border-top:1px solid var(--line);padding:16px 0}
+.sp-faq h3{margin:0 0 6px;font-size:16px}
+.sp-faq p{margin:0;color:#454138;line-height:1.65;font-size:14.5px;max-width:820px}
+.sp-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.sp-chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;color:inherit;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.sp-chip:hover{border-color:var(--sp-border,#c9a7f5);background:var(--sp-bg,#faf5ff)}
+.sp-chip.all{background:var(--sp-bg,#f3e8ff);border-color:var(--sp-border,#e3c8ff);color:var(--sp-ink,#7e22ce)}
+@media(max-width:800px){.sp-cards{grid-template-columns:1fr}.sp-steps{grid-template-columns:1fr}}
 .calc-card{background:#fbf8ef;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
 .calc-card h3{margin:0 0 12px;font-size:16px}
 .calc-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px;font-weight:600}
@@ -1040,7 +1128,9 @@ body.lang-ru{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif}
       <aside class="controls" id="controls"></aside>
     </div>
 
-    <div class="tool-info">
+    <div class="spage" id="toolPage" hidden></div>
+
+    <div class="tool-info" id="toolInfo">
       <section class="howto">
         <h2 id="howTitle"></h2>
         <ol id="howSteps"></ol>
@@ -1053,7 +1143,7 @@ body.lang-ru{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif}
 
     <div class="privacy-note" id="privacyNote"></div>
 
-    <h2 class="section" data-i18n="related">Related tools</h2>
+    <h2 class="section" id="relatedTitle" data-i18n="related">Related tools</h2>
     <div class="more-tools" id="moreTools"></div>
   </div>
 
@@ -2997,6 +3087,1180 @@ function privacyHTML(t){
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
     +'<div><b>Private by design</b><p>'+what+'</p></div>';
 }
+/* ===== Tool pages: How to use / What it does / FAQ / Related / Popular =====
+   Shown below every tool in every category (148 tools). Each TOOL_PAGE entry
+   has its own lead, cards and 3 tool-specific FAQs; toolFaqs adds 3 shared
+   FAQs (free / upload / phone) for 6 in total. Related tools come from
+   TOOL_GROUPS (similar tools in the same category, filled from the category
+   up to 10); Popular is one fixed list for every tool. Headings are
+   EN/Urdu/Hindi; other languages use the generic translated blocks. */
+var TOOL_GROUPS=[
+ /* images */ ['compress','convert','resize','crop'],
+ ['editor','rotate','blur','grayscale','sepia','invert'],
+ ['watermark','addtext','meme'],
+ ['palette','circlecrop','favicon'],
+ /* pdf */ ['pdf','mergepdf','splitpdf','compresspdf'],
+ ['pdftoimage','extracttext','ocr','pdftoword'],
+ ['rotatepdf','deletepages','editpdf','pdfeditor','signpdf'],
+ ['unlockpdf','pdfa'],
+ /* text */ ['wordcounter','caseconverter','duplicates','slug','loremipsum'],
+ /* utilities */ ['password','qr','uuid','hash'],
+ ['unit','lengthconverter','weightconverter','temperatureconverter','speedconverter','areaconverter','aspectratio'],
+ ['age','percentage','scientificcalc','compoundinterest'],
+ ['colorpicker','gradient'],
+ ['json','base64'],
+ /* business */ ['invoice','receipt'],
+ ['emicalculator','gstvatcalculator','profitmargin','discountcalculator'],
+ /* data */ ['csvstudio','csvcleaner','csvanalyzer','duplicaterows','missingvalues'],
+ ['csvcharts','csvpivot','csvfilter','csvsort'],
+ ['jsonstudio','jsontocsv','csvtojson','jsonpath'],
+ ['jsontoxml','xmltojson'],
+ ['csvmerge','columnsplitter','csvcolumns','csvtomd'],
+ /* developer */ ['markdown','regex','regexlibrary','diffchecker'],
+ ['jwtdecoder','urlcodec','htmlcodec','querystring'],
+ ['nanoid','timestamp','cronexplainer'],
+ ['sqlformatter','yamlformatter','xmlformatter','envconverter'],
+ ['chmodcalculator','subnetcalculator','numberbase','binaryhex'],
+ ['useragentparser','semverchecker','httpstatus'],
+ /* design */ ['svgtopng','boxshadow','colorcontrast','borderradius'],
+ /* files */ ['zipcreator','fileinspector','filerenamer','filecompare'],
+ /* social */ ['socialimage','socialresizer','instagrampost','instagramstory','xpost','xheader','linkedinpost','linkedinbanner','youtubethumbnail','youtubebanner','ogimage','profilepicture'],
+ ['captionformatter','linebreakformatter','threadsplitter','charlimit','hashtaggen','extracthashtags','extractmentions','usernamegen'],
+ ['urlcleaner','utmbuilder','codetoimage'],
+ ['fancytext','boldtext','italictext','cursivetext','strikethroughtext','upsidedowntext','smallcapstext','bubbletext'],
+ /* security */ ['protectpdf','passwordstrength','textencrypt','totpgenerator'],
+ /* media */ ['screenshot','audiotrim','frameextractor']
+];
+var POPULAR_TOOLS=['socialimage','hashtaggen','fancytext','profilepicture','youtubethumbnail','compress','mergepdf','qr','password','invoice'];
+var TOOL_PAGE={
+socialimage:{k:"image",
+ does:"Make a ready-to-post picture for Instagram, Story, WhatsApp, Facebook, YouTube and more. Pick one of 15 ready designs, write your words in English, Urdu or Hindi, add your photo or logo if you want, and download. The size is set for you, so your post never looks cut or stretched.",
+ gets:"A high-quality PNG or JPG picture at the exact size for where you post it — with no watermark and no EveryFile name on it.",
+ tags:"Sale posts, Eid greetings, quotes, shop offers, announcements and event posts.",
+ q:[["Which sizes can I make?","Instagram post and portrait, Story and Reel cover, WhatsApp status, Facebook post, X post, LinkedIn post, YouTube thumbnail and Pinterest pin. Pick where you will post and we set the right pixel size for you."],
+    ["Can I write in Urdu or Hindi?","Yes. Urdu Nastaliq and Hindi fonts are built in, along with 6 more fonts. Type your words and they appear on the design right away."],
+    ["Can I use my own photo and logo?","Yes. Add your photo as the background with zoom, position and blur controls, and put your logo in any corner. Your photo and logo stay on your device."]]},
+socialresizer:{k:"image",
+ does:"Resize any photo to the exact size Instagram, Story, X, LinkedIn, YouTube or a link preview needs. Safe-area guides show which part stays visible, so faces and words never get covered or cut off.",
+ gets:"Your photo as a PNG or JPG at the exact platform size, ready to post with no crop surprise.",
+ tags:"Instagram size, story size, banner size, thumbnail size and link previews.",
+ q:[["Which sizes are included?","Instagram post, portrait and story, X post and header, LinkedIn post and banner, YouTube thumbnail and banner, and the 1200 × 630 link preview size."],
+    ["Will my photo be stretched?","No. Choose fill to cover the frame or fit to show the whole photo, then move and zoom until it looks right. The preview shows exactly what you will download."],
+    ["What is the safe area?","It is the part of the picture every app shows. Keep faces and important words inside the guide and nothing important will be hidden."]]},
+instagrampost:{k:"image",
+ does:"Make a square Instagram post with your words, your colours and your photo if you want. No design app, no sign-up — write, check the preview, download.",
+ gets:"A 1080 × 1080 PNG or JPG picture, the square size Instagram shows sharp and full.",
+ tags:"Quotes, offers, announcements, product posts and daily posts.",
+ q:[["What size is an Instagram post?","Square posts are 1080 × 1080 pixels. This tool makes exactly that size, so Instagram does not crop or blur your picture."],
+    ["Can I put my photo behind the words?","Yes. Add your photo as the background and darken or blur it a little so your words stay easy to read."],
+    ["What format do I download?","PNG for the sharpest result, or JPG for a smaller file. Both upload to Instagram without any problem."]]},
+instagramstory:{k:"image",
+ does:"Make a tall Story or Reel cover with your words and colours. The safe-area guide keeps your text clear of the profile picture at the top and the reply box at the bottom.",
+ gets:"A 1080 × 1920 PNG or JPG picture that fills the whole phone screen.",
+ tags:"Story announcements, Reel covers, offers, countdowns and quotes.",
+ q:[["What size is an Instagram Story?","Stories and Reel covers are 1080 × 1920 pixels — a tall 9:16 picture. This tool makes exactly that size."],
+    ["Why is there a guide on the preview?","Instagram puts your profile picture and name at the top and a reply box at the bottom. The guide shows the safe middle area, so your words are never covered."],
+    ["Can I use it for WhatsApp status too?","Yes. WhatsApp status uses the same 1080 × 1920 size, so the same picture works in both places."]]},
+xpost:{k:"image",
+ does:"Make a wide picture for an X (Twitter) post with your headline, colours and photo. It is the size X shows in full, without cutting the top and bottom off.",
+ gets:"A 1600 × 900 PNG or JPG picture in the 16:9 shape X displays best.",
+ tags:"Announcements, quotes, blog shares, offers and event posts.",
+ q:[["What size picture is best for X?","1600 × 900 pixels (16:9) shows in full in the timeline. Taller or wider pictures get cropped, which can cut off words."],
+    ["Can I add my photo?","Yes. Use your photo as the background, or keep a clean colour design — both download at the same size."],
+    ["Does it work for Facebook and LinkedIn too?","Yes, a 1600 × 900 picture also looks good on Facebook and LinkedIn, even though each site has its own ideal size."]]},
+xheader:{k:"image",
+ does:"Make an X (Twitter) profile header with your name, headline or brand colours. The avatar guide shows where your profile picture sits, so it never covers your words.",
+ gets:"A 1500 × 500 PNG or JPG header, the exact size X asks for.",
+ tags:"Profile headers, personal brands, shops, creators and communities.",
+ q:[["What size is an X header?","X headers are 1500 × 500 pixels. This tool makes exactly that size."],
+    ["Where does my profile picture cover the header?","On the lower left. The circle guide on the preview shows that spot — keep your name and important words clear of it."],
+    ["Will it look right on phone and computer?","Yes. Keep words in the middle area shown by the guide and the header looks right on both."]]},
+linkedinpost:{k:"image",
+ does:"Make a clean, professional picture for a LinkedIn post — your headline, your brand colours and your photo if you want. Good for job posts, tips, offers and announcements.",
+ gets:"A 1200 × 627 PNG or JPG picture, the size LinkedIn shows sharp in the feed.",
+ tags:"Job posts, business tips, offers, events and company news.",
+ q:[["What size is a LinkedIn post picture?","1200 × 627 pixels is the size LinkedIn recommends for link and post pictures. This tool makes exactly that."],
+    ["Can I use my company colours and logo?","Yes. Pick your brand colours and add your photo or logo. Nothing is uploaded, so company pictures stay private."],
+    ["Is there a watermark?","No watermark, ever. The picture is fully yours to post."]]},
+linkedinbanner:{k:"image",
+ does:"Make a LinkedIn profile banner that says who you are — your role, your skills or your business. The guide shows where your profile photo sits, so your text stays visible.",
+ gets:"A 1584 × 396 PNG or JPG banner, the exact size LinkedIn asks for.",
+ tags:"Profile banners, job seekers, freelancers, founders and companies.",
+ q:[["What size is a LinkedIn banner?","LinkedIn banners are 1584 × 396 pixels. This tool makes exactly that size."],
+    ["Where does my profile photo cover the banner?","On the lower left on desktop. The guide on the preview marks that area — put your words on the right side or in the middle."],
+    ["What should I write on it?","Your role and one clear line, for example what you do and who you help. Short words stay readable on phone too."]]},
+youtubethumbnail:{k:"image",
+ does:"Make a bold YouTube thumbnail with big, readable words and your photo. A clear thumbnail gets more clicks — keep the words short and the colours strong.",
+ gets:"A 1280 × 720 PNG or JPG thumbnail, the size YouTube recommends.",
+ tags:"Video thumbnails, tutorials, vlogs, gaming and reviews.",
+ q:[["What size is a YouTube thumbnail?","YouTube recommends 1280 × 720 pixels (16:9). This tool makes exactly that size."],
+    ["How many words should a thumbnail have?","Three to five big words work best. People see thumbnails small on phones, so short words in a bold font get read fastest."],
+    ["Can I use a photo from my video?","Yes. Add any photo as the background, darken it a little, and your words will stand out on top."]]},
+youtubebanner:{k:"image",
+ does:"Make a YouTube channel banner with your channel name and colours. The safe-area guide shows the part visible on TV, computer and phone, so your name always shows.",
+ gets:"A 2560 × 1440 PNG or JPG banner, the size YouTube asks for.",
+ tags:"Channel banners, new channels, rebrands and seasonal updates.",
+ q:[["What size is a YouTube banner?","YouTube banners are 2560 × 1440 pixels. This tool makes exactly that size."],
+    ["Why does my banner look cut on phone?","Phones show only the middle strip of the banner. Keep your channel name inside the safe-area guide and it shows on every device."],
+    ["What file does YouTube accept?","PNG and JPG both work. Download either one and upload it in YouTube Studio under Customisation."]]},
+ogimage:{k:"image",
+ does:"Make the preview picture people see when your link is shared on Facebook, X, WhatsApp or LinkedIn. A good preview picture makes more people tap your link.",
+ gets:"A 1200 × 630 PNG or JPG link preview image (Open Graph), ready for your website or blog.",
+ tags:"Blog posts, product pages, landing pages and shared links.",
+ q:[["What is an Open Graph image?","It is the picture social apps show with your link. Websites set it with an og:image tag, and 1200 × 630 is the size every platform displays well."],
+    ["Where do I put this picture?","Upload it to your website and set it as the og:image for the page. Most blog tools have a field called social image or featured image."],
+    ["Can I make one for every blog post?","Yes — it takes a minute each: page title, your colours or photo, download. There is no limit."]]},
+profilepicture:{k:"image",
+ does:"Turn any photo into a perfect profile picture for Instagram, TikTok, YouTube, X, WhatsApp or LinkedIn. Frame your face, pick square or round, and add a coloured ring if you like.",
+ gets:"A square or round PNG or JPG profile picture, centred exactly how you set it.",
+ tags:"Profile photos, channel icons, shop logos and team pictures.",
+ q:[["What size profile picture do I need?","Most apps show profile pictures as a circle and crop the corners. A square picture of 1080 × 1080 or bigger stays sharp everywhere — this tool exports at high quality."],
+    ["Can I make it round with a transparent edge?","Yes. Pick the round shape and download PNG; the corners stay transparent, which looks clean on websites and documents."],
+    ["Is my photo uploaded?","No. Your photo is processed in your browser and never leaves your device."]]},
+captionformatter:{k:"text",
+ does:"Tidy your caption before you post it: clean extra spaces, neat paragraphs, and hashtags moved to the end with dot lines so the caption reads clean. Copy and paste it into Instagram, TikTok or Facebook.",
+ gets:"A clean, ready-to-paste caption with hashtags separated at the end.",
+ tags:"Instagram captions, TikTok captions, Facebook posts and product captions.",
+ q:[["Why move hashtags to the end?","A caption that starts with your words reads better and looks less spammy. Dot lines push hashtags down so people see your message first."],
+    ["Does it change my words?","No. It only cleans spacing and moves hashtags. Your words stay exactly as you wrote them."],
+    ["Will blank lines stay on Instagram?","This tool keeps paragraphs neat. If Instagram still removes your blank lines, run the caption through our Line Break Formatter next."]]},
+linebreakformatter:{k:"text",
+ does:"Instagram removes empty lines from captions and bios, so everything squashes together. This tool protects your blank lines with an invisible character, so your caption keeps its shape when you paste it.",
+ gets:"Your caption with blank lines that survive Instagram — copy, paste, done.",
+ tags:"Instagram captions, Instagram bios, price lists and step-by-step posts.",
+ q:[["How does it work?","It puts an invisible character on each empty line. Instagram sees the line as not empty, so it keeps the blank line in your caption."],
+    ["Does it work in bios too?","Yes. It works in Instagram captions and bios, and in most other apps that remove blank lines."],
+    ["Will people see strange characters?","No. The character is invisible. Your caption just looks like clean paragraphs with space between them."]]},
+threadsplitter:{k:"text",
+ does:"Split a long post into a thread of short posts for X or Threads. Each part is numbered like 1/5, 2/5 and ready to copy one by one, so your long idea fits the character limit.",
+ gets:"A numbered set of short posts, each inside the limit you pick.",
+ tags:"X threads, Threads posts, stories, tips and long announcements.",
+ q:[["What limits can I pick?","280 characters for a normal X post, or 500 for Threads. The tool splits your text at word boundaries so no word is cut in half."],
+    ["How do I post the thread?","Copy part 1 and post it, then reply to it with part 2, and so on. The numbers help readers follow the order."],
+    ["Does it count emoji correctly?","Yes. Emoji and Urdu or Hindi letters each count as one character, the same way the platforms count them."]]},
+charlimit:{k:"text",
+ does:"Type or paste your post, caption, bio or title and see instantly where it fits — X, Instagram, TikTok, YouTube, LinkedIn, Threads, SMS and SEO limits, with characters left for each.",
+ gets:"A live list of limits showing how many characters you have left, or how many to cut.",
+ tags:"Posts, captions, bios, titles, SMS and meta descriptions.",
+ q:[["Which limits does it check?","X posts, Instagram captions and bios, TikTok captions, YouTube titles, LinkedIn posts, Threads, SMS and SEO title and description lengths."],
+    ["How are emoji counted?","Each emoji counts as one character here, and Urdu or Hindi letters count one each too. Platforms can count a little differently, so leave a small margin."],
+    ["Is my text saved anywhere?","No. Counting happens in your browser. Nothing you type is sent or stored."]]},
+hashtaggen:{k:"text",
+ does:"Type your topic and get ready-to-paste hashtags for Instagram, TikTok, X, YouTube and Facebook. Topic packs for food, travel, business, fitness and gaming save you from thinking up tags every time.",
+ gets:"A set of hashtags matched to your topic and platform, ready to copy into your post.",
+ tags:"Reels, TikToks, Shorts, food posts, travel posts and shop posts.",
+ q:[["How many hashtags should I use?","On Instagram and TikTok, a focused set of relevant tags works better than 30 random ones. Pick the platform and copy the set — every tag matches your topic."],
+    ["What are topic packs?","Ready-made hashtag groups for food, travel, business, fitness and gaming. Pick a pack, add your topic, and the tool mixes both."],
+    ["Can I use the same hashtags on every platform?","You can, but each platform has its own style. The tool adjusts the set when you change the platform."]]},
+extracthashtags:{k:"text",
+ does:"Paste any caption, post or comment and pull out every hashtag in it — counted, cleaned and ready to copy as a list. Handy for reusing tags from your best posts.",
+ gets:"A clean list of every hashtag found, with a count.",
+ tags:"Caption research, reusing tags, competitor posts and tag lists.",
+ q:[["Does it remove duplicates?","Yes. Each hashtag appears once in the list, even if the caption used it three times."],
+    ["Can I paste a whole post with emojis?","Yes. Paste everything — words, emojis, mentions — and only the hashtags come out."],
+    ["Is the text I paste uploaded?","No. Extraction happens in your browser. Nothing is sent or saved."]]},
+extractmentions:{k:"text",
+ does:"Paste any caption, post or comment and pull out every @mention in it — counted, cleaned and ready to copy as a list. Useful for shout-outs, credits and giveaway entries.",
+ gets:"A clean list of every @username found, with a count.",
+ tags:"Giveaways, credits, shout-outs, comments and collab posts.",
+ q:[["Does it remove duplicates?","Yes. Each @username appears once, even if it was mentioned many times."],
+    ["Can I use it for giveaway comments?","Yes. Paste the comments, extract the mentions, and you have a clean list of entries to pick a winner from."],
+    ["Is the text I paste uploaded?","No. Everything happens in your browser. Nothing is sent or saved."]]},
+usernamegen:{k:"text",
+ does:"Turn a name or a few keywords into username ideas for Instagram, TikTok, YouTube and X. Pick clean, creative or business style and copy any idea with one tap.",
+ gets:"A list of username ideas in the style you pick, ready to copy.",
+ tags:"New accounts, rebrands, shops, creators and gaming names.",
+ q:[["Are these usernames available?","The tool makes ideas; it cannot check live availability. Copy an idea and try it on the platform — if it is taken, the next idea is one tap away."],
+    ["What styles can I pick?","Clean and simple, creative with dots and underscores, or business style for shops and brands."],
+    ["What makes a good username?","Short, easy to spell, and the same on every platform if you can. Avoid numbers that look random."]]},
+urlcleaner:{k:"text",
+ does:"Remove tracking tags like utm_source, fbclid and gclid from any link, so you share a short, clean URL. Paste one link or many at once — cleaning happens in your browser.",
+ gets:"A short, clean link that opens the same page, without the tracking tail.",
+ tags:"Sharing links, WhatsApp messages, bios, documents and emails.",
+ q:[["What are tracking tags?","Extra codes added to links, like utm_source or fbclid, that tell websites where you clicked from. They make links long and share your clicks."],
+    ["Will the clean link still work?","Yes. The page address stays the same; only the tracking part is removed. The tool shows you exactly what was taken out."],
+    ["Can I clean many links at once?","Yes. Paste one link per line and clean them all together."]]},
+utmbuilder:{k:"text",
+ does:"Add utm_source, utm_medium and utm_campaign to your link so Google Analytics shows where your visitors came from — which post, which platform, which campaign.",
+ gets:"A tracking link ready to paste into your post, bio or ad.",
+ tags:"Campaign links, bio links, ads, newsletters and QR codes.",
+ q:[["What is a UTM link?","A normal link with small tags added at the end. Analytics reads the tags and groups your visitors by source, medium and campaign."],
+    ["What should I write in each field?","Source is where the link sits, like instagram. Medium is the type, like social or cpc. Campaign is the name of the push, like eid-sale."],
+    ["Do UTM tags change where the link goes?","No. The link opens the same page. The tags only help you measure results."]]},
+codetoimage:{k:"image",
+ does:"Turn code into a beautiful picture for sharing on X, Instagram or your blog. Paste your code, pick a theme and background, and download a clean PNG.",
+ gets:"A PNG picture of your code with syntax colours, ready to post.",
+ tags:"Code screenshots, tutorials, tips, portfolios and blog posts.",
+ q:[["Why share code as a picture?","Pictures keep your formatting and colours exactly, and they look good in feeds where plain code text gets squashed."],
+    ["Can I change the colours?","Yes. Pick a theme and a background colour until it matches your style or brand."],
+    ["Is my code uploaded?","No. The picture is made in your browser. Your code never leaves your device."]]},
+fancytext:{k:"text",
+ does:"Turn plain words into fancy styles — bold, cursive, bubble, small caps and more — for Instagram bios, TikTok names and posts. See every style at once, copy the one you like, paste it anywhere.",
+ gets:"Your words in many fancy styles, each ready to copy with one tap.",
+ tags:"Instagram bios, TikTok names, captions, comments and usernames.",
+ q:[["How does fancy text work?","These are special Unicode letters, not a font. That is why the style stays when you paste it into Instagram, TikTok, X or WhatsApp."],
+    ["Where can I paste it?","Bios, names, captions, comments and messages — anywhere normal text goes."],
+    ["Does it work with Urdu or Hindi letters?","The fancy styles change English letters. Urdu and Hindi words stay as they are, so mix them freely."]]},
+boldtext:{k:"text",
+ does:"Make 𝗯𝗼𝗹𝗱 text you can paste into Instagram bios, TikTok, X and WhatsApp — places where normal bold does not work. Type, copy, paste.",
+ gets:"Your words in bold Unicode letters, ready to paste anywhere.",
+ tags:"Bios, headings, prices, announcements and important lines.",
+ q:[["Why can I not just press bold on Instagram?","Instagram captions and bios have no bold button. These bold Unicode letters look bold everywhere because they are different characters, not formatting."],
+    ["Where does bold text work?","Instagram, TikTok, X, WhatsApp, Facebook and YouTube — anywhere you can paste text."],
+    ["Does it work with numbers?","Yes, numbers have bold forms too. Urdu and Hindi letters stay unchanged."]]},
+italictext:{k:"text",
+ does:"Make 𝑖𝑡𝑎𝑙𝑖𝑐 text you can paste anywhere — slanted letters for Instagram bios, captions, TikTok and X posts, where there is no italic button.",
+ gets:"Your words in italic Unicode letters, ready to paste anywhere.",
+ tags:"Bios, quotes, captions, names and soft emphasis.",
+ q:[["How is this different from normal italic?","Normal italic is formatting that apps remove. These are italic Unicode characters, so the slant stays after pasting."],
+    ["Where can I paste it?","Bios, captions, comments and messages on Instagram, TikTok, X, WhatsApp and Facebook."],
+    ["Does it work with Urdu or Hindi letters?","The style changes English letters. Urdu and Hindi words stay as they are."]]},
+cursivetext:{k:"text",
+ does:"Make pretty 𝒸𝓊𝓇𝓈𝒾𝓋𝑒 script text for Instagram bios, names, captions and invitations. Type your words, copy the script, paste it anywhere.",
+ gets:"Your words in flowing cursive Unicode letters, ready to copy.",
+ tags:"Bios, names, wedding posts, quotes and aesthetic captions.",
+ q:[["Where does cursive text look best?","Short lines — your name, a word in your bio, or a quote. Long paragraphs in script are hard to read."],
+    ["Will it show on every phone?","Yes. Cursive letters are standard Unicode, so they display on modern phones and computers."],
+    ["Does it work with Urdu or Hindi letters?","The script changes English letters. Urdu and Hindi words stay unchanged."]]},
+strikethroughtext:{k:"text",
+ does:"Cross out words with a line through them — s̶t̶r̶i̶k̶e̶t̶h̶r̶o̶u̶g̶h̶ text for posts, old prices and jokes. Type, copy, paste anywhere.",
+ gets:"Your words with a line through every letter, ready to paste.",
+ tags:"Sale prices, corrections, jokes, captions and comments.",
+ q:[["What do people use strikethrough for?","Showing an old price next to a new one, funny corrections, and crossing out a word for effect in captions."],
+    ["Where does it work?","Instagram, TikTok, X, WhatsApp and Facebook — anywhere text can be pasted."],
+    ["Can I cross out only part of a sentence?","Yes. Convert just the words you want crossed out, then paste them into your sentence."]]},
+upsidedowntext:{k:"text",
+ does:"Flip your words upside down — ˙uʍop ǝpısdn text for fun posts, bios and comments. Type, copy, and paste it anywhere for a playful surprise.",
+ gets:"Your words flipped upside down, ready to copy and paste.",
+ tags:"Fun posts, bios, comments, jokes and status lines.",
+ q:[["How does upside down text work?","Each letter is replaced with a similar-looking Unicode character that appears flipped, and the order is reversed so it reads correctly when turned."],
+    ["Where can I paste it?","Bios, captions, comments and messages on Instagram, TikTok, X and WhatsApp."],
+    ["Does it work with numbers?","Numbers flip too. Urdu and Hindi letters stay as they are."]]},
+smallcapstext:{k:"text",
+ does:"Make sᴍᴀʟʟ ᴄᴀᴘs text — neat small capital letters for clean Instagram bios, usernames and headings. Type, copy, paste anywhere.",
+ gets:"Your words in small caps Unicode letters, ready to copy.",
+ tags:"Bios, usernames, headings, labels and minimal profiles.",
+ q:[["Why use small caps?","It looks clean and professional without shouting like full capitals. Many minimal bios use it for names and roles."],
+    ["Where does it work?","Instagram, TikTok, X, WhatsApp and YouTube — anywhere you can paste text."],
+    ["Does it work with Urdu or Hindi letters?","Small caps change English letters. Urdu and Hindi words stay unchanged."]]},
+bubbletext:{k:"text",
+ does:"Make Ⓑⓤⓑⓑⓛⓔ letters in circles for bios, names and fun posts. Type your words, copy the bubble text, paste it anywhere.",
+ gets:"Your words as circled bubble letters, ready to copy and paste.",
+ tags:"Bios, names, fun captions, comments and kids posts.",
+ q:[["Where does bubble text work?","Instagram, TikTok, X, WhatsApp and Facebook — anywhere normal text goes."],
+    ["Is bubble text easy to read?","For short words and names, yes. For long sentences, normal text reads faster."],
+    ["Does it work with Urdu or Hindi letters?","Bubble letters cover English letters. Urdu and Hindi words stay as they are."]]},
+/* ===== Images ===== */
+compress:{k:"image",
+ does:"Make a photo or picture file much smaller so it uploads fast and fits size limits on websites, email and forms. Drag the quality slider and watch the new file size change live, so you can stop at the point where the picture still looks sharp.",
+ gets:"A smaller JPG, PNG or WebP image that still looks clean, ready to upload or send.",
+ tags:"Website images, email attachments, job forms, ID photos and slow uploads.",
+ q:[["How much smaller will my image get?","Often 50–90% smaller. A 4 MB phone photo at quality 80 is usually under 500 KB, and most people cannot see any difference."],
+    ["What quality should I pick?","Between 75 and 85 is the sweet spot for photos. Go lower only when a form has a very small size limit, and check the preview before downloading."],
+    ["Can I also make the image dimensions smaller?","Yes. Set a maximum width as well — a photo shown at 1200 pixels wide on a website does not need to be 4000 pixels. Resizing plus compression gives the smallest file."]]},
+convert:{k:"image",
+ does:"Change a picture from one format to another: PNG to JPG for smaller files, JPG to PNG for editing, anything to WebP for websites. iPhone HEIC and HEIF photos open here too, so a photo that will not open on Windows or a form becomes a normal JPG.",
+ gets:"Your image in the format you picked — PNG, JPEG or WebP — downloaded in one click.",
+ tags:"HEIC to JPG, PNG to JPG, WebP for websites and photos that will not open.",
+ q:[["How do I open an iPhone HEIC photo on Windows?","Drop the HEIC file here and download it as JPG. The JPG opens everywhere — Windows, forms, email and old software."],
+    ["Which format is best?","JPG for photos and sharing, PNG for logos, screenshots and anything with transparency, WebP for websites where small size matters most."],
+    ["Will converting lose quality?","PNG is lossless. JPG and WebP use quality settings — keep quality high (90+) and the picture stays sharp."]]},
+resize:{k:"image",
+ does:"Change the width and height of an image in pixels or percent. Keep the aspect lock on and the picture never stretches — type a width and the height follows. One-tap presets cover common sizes for profiles, thumbnails and web pages.",
+ gets:"Your image at the exact pixel size you set, in the same format family, ready to use.",
+ tags:"Profile sizes, thumbnail sizes, form photo sizes and website images.",
+ q:[["How do I resize without stretching?","Keep aspect lock on. Change the width and the height updates by itself, so the picture keeps its shape."],
+    ["Can I make a small image bigger?","You can, but a small image stretched bigger looks soft or blurry — the tool cannot invent detail that was never there. Start from the biggest original you have."],
+    ["What size do forms usually want?","Many ID and job forms want a photo under a set pixel size and file size. Resize here first, then compress if the file is still too heavy."]]},
+crop:{k:"image",
+ does:"Cut out the part of a photo you want and remove the rest. Pick a shape first — square for profiles, 16:9 for video covers, 9:16 for stories — or crop freely, then drag the box over the best part of the picture.",
+ gets:"The cropped part of your image as a clean picture, at the shape you chose.",
+ tags:"Profile pictures, story covers, thumbnails and removing unwanted edges.",
+ q:[["Which ratio should I choose?","Square (1:1) for profile pictures, 16:9 for YouTube and slides, 9:16 for stories and reels, 4:5 for tall Instagram posts. Free crop fits everything else."],
+    ["Does cropping reduce quality?","The part you keep stays at full quality. Only the removed edges are gone, so crop from the biggest original for the sharpest result."],
+    ["Can I crop on my phone?","Yes. Drag the box with your finger and pinch the corners to resize it — it works in any phone browser."]]},
+editor:{k:"image",
+ does:"Fix and improve a photo with simple sliders: brightness, contrast, saturation and hue. Or tap a ready look like Noir, Warm or Vivid for a one-click style, then fine-tune until it feels right.",
+ gets:"Your edited photo, downloaded at full size with no watermark.",
+ tags:"Dark photos, dull colours, product photos and quick social edits.",
+ q:[["My photo is too dark. What do I move first?","Raise brightness a little, then add contrast so the picture does not look washed out. Small moves look more natural than big ones."],
+    ["What do the one-tap looks do?","Each look sets several sliders at once — Noir for black-and-white mood, Warm for golden tones, Vivid for strong colour. You can still adjust after tapping one."],
+    ["Can I undo my changes?","Yes, reset brings the original photo back. Your original file on your device is never changed either way."]]},
+rotate:{k:"image",
+ does:"Fix a sideways or upside-down photo, flip it like a mirror, or straighten a tilted horizon with a fine slider. Scanned documents and phone photos that saved the wrong way round take seconds to correct.",
+ gets:"Your image turned the right way, downloaded ready to share or print.",
+ tags:"Sideways phone photos, tilted scans, mirror flips and horizon fixes.",
+ q:[["My photo is sideways. Which button do I press?","Tap the 90° rotate button once or twice until it stands upright, then download."],
+    ["What is the difference between rotate and flip?","Rotate turns the whole picture. Flip mirrors it left-to-right or top-to-bottom, like looking in a mirror — useful for selfies with backwards text."],
+    ["Can I straighten a slightly tilted photo?","Yes. The straighten slider turns the image by small degrees so horizons and document edges line up."]]},
+blur:{k:"image",
+ does:"Hide private details in a picture before you share it — a face, a number plate, an address, a bank balance in a screenshot. Choose soft blur or blocky pixelate and drag the strength until the detail cannot be read.",
+ gets:"Your image with the sensitive part hidden, safe to post or send.",
+ tags:"Screenshots, number plates, faces, addresses and soft backgrounds.",
+ q:[["Blur or pixelate — which hides better?","Pixelate at high strength is harder to reverse. For truly sensitive details, pixelate strongly or cover the area completely."],
+    ["Can someone undo the blur?","A strong blur or pixelate destroys the detail in the downloaded file — there is nothing left to recover. Weak blur can sometimes be sharpened, so go stronger than you think."],
+    ["Can I blur the whole image as a background?","Yes. A fully blurred copy makes a nice soft background for designs and profile banners."]]},
+watermark:{k:"image",
+ does:"Stamp your name, shop name or brand text on your pictures so people know whose work it is. Put it in one corner, or tile it across the whole image so it cannot be cropped out, with size, colour and opacity controls.",
+ gets:"Your image with your text stamped on it, ready to post or sell.",
+ tags:"Product photos, artwork, photography, shop posts and price lists.",
+ q:[["Where should the watermark go?","A corner looks clean but is easy to crop off. Tiling across the middle protects the image best — keep opacity low so the photo still looks good."],
+    ["Can I watermark many images?","Do them one by one here; each takes under a minute with the same settings."],
+    ["Will the watermark cover my product?","Only as much as you set. Lower the opacity and size until it is visible but gentle."]]},
+palette:{k:"image",
+ does:"Pull the main colours out of any photo or logo as hex codes you can use in designs, websites and posts. Tap a colour to copy its code, copy the whole palette as CSS, or download it as a picture to share.",
+ gets:"The dominant colours of your image as copy-ready hex codes, CSS or a palette image.",
+ tags:"Brand colours, website design, matching posts and logo colours.",
+ q:[["What is a hex code?","A short code like #3B5BDB that names an exact colour. Paste it into Canva, CSS or any design tool to use the same colour."],
+    ["Which image works best?","A clear photo or logo with the colours you love. Busy photos give a wider, softer palette."],
+    ["Can I use these colours in CSS?","Yes — copy the palette as CSS variables and paste them straight into your stylesheet."]]},
+grayscale:{k:"image",
+ does:"Turn a colour photo into black and white. The intensity slider goes from a soft faded look to full monochrome, so documents, portraits and artistic shots each get the right strength.",
+ gets:"Your photo in black and white, at the strength you chose.",
+ tags:"Documents, portraits, photocopies, print and artistic photos.",
+ q:[["Why convert a document photo to grayscale?","Printers and form uploads often prefer black and white, and the file usually gets smaller too. Text stays sharp and readable."],
+    ["What does intensity below 100% do?","It mixes colour and gray, giving a soft faded look that suits portraits and vintage styles."],
+    ["Can I get the colour back?","Not from the downloaded file — keep your original photo if you might want the colour version later."]]},
+sepia:{k:"image",
+ does:"Give a photo the warm brown tone of an old printed photograph. Drag the strength slider from a gentle warm tint to a full vintage look, perfect for memories, invitations and retro posts.",
+ gets:"Your photo with a warm sepia tone, downloaded at full size.",
+ tags:"Old-photo looks, invitations, memories and vintage posts.",
+ q:[["What is sepia?","The warm brown colour of very old photographs. It makes a new photo feel nostalgic and timeless."],
+    ["How strong should it be?","Half strength keeps skin tones natural with a warm glow. Full strength is the classic old-print look."],
+    ["Does it work on black-and-white photos?","Yes — sepia warms a grayscale photo beautifully. Convert to grayscale first, then add sepia."]]},
+invert:{k:"image",
+ does:"Flip every colour in an image to its opposite, creating a negative effect. White becomes black, black becomes white — handy for dark-mode diagrams, scanned negatives and creative edits.",
+ gets:"Your image with inverted colours, at the strength you set.",
+ tags:"Negative effects, diagrams, scans and creative edits.",
+ q:[["What is inverting used for?","Turning a white-background diagram dark, checking a scanned film negative, or making an eye-catching negative art effect."],
+    ["What does the intensity slider do?","At 100% colours fully invert. Lower values blend toward gray for a softer, strange look."],
+    ["Can I invert back?","Yes — run the inverted image through the tool again at 100% and the original colours return."]]},
+addtext:{k:"image",
+ does:"Write a caption, title, price or label directly on any image. Type your words, set the size, colour and position, and download a finished picture for posts, products and announcements.",
+ gets:"Your image with your text on it, ready to post or send.",
+ tags:"Product prices, announcements, quotes, labels and sale posts.",
+ q:[["How do I make text readable on a busy photo?","Pick a strong colour that contrasts with the background, keep the text big, and place it over a calm area of the photo."],
+    ["Can I write in Urdu or Hindi?","Yes, type or paste Urdu or Hindi words and they render on the image like any other text."],
+    ["Is there a watermark from EveryFile?","No. Only your text appears on the picture."]]},
+meme:{k:"image",
+ does:"Make a classic meme: bold white Impact-style text at the top and bottom of a photo, outlined in black so it reads on any background. Try the sample or drop in your own picture.",
+ gets:"Your meme as a downloadable image, ready to share anywhere.",
+ tags:"Fun posts, group chats, reactions and social pages.",
+ q:[["What makes a good meme caption?","Short and punchy. A setup line on top and the joke at the bottom works best."],
+    ["Can I use my own photo?","Yes — drop any image in, or start from the sample to see how it looks."],
+    ["Can I write the meme in Urdu or Hindi?","Yes, type in any language and the outlined text renders on the picture."]]},
+circlecrop:{k:"image",
+ does:"Crop a photo or logo into a perfect circle with a transparent background — the shape profile pictures, channel icons and team pages actually show. Zoom to frame the face, then download the round PNG.",
+ gets:"A circular PNG with transparent corners, or a solid background if you prefer.",
+ tags:"Profile pictures, logos, channel icons and team photos.",
+ q:[["Why a transparent background?","The corners outside the circle stay see-through, so the round picture sits cleanly on any page colour."],
+    ["What size should I download?","The tool exports a high-quality square; apps scale it down themselves, so it stays sharp everywhere."],
+    ["Can I add a coloured background instead?","Yes — pick a solid colour if the place you post does not support transparency."]]},
+favicon:{k:"image",
+ does:"Turn your logo into the little icon browsers show in tabs and bookmarks. Get a multi-size .ico file plus PNG icons for Apple and Android, preview them at real tiny sizes, and copy the HTML snippet for your website.",
+ gets:"A favicon .ico, a ZIP of PNG icons in every size, and ready HTML code.",
+ tags:"Websites, blogs, shops and web apps.",
+ q:[["What is a favicon?","The small icon in the browser tab next to your site name. It also appears in bookmarks and phone home screens."],
+    ["What image works best?","A simple, bold, square logo. Fine detail disappears at 16×16 pixels, so a single letter or symbol reads best."],
+    ["How do I add it to my website?","Download the icons, upload them to your site, and paste the copied HTML snippet into your page head."]]}
+,
+/* ===== PDF ===== */
+pdf:{k:"pdf",
+ does:"Turn photos and scans into one tidy PDF document — one image per page, in the order you add them. Perfect when a form, office or teacher asks for a single PDF instead of loose pictures.",
+ gets:"One PDF file containing all your images, page by page.",
+ tags:"Scanned documents, ID copies, homework, receipts and photo sets.",
+ q:[["How many images can I add?","As many as your device can handle — there is no small free limit. Add them in the order you want the pages."],
+    ["Which page size should I pick?","A4 suits documents and printing. Pick the size that matches where the PDF will be read or printed."],
+    ["Can I remove an image I added by mistake?","Yes, remove any image from the list before creating the PDF."]]},
+mergepdf:{k:"pdf",
+ does:"Join two or more PDF files into one document, in the order you add them. Job applications, visa forms, invoices and scanned chapters become a single file that is easy to send and upload.",
+ gets:"One combined PDF with every page from your files, in order.",
+ tags:"Job applications, visa files, invoices, chapters and reports.",
+ q:[["How do I control the page order?","Files merge top to bottom in the list. Add them in the order you want, or rename them 01, 02, 03 first so they sort correctly."],
+    ["Is there a limit on files or pages?","No artificial limit — your device memory is the only ceiling. Private documents never leave your device."],
+    ["The merged file is too big to email. What now?","Run it through Compress PDF next; scanned pages usually shrink a lot."]]},
+splitpdf:{k:"pdf",
+ does:"Take pages out of a PDF: extract just the pages you need as a new PDF, or split every page into its own file. Type page ranges like 1-3, 5 and download the result.",
+ gets:"A PDF with only your chosen pages, or a ZIP of single-page PDFs.",
+ tags:"Extracting chapters, sending one page, and separating scans.",
+ q:[["How do I write page ranges?","Type numbers and ranges separated by commas, like 1-3, 5, 8-10. Those pages come out in that order."],
+    ["Can I split every page into separate files?","Yes — choose split every page and download them together as one ZIP."],
+    ["Does splitting change my original PDF?","No. You get new files; the original stays untouched on your device."]]},
+compresspdf:{k:"pdf",
+ does:"Shrink PDF files so they fit email and upload limits. Add one PDF or a whole batch at once — no 2-file cap and no Premium — pick a compression level, and download smaller files one by one or all as a ZIP.",
+ gets:"Smaller PDF files that still read clearly, ready to send or upload.",
+ tags:"Email attachments, portal uploads, scanned documents and batches.",
+ q:[["How much smaller will my PDF get?","Scanned PDFs often shrink 50–80%. Text-only PDFs are already small, so they shrink less."],
+    ["Will text stay readable?","Yes at normal levels. Stronger compression trades a little image sharpness for size — check the result before sending important documents."],
+    ["Can I compress many PDFs at once?","Yes, batch as many as your device can handle. Files process one by one on your device, then download singly or as a ZIP."]]},
+pdftoimage:{k:"pdf",
+ does:"Turn every page of a PDF into a PNG or JPEG picture. Share a page as an image in chat, post it, or drop it into a document — download pages one by one or all together as a ZIP.",
+ gets:"One image per PDF page, in PNG or JPEG at the quality you pick.",
+ tags:"Sharing pages in chat, slides, posts and documents.",
+ q:[["PNG or JPEG — which should I pick?","PNG is sharper for text and diagrams. JPEG is smaller for photo-heavy pages."],
+    ["Can I convert only some pages?","Convert all pages, then download just the ones you need — or split the PDF first and convert that."],
+    ["Will the images be sharp enough to read?","Yes. Choose higher quality for crisp text; the preview shows what you will get."]]},
+rotatepdf:{k:"pdf",
+ does:"Turn PDF pages the right way up — every page, or only the pages you list — by 90, 180 or 270 degrees. Sideways scans and upside-down pages are fixed in seconds, permanently.",
+ gets:"Your PDF with pages rotated, saved as a new file.",
+ tags:"Sideways scans, upside-down pages and mixed documents.",
+ q:[["Can I rotate only some pages?","Yes. Type the pages, like 1, 3-5, or leave it blank to rotate the whole document."],
+    ["Which angle fixes a sideways scan?","90° or 270° — try one, check the result, and redo with the other if it turns the wrong way."],
+    ["Does rotating reduce quality?","No. Pages are turned, not re-rendered, so text and images stay exactly as sharp."]]},
+deletepages:{k:"pdf",
+ does:"Remove the pages you do not want from a PDF — blank scans, old drafts, private pages — and download a clean copy with only the pages you keep. Check the page count, type the pages to delete, done.",
+ gets:"A cleaned PDF without the unwanted pages.",
+ tags:"Blank pages, drafts, private pages and tidy documents.",
+ q:[["How do I choose pages to delete?","Type them like 2, 5-7. Everything else stays, in the original order."],
+    ["Can I undo a deletion?","Your original file is untouched, so just run the tool again with different pages if you make a mistake."],
+    ["What if I delete every page?","Keep at least one page — a PDF needs a page to exist."]]},
+extracttext:{k:"pdf",
+ does:"Pull the readable text out of a PDF, page by page, so you can copy it into a document, email or notes instead of retyping. Download it as a plain text file, or copy straight from the box.",
+ gets:"The PDF text as copyable text and a downloadable .txt file.",
+ tags:"Copying from PDFs, notes, quotes and reusing document text.",
+ q:[["Why did no text come out?","The PDF is probably a scan — pictures of pages with no text layer. Use the OCR tool, which reads page images."],
+    ["Does it keep headings and layout?","It extracts the words in reading order, page by page. For formatted editing, PDF to Word keeps headings and bold."],
+    ["Can I extract from a password PDF?","Open it with its password here, or remove the password first with Unlock PDF."]]},
+ocr:{k:"pdf",
+ does:"Read the words inside scanned PDFs and document photos, even when there is no text to copy. Free OCR in English, Urdu and Hindi, with automatic contrast clean-up, and no 15 MB paywall — the scan never leaves your device.",
+ gets:"Recognised text you can copy, or download as .txt or a Word .docx file.",
+ tags:"Scanned books, certificates, ID documents, notes and old papers.",
+ q:[["Which languages can it read?","English, Urdu and Hindi. Pick the document language before running for the best result."],
+    ["How accurate is OCR?","Straight, clear scans read very well. Blurry or tilted photos produce mistakes, so proofread names and numbers."],
+    ["Is there a file size limit?","No 15 MB paywall. Files up to your device limit work, page by page with progress shown."]]},
+unlockpdf:{k:"pdf",
+ does:"Remove the password from a PDF you know the password for, so it opens anywhere without typing it every time. The password is typed and checked only in your browser — it is never sent anywhere.",
+ gets:"An unlocked copy of your PDF that opens without a password.",
+ tags:"Bank statements, payslips, tickets and documents you own.",
+ q:[["Do I need to know the password?","Yes. This tool removes a password you know; it cannot guess or crack an unknown one."],
+    ["Is my password safe here?","It never leaves your device. Checking and unlocking happen entirely in your browser."],
+    ["Will the unlocked copy look the same?","Yes — same pages, same content, just no password prompt when opening."]]},
+editpdf:{k:"pdf",
+ does:"Fix text inside a PDF without the original file: click a name, date, price or any text right on the page, type the replacement, and download the edited PDF. English, Urdu and Hindi replacements all work.",
+ gets:"Your PDF with the corrected text, original file untouched.",
+ tags:"Fixing names, dates, prices, typos and small updates.",
+ q:[["Can I change any text in the PDF?","Text that exists as real text can be clicked and replaced. Scanned page images have no text to click — cover and rewrite with the PDF Editor instead."],
+    ["Can I write the replacement in Urdu or Hindi?","Yes, replacements in English, Urdu and Hindi all render on the page."],
+    ["Can I edit several places?","Yes — apply one edit, then click the next text, on any page, before downloading."]]},
+pdftoword:{k:"pdf",
+ does:"Turn a PDF into an editable Word .docx file, page by page, with headings kept bigger and bold text kept bold. No 15 MB paywall and no upload — conversion happens in your browser, so private documents stay private.",
+ gets:"An editable .docx file for Word, Google Docs or LibreOffice.",
+ tags:"Editing documents, reusing text, forms and reports.",
+ q:[["Will the layout match the PDF exactly?","Headings, bold and paragraphs carry over well. Complex multi-column layouts may shift a little and need a quick tidy in Word."],
+    ["My PDF is a scan. Will it convert?","Scans have no text layer, so run the free OCR tool first — it can also save a Word file from the recognised text."],
+    ["Is there a size limit?","No 15 MB paywall. Files up to your device limit convert here."]]},
+pdfa:{k:"pdf",
+ does:"Make a PDF/A-2b archive copy for long-term keeping — the format offices, courts and universities ask for. Archival metadata and an sRGB output intent are added on your device, free, with no Premium and no upload.",
+ gets:"A PDF/A-2b archive copy of your document, ready to submit or store.",
+ tags:"Court and office submissions, theses, records and archives.",
+ q:[["What is PDF/A?","A special PDF standard made for archiving, so the file renders the same way for decades. Many institutions require it for submissions."],
+    ["Will my pages look different?","Pages are flattened for stable long-term rendering, so the archive copy looks the same but is built to last."],
+    ["What title goes into the archive?","The title you confirm in the tool is stored in the archival metadata."]]},
+pdfeditor:{k:"pdf",
+ does:"Add text anywhere on a PDF page — fill a form, add a note, write a date — and cover old details with a white box. Click on the page to place text in English, Urdu or Hindi, then download the edited PDF.",
+ gets:"Your PDF with added text and covered details, original untouched.",
+ tags:"Filling forms, adding notes, hiding details and signing areas.",
+ q:[["How is this different from Edit PDF Text?","Edit PDF Text replaces existing text. This editor adds new text anywhere and covers old content with a white box."],
+    ["Can I hide a private detail?","Yes — cover box mode places a white box over it. For strong privacy, also check the detail is not selectable text underneath."],
+    ["Can I add text on several pages?","Yes, place items page by page and remove any from the list before downloading."]]},
+signpdf:{k:"pdf",
+ does:"Sign a PDF without printing it: draw your signature with mouse or finger, or type your name in a signature style, click where it belongs on the page, and download the signed document. Your signature never leaves your device.",
+ gets:"A signed PDF, ready to send back by email or upload.",
+ tags:"Contracts, forms, agreements and office documents.",
+ q:[["Draw or type — which is better?","Drawing looks most like your real signature. Typing is faster and always neat. Both are accepted for everyday documents."],
+    ["Can I resize the signature?","Yes, adjust its width so it fits the signature line before downloading."],
+    ["Is this a legal digital signature?","It is a signature image placed on the page, fine for most everyday paperwork. Court or bank systems that demand a certified digital signature need their own process."]]}
+,
+/* ===== Text ===== */
+wordcounter:{k:"text",
+ does:"Count words, characters, sentences and paragraphs the moment you type or paste, with reading time and your most-used keywords. Handy for essays, captions, SEO text and anywhere a word limit matters.",
+ gets:"Live counts, reading time and top keywords for your text.",
+ tags:"Essays, captions, SEO articles, assignments and word limits.",
+ q:[["Does it count characters with spaces?","You see characters both ways, so you can match whichever limit your form or platform uses."],
+    ["How is reading time worked out?","From your word count at an average reading speed — a good estimate for articles and speeches."],
+    ["What are top keywords for?","They show which words you repeat most, useful for SEO and for spotting overused words in writing."]]},
+caseconverter:{k:"text",
+ does:"Change text between UPPERCASE, lowercase, Title Case, Sentence case and more with one tap. Fix a caps-lock accident, tidy headings, or prepare text for forms without retyping a word.",
+ gets:"Your text in the case style you picked, ready to copy or download.",
+ tags:"Headings, titles, forms, fixing caps lock and data cleaning.",
+ q:[["What is Title Case?","Every Main Word Starts With A Capital — the style used for headings and book titles."],
+    ["Can it fix text typed in ALL CAPS?","Yes — convert to Sentence case or lowercase and the shouting disappears."],
+    ["Does it change numbers or Urdu text?","Numbers and symbols stay as they are. Case styles apply to letters that have upper and lower forms."]]},
+duplicates:{k:"text",
+ does:"Clean a list by removing repeated lines or repeated words, keeping the first copy of each. Choose whether capital letters matter, see how many duplicates were removed, and copy the tidy result.",
+ gets:"Your list or text with duplicates removed, plus a count of what went.",
+ tags:"Email lists, keyword lists, names, tags and messy data.",
+ q:[["Lines or words — what is the difference?","Lines mode removes whole repeated lines, best for lists. Words mode removes repeated words inside text."],
+    ["Does Apple and apple count as the same?","Only if you turn off case sensitivity. With it on, they are treated as different."],
+    ["Which copy is kept?","The first occurrence stays; later repeats are removed, so your order is preserved."]]},
+slug:{k:"text",
+ does:"Turn any title into a clean URL slug: lowercase words joined by hyphens, with spaces and symbols removed. Good slugs make links readable, shareable and better for search engines.",
+ gets:"A ready-to-paste slug like my-first-blog-post.",
+ tags:"Blog URLs, product pages, file names and SEO links.",
+ q:[["What is a slug?","The readable part of a URL after the domain, like /how-to-make-tea. It tells readers and Google what the page is about."],
+    ["Hyphen or underscore?","Hyphens are the web standard and read as word separators to search engines. Underscores suit file names and code."],
+    ["What happens to Urdu or Hindi titles?","Non-English letters are cleaned out, so write the title in English words for a meaningful slug."]]},
+loremipsum:{k:"text",
+ does:"Generate classic Lorem ipsum placeholder text by paragraphs, sentences or words for designs, mockups and layouts — so you can judge spacing and typography before the real words exist.",
+ gets:"Placeholder text in the amount you asked for, ready to copy or download.",
+ tags:"Website mockups, app designs, templates and print layouts.",
+ q:[["Why use placeholder text?","It fills a design realistically without distracting anyone with real content, so layout decisions stay honest."],
+    ["How much should I generate?","Match the space: a few sentences for a card, several paragraphs for an article page."],
+    ["Is Lorem ipsum real Latin?","It is scrambled Latin-like text used by printers for centuries — it reads like language but means nothing."]]},
+/* ===== Utilities ===== */
+password:{k:"text",
+ does:"Create strong, random passwords on your device with a secure random generator — choose the length and which characters to include, check the strength meter, and copy one. Nothing is sent anywhere, ever.",
+ gets:"Fresh strong passwords with a strength reading, ready to copy.",
+ tags:"New accounts, Wi-Fi passwords, banking and email security.",
+ q:[["How long should a password be?","At least 12 characters, longer for email and banking. Length beats cleverness every time."],
+    ["Are these passwords really random?","Yes — your device secure random generator makes them, the same kind browsers use for encryption keys."],
+    ["Can EveryFile see my password?","No. Generation happens in your browser and nothing is transmitted or stored. Save it in a password manager right away."]]},
+qr:{k:"text",
+ does:"Make a QR code for a link, Wi-Fi details, a phone number or any text. Pick the size and colours, watch it update instantly, and download a PNG you can print, post or stick on a shop counter.",
+ gets:"A QR code PNG that phones scan straight to your link or text.",
+ tags:"Shop counters, menus, posters, Wi-Fi sharing and payments pages.",
+ q:[["What can a QR code contain?","A website link, plain text, a phone number, an email, or Wi-Fi name and password in the standard format phones recognise."],
+    ["How big should I print it?","At least 2×2 cm for close scanning; bigger for posters people scan from a distance. Test with your own phone before printing many."],
+    ["Do the colours matter?","Keep strong contrast — dark code on a light background scans fastest. Very light colours can fail."]]},
+unit:{k:"data",
+ does:"Convert between everyday units instantly: length, weight, temperature, volume, area, speed and data. Type a value, pick the units, and the answer updates as you type — no ads, no waiting.",
+ gets:"The converted value, ready to copy, with a swap button to reverse it.",
+ tags:"Cooking, travel, school work, parcels and measurements.",
+ q:[["Which units are included?","Length, weight, temperature, volume, area, speed and data sizes — the conversions daily life actually needs."],
+    ["How accurate are the results?","Conversions use exact definitions, like 1 inch = 2.54 cm, so results are precise to the decimals shown."],
+    ["Can I convert back quickly?","Yes, tap Swap and the conversion reverses with your value carried over."]]},
+age:{k:"data",
+ does:"Work out an exact age from a date of birth — years, months and days — plus total days lived and the date of the next birthday. Change the age-at date to find age on any past or future day.",
+ gets:"Exact age, total days lived and next birthday details.",
+ tags:"Forms, school admissions, birthdays and eligibility checks.",
+ q:[["Can I find age on a specific date?","Yes — set the age-at date to the exam, admission or event date and the age is calculated for that day."],
+    ["Does it count leap years correctly?","Yes, real calendar maths is used, including leap days."],
+    ["What is total days lived for?","A fun milestone number — many people celebrate 10,000 days. It is also handy for exact day counts."]]},
+percentage:{k:"data",
+ does:"Three everyday percentage calculators in one place: find a percent of a number, work out what percent one number is of another, and calculate percentage increase or decrease — answers update as you type.",
+ gets:"The percentage answer instantly, ready to copy.",
+ tags:"Discounts, exam marks, tips, growth and price changes.",
+ q:[["How do I find 15% of 200?","Use percent-of mode: 15% of 200 is 30. Type both numbers and read the answer."],
+    ["How do I get my exam percentage?","Use what-percent mode: marks obtained out of total marks, like 420 of 500 = 84%."],
+    ["What is percentage change?","How much a value grew or shrank compared with where it started — price rises, weight change, sales growth."]]},
+colorpicker:{k:"data",
+ does:"Pick any colour and get its HEX, RGB and HSL codes, plus matching tints and shades you can tap to copy. Design posts, websites and brands with colours that agree with each other.",
+ gets:"Copy-ready colour codes with a family of tints and shades.",
+ tags:"Web design, brand colours, posts and presentations.",
+ q:[["HEX, RGB or HSL — which do I need?","HEX for web and design tools, RGB for screens and documents, HSL when you want to adjust lightness by feel. All three describe the same colour."],
+    ["What are tints and shades?","Lighter and darker versions of your colour — perfect for backgrounds, borders and hover states that match."],
+    ["Can I type a code I already have?","Yes, enter a hex code and see the colour with all its formats and shades."]]},
+gradient:{k:"data",
+ does:"Design a smooth colour gradient with two or three colours, set the angle or switch to radial, then copy the CSS code for your website — or download the gradient as a PNG wallpaper or background.",
+ gets:"Copy-ready CSS gradient code, or a PNG gradient image.",
+ tags:"Website backgrounds, banners, wallpapers and social posts.",
+ q:[["How do I use the CSS code?","Copy it into your stylesheet as a background value, like background: linear-gradient(...). It works in every modern browser."],
+    ["Linear or radial?","Linear flows in a straight direction you angle. Radial spreads from a centre point, good for glows and spotlights."],
+    ["Can I download it as an image?","Yes — export a PNG to use as a wallpaper, slide background or post backdrop."]]},
+json:{k:"data",
+ does:"Format messy JSON into clean, readable structure, minify it back to one line, and validate it with clear error messages when something is wrong. Pasted data never leaves your browser, so API responses stay private.",
+ gets:"Beautified or minified JSON, with errors pinpointed when invalid.",
+ tags:"API responses, config files, debugging and data exchange.",
+ q:[["What does formatting do?","It indents nested objects and arrays so humans can read the structure. The data itself does not change."],
+    ["Why minify JSON?","Removing spaces and line breaks makes the file smaller for sending and storing."],
+    ["What if my JSON has an error?","The tool reports the problem so you can find the missing comma or bracket quickly."]]},
+base64:{k:"data",
+ does:"Encode text into Base64 or decode Base64 back into readable text, with full support for Urdu, Hindi, emoji and other Unicode — the cases where simple tools break. Results appear instantly.",
+ gets:"Encoded Base64, or your decoded readable text, ready to copy.",
+ tags:"APIs, email data, config values and debugging.",
+ q:[["What is Base64 for?","It turns any data into plain letters and numbers so it can travel safely through systems that only handle text."],
+    ["Is Base64 encryption?","No — anyone can decode it. It hides nothing; use the Text Encrypt tool when secrecy matters."],
+    ["Why do Urdu and emoji need care?","They use multi-byte characters. This tool handles UTF-8 correctly, so they survive the round trip."]]},
+uuid:{k:"data",
+ does:"Generate random version 4 UUIDs in bulk with your device secure random generator. Choose how many, copy a single one or all of them, or download the list as a text file for your project.",
+ gets:"A fresh set of unique UUIDs, ready to copy or download.",
+ tags:"Database keys, test data, file names and app development.",
+ q:[["What is a UUID?","A 128-bit identifier like 550e8400-e29b-41d4-a716-446655440000, designed so independently generated ones practically never collide."],
+    ["Are these really unique?","Version 4 UUIDs are random; the chance of a repeat is astronomically small, which is why databases trust them."],
+    ["How many can I generate at once?","Bulk sets for seeding test data — copy all or download as a text file."]]},
+hash:{k:"data",
+ does:"Create SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text instantly, computed locally with Web Crypto. Verify fingerprints, compare values, and learn how hashing behaves — nothing is sent to a server.",
+ gets:"All four SHA hashes of your text, each with its own copy button.",
+ tags:"File fingerprints, verification, development and learning.",
+ q:[["What is a hash?","A fixed-length fingerprint of data. Change one letter and the hash changes completely, which makes it perfect for verifying integrity."],
+    ["Can a hash be reversed?","No. Hashing is one-way by design; you can only compare a new hash with a known one."],
+    ["Which SHA should I use?","SHA-256 for almost everything. SHA-1 is legacy and should not be used for security."]]},
+scientificcalc:{k:"data",
+ does:"A full scientific calculator in your browser: sin, cos, tan, log, ln, roots, powers, factorials, π and e, with degrees/radians switch, a proper keypad and calculation history. No ads, and it keeps working offline.",
+ gets:"Accurate results with history, ready to copy.",
+ tags:"School, college, engineering and exam practice.",
+ q:[["Degrees or radians?","Degrees for school geometry (sin 90 = 1). Radians for calculus and programming. The switch is at the top — check it before trig."],
+    ["Can I type with my keyboard?","Yes, type the expression and press Enter, or tap the keypad. History keeps your recent calculations."],
+    ["What does factorial mean here?","5! means 5×4×3×2×1 = 120. The calculator handles factorials for whole numbers."]]},
+compoundinterest:{k:"data",
+ does:"See how savings grow when interest earns interest. Enter a starting amount, rate and years, add a monthly deposit if you save regularly, and read the final value with a year-by-year growth chart.",
+ gets:"Final value, total interest earned and a growth chart by year.",
+ tags:"Savings goals, investments, retirement and education funds.",
+ q:[["What is compound interest?","Interest calculated on your balance including past interest, so growth speeds up over time — the snowball effect."],
+    ["Does monthly deposit matter much?","Hugely. Small regular deposits plus compounding usually beat one lump sum left alone. Try both and compare the chart."],
+    ["What compounding frequency should I pick?","Match your account: monthly for most savings, yearly for some bonds. More frequent compounding grows slightly faster."]]},
+aspectratio:{k:"data",
+ does:"Find the simplified aspect ratio of any width and height — 1920×1080 becomes 16:9 — then scale to a new width or height while keeping the same ratio, for video, images and screens.",
+ gets:"The simplified ratio and scaled dimensions that never distort.",
+ tags:"Video sizes, image scaling, screens and print.",
+ q:[["What does 16:9 mean?","For every 16 units wide, the picture is 9 units tall. It is the standard widescreen shape."],
+    ["How do I scale without distortion?","Type the new width and the height is calculated from the ratio, so nothing stretches."],
+    ["What ratio is a phone story?","9:16 — tall video. Square posts are 1:1 and classic photos are often 4:3 or 3:2."]]},
+lengthconverter:{k:"data",
+ does:"Convert length between kilometres, miles, metres, feet, inches, yards and more, with a full table showing your value in every unit at once. Useful for travel distances, heights and measurements.",
+ gets:"The converted length plus a complete conversion table.",
+ tags:"Travel, heights, land, fabric and school work.",
+ q:[["How many kilometres in a mile?","1 mile is about 1.609 km. Type 1 mile and the table shows every equivalent."],
+    ["Can I convert feet and inches together?","Convert each part or total inches first — 5 ft 7 in is 67 inches, which the table turns into centimetres."],
+    ["Are results exact?","Yes, exact definitions are used, like 1 inch = 2.54 cm precisely."]]},
+weightconverter:{k:"data",
+ does:"Convert weight between kilograms, pounds, grams, ounces, tonnes and stones, with a full table of every unit at once. Parcels, luggage limits, recipes and body weight, sorted instantly.",
+ gets:"The converted weight plus a complete conversion table.",
+ tags:"Luggage, parcels, recipes, gym and body weight.",
+ q:[["How many pounds in a kilogram?","1 kg is about 2.205 lb. A 23 kg suitcase limit is roughly 50.7 lb."],
+    ["What is a stone?","A British unit of 14 pounds, still used for body weight in the UK and Ireland."],
+    ["Can I check a recipe in ounces?","Yes — type grams and read ounces in the table, or the reverse."]]},
+temperatureconverter:{k:"data",
+ does:"Convert temperature between Celsius, Fahrenheit and Kelvin instantly, with a full table. Weather abroad, oven settings and body temperature — 37°C is 98.6°F — without mental maths.",
+ gets:"The converted temperature in all three scales.",
+ tags:"Weather, cooking, fever checks and science.",
+ q:[["How do I convert oven temperatures?","Type the Fahrenheit recipe value and read Celsius. 350°F is about 177°C, a common baking temperature."],
+    ["What is Kelvin for?","Science and lighting. 0 K is absolute zero; add 273.15 to Celsius to get Kelvin."],
+    ["Where do Celsius and Fahrenheit meet?","At −40, both scales read the same number."]]},
+speedconverter:{k:"data",
+ does:"Convert speed between kilometres per hour, miles per hour, metres per second and knots, with a full table. Road limits abroad, running pace and wind speeds become clear at a glance.",
+ gets:"The converted speed in every unit at once.",
+ tags:"Driving abroad, running, cycling, wind and boating.",
+ q:[["How fast is 100 km/h in mph?","About 62 mph. Type it in and the table shows m/s and knots too."],
+    ["What are knots used for?","Boats, aircraft and wind at sea. One knot is one nautical mile per hour."],
+    ["Can I convert running speed?","Yes — m/s to km/h is handy: 3 m/s is 10.8 km/h."]]},
+areaconverter:{k:"data",
+ does:"Convert area between square metres, square feet, acres, hectares, square kilometres and square miles, with a full table. Land plots, rooms and farms in the units your documents use.",
+ gets:"The converted area plus a complete conversion table.",
+ tags:"Land plots, rooms, farms and property listings.",
+ q:[["How many square feet in an acre?","43,560 sq ft. Type 1 acre and see hectares and square metres too."],
+    ["How do I get a room area?","Multiply length by width in the same unit, then convert the result here."],
+    ["Hectare or acre — which is bigger?","A hectare (10,000 m²) is about 2.47 acres."]]}
+,
+/* ===== Business ===== */
+invoice:{k:"data",
+ does:"Make a clean A4 invoice with your business name, customer, items, tax and discount, watching the live preview as you type. Download as PDF or PNG — no account, no watermark, and your prices never leave your device.",
+ gets:"A professional invoice PDF or PNG, ready to send to your customer.",
+ tags:"Freelancers, shops, services, rent and small businesses.",
+ q:[["What should an invoice include?","Your business name, customer name, invoice number, date, itemised work with prices, tax if any, and the total due. This tool lays all of it out for you."],
+    ["PDF or PNG — which do I send?","PDF for email and records; PNG when sending in chat where a picture opens faster."],
+    ["Is my customer data stored?","No. The invoice is built in your browser and nothing is uploaded or saved on a server."]]},
+receipt:{k:"data",
+ does:"Make a payment receipt when a customer pays you: items, payment method and total paid, with a live preview. Download as PDF or PNG and send it as proof of payment — no account, no watermark.",
+ gets:"A tidy receipt PDF or PNG for your customer.",
+ tags:"Shops, services, rent payments, fees and deposits.",
+ q:[["Invoice or receipt — what is the difference?","An invoice asks for payment before or at sale. A receipt confirms payment was received. Send the receipt after money arrives."],
+    ["What payment methods can I show?","Cash, card, bank transfer and the method you actually received — it prints on the receipt."],
+    ["Can I use it for rent or fees?","Yes, list the month or fee as an item and issue the receipt each time payment lands."]]},
+emicalculator:{k:"data",
+ does:"Work out the fixed monthly payment (EMI) for a home, car or personal loan from the amount, interest rate and term. See total interest, total payable and how the balance falls year by year, before you sign anything.",
+ gets:"Monthly EMI, total interest and a yearly balance view.",
+ tags:"Home loans, car finance, personal loans and planning.",
+ q:[["What is EMI?","Equated Monthly Instalment — the same fixed amount you pay every month until the loan ends, covering interest and principal."],
+    ["Why is total interest so high on long loans?","Interest is charged on the remaining balance for many years. Shortening the term or paying extra early cuts it sharply — try shorter terms and compare."],
+    ["Does a bigger down payment help?","Yes. Borrowing less lowers both the EMI and the total interest."]]},
+gstvatcalculator:{k:"data",
+ does:"Add GST, VAT or sales tax to a price, or remove tax from a total to find the net amount, with common rate presets and a clear net–tax–total breakdown. Built for invoices, quotations and checking bills.",
+ gets:"Net amount, tax amount and gross total, clearly separated.",
+ tags:"Invoices, quotations, bills, shops and freelancers.",
+ q:[["How do I remove tax from a total?","Choose remove-tax mode and enter the gross total and rate — the tool works backwards to the net amount and tax inside it."],
+    ["Which rate should I use?","The rate your country or state charges for that item. Presets cover common GST and VAT rates; type a custom rate anytime."],
+    ["Can I use this on my invoice?","Yes — calculate here, then put the same net, tax and total into the Invoice Generator."]]},
+profitmargin:{k:"data",
+ does:"Check profit, margin and markup for any cost and selling price — or flip it around and find the price you need for a target margin. Margin and markup are explained clearly, because mixing them up quietly loses money.",
+ gets:"Profit, margin %, markup %, or the price for your target margin.",
+ tags:"Shops, online sellers, pricing and quotations.",
+ q:[["Margin vs markup — what is the difference?","Markup is profit compared with cost; margin is profit compared with selling price. A 50% markup is only a 33% margin."],
+    ["How do I price for 30% margin?","Use target mode: enter your cost and 30%, and the tool gives the selling price that truly leaves 30% margin."],
+    ["Does it include fees and delivery?","Add those into your cost first, so the margin reflects what you really keep."]]},
+discountcalculator:{k:"data",
+ does:"Work out real sale prices: drag the discount slider, stack an extra coupon, add tax if needed, and see the final price, amount saved and the true effective discount — which is rarely the headline number.",
+ gets:"Final price, savings and effective discount percentage.",
+ tags:"Sales, coupons, shopping, quotations and offers.",
+ q:[["Why is 50% + extra 20% not 70% off?","The second discount applies to the already-reduced price. Stacked here, you see the true combined saving."],
+    ["Can I include tax?","Yes — add tax after discounts to see the exact amount at checkout."],
+    ["How do I check a shop sale claim?","Enter the original price and advertised discount; compare the final price with the tag."]]},
+/* ===== Data ===== */
+csvstudio:{k:"data",
+ does:"Open CSV spreadsheet data and work with it properly: search rows, tap a heading to sort, edit cells directly, remove duplicates, trim spaces, chart a numeric column, and export clean CSV or JSON — all on your device.",
+ gets:"Cleaned, edited data as CSV or JSON, plus a quick chart.",
+ tags:"Customer lists, exports, reports and spreadsheet clean-up.",
+ q:[["What files can I open?","CSV files, or try the built-in sample to explore. For Excel files, save as CSV first."],
+    ["Can I edit cells?","Yes, click a cell and type. Sorting and searching help you find the rows to fix."],
+    ["Is my data uploaded?","No. The file is read and processed in your browser only."]]},
+csvcleaner:{k:"data",
+ does:"Clean messy CSV data in one pass: trim stray spaces, remove empty and duplicate rows, drop empty columns and fix header names. Tick the options you need, watch the summary of what was fixed, then copy or download the tidy CSV.",
+ gets:"A tidy CSV plus a summary of everything that was cleaned.",
+ tags:"Messy exports, mailing lists, imports and reports.",
+ q:[["What counts as messy data?","Extra spaces, blank rows, repeated rows, empty columns and headers like ' First Name ' with spaces — all fixed here in one pass."],
+    ["Will cleaning delete real data?","Only empty rows/columns and exact duplicates you tick. Check the summary counts before downloading."],
+    ["Can I paste data instead of a file?","Yes, paste CSV text directly or open a .csv file."]]},
+csvcharts:{k:"data",
+ does:"Turn CSV data into a bar, line or pie chart and download it as a PNG for reports, slides and posts. Repeated labels are combined automatically by sum, average or count, so raw rows become a clean chart.",
+ gets:"A chart PNG built from your CSV columns.",
+ tags:"Reports, presentations, sales data and social posts.",
+ q:[["Which columns do I pick?","A label column (names, months, categories) and a number column (sales, counts, amounts)."],
+    ["What if labels repeat?","Choose sum, average or count and repeats merge into one bar, point or slice."],
+    ["Bar, line or pie?","Bar for comparing categories, line for change over time, pie for shares of a whole with few slices."]]},
+csvanalyzer:{k:"data",
+ does:"Understand any CSV instantly: column types, missing values, duplicate rows, unique counts, averages, medians and most common values — with a downloadable report. Know your data before you clean or chart it.",
+ gets:"A per-column statistics report you can copy or download.",
+ tags:"Data checks, imports, audits and first look at exports.",
+ q:[["What does it tell me about each column?","Its type, how many values are missing or unique, and for numbers the average, median and range; for text the most common values."],
+    ["Why check missing values first?","Missing data silently breaks sums, charts and imports. Seeing counts per column tells you what to fix."],
+    ["Can I share the report?","Yes, copy it or download it as text for your team."]]},
+jsonstudio:{k:"data",
+ does:"Explore JSON as a readable tree with statistics, convert JSON to CSV and CSV back to JSON, flatten nested objects, or pull out one value by its path. One studio for the JSON jobs that come up every day.",
+ gets:"A JSON tree view, converted CSV/JSON, or an extracted value.",
+ tags:"API data, configs, exports and debugging.",
+ q:[["What is the tree view for?","It expands nested objects and arrays so you can see the structure instead of one long line of text."],
+    ["What does flattening do?","Nested objects become dotted columns like user.address.city, so JSON fits a flat CSV table."],
+    ["How do I pull one value out?","Use path mode with a path to the value you need, and copy the result."]]},
+duplicaterows:{k:"data",
+ does:"Find and remove duplicate rows in CSV data, matching on all columns or only the ones you tick — like email or phone — keeping the first or last copy. Essential before imports, mailings and reports.",
+ gets:"Your CSV with duplicate rows removed, by your matching rules.",
+ tags:"Mailing lists, customer data, imports and CRM clean-up.",
+ q:[["Why match on selected columns?","Two rows can be the same customer with different notes. Matching on email alone catches duplicates a full-row match would miss."],
+    ["Keep first or last copy?","Keep last when newer rows are more correct; keep first to preserve original order and data."],
+    ["Will it tell me how many were removed?","Yes, the summary shows duplicates found and rows remaining."]]},
+missingvalues:{k:"data",
+ does:"See exactly which CSV columns have missing values and how many, then fix them your way: fill with the most common value, average or median, type your own value, or drop the rows and columns.",
+ gets:"Your CSV with gaps filled or removed, plus missing counts per column.",
+ tags:"Surveys, exports, imports and analysis prep.",
+ q:[["Fill or drop — which is safer?","Fill when the row still matters; drop when too much is missing to trust. The per-column counts help you decide."],
+    ["Average or median for numbers?","Median resists outliers; average suits evenly spread values. Both are offered."],
+    ["What fills text columns?","The most common value, or a value you type, like Unknown."]]},
+columnsplitter:{k:"data",
+ does:"Split one CSV column into two or more: full name into first and last, email into user and domain, city and code apart — on space, comma, dash, pipe, @ or your own separator. Name the new columns and download.",
+ gets:"Your CSV with the split columns added, ready for use.",
+ tags:"Names, emails, addresses, codes and data prep.",
+ q:[["What separators can I use?","Space, comma, dash, pipe, @, or any custom text you type."],
+    ["What if a value has no separator?","It stays whole in the first new column, so no data is lost."],
+    ["Can I split into more than two?","Yes — values with several separators spread across the new columns you name."]]},
+jsontocsv:{k:"data",
+ does:"Convert a JSON array of objects into clean CSV for Excel, Sheets or any spreadsheet. Nested objects can flatten into dotted columns, and you choose the delimiter — comma, semicolon, tab or pipe.",
+ gets:"Spreadsheet-ready CSV you can copy or download as data.csv.",
+ tags:"API exports, reports, Excel and Google Sheets.",
+ q:[["What JSON shape works?","An array of objects, like [{name:..., age:...}, ...] — the shape most APIs return."],
+    ["What happens to nested objects?","With flattening on, they become dotted columns. Turn it off to keep them as JSON text in a cell."],
+    ["Which delimiter for Excel?","Comma usually; semicolon in regions where Excel expects it. Tab and pipe suit other systems."]]},
+csvtojson:{k:"data",
+ does:"Turn CSV or spreadsheet data into a JSON array of objects, header row becoming keys. Optional type detection turns numbers and booleans into real JSON types, with pretty, minified or NDJSON output.",
+ gets:"JSON you can copy or download as data.json, in your chosen format.",
+ tags:"Websites, apps, APIs and data exchange.",
+ q:[["What is NDJSON?","One JSON object per line — the format logs and streaming tools prefer."],
+    ["Should I enable type detection?","Yes when numbers should be numbers in code. Turn it off to keep everything as text, like phone numbers with leading zeros."],
+    ["Does the first row need headers?","Yes — headers become the JSON keys for every row."]]},
+jsonpath:{k:"data",
+ does:"Find values deep inside big JSON with paths like $.tools[*].name or $..price — wildcards, indexes and recursive search, with every match listed by its exact path so you know where it came from.",
+ gets:"Matched values with their paths, copyable or downloadable as JSON.",
+ tags:"API responses, configs, logs and data extraction.",
+ q:[["What does [*] mean?","Every item in an array. $.tools[*].name collects the name of every tool."],
+    ["What does $..price do?","Recursive search: finds price at any depth, anywhere in the structure."],
+    ["Why show the exact path of each match?","So you can tell which object a value came from and reuse the path in code."]]},
+jsontoxml:{k:"data",
+ does:"Convert JSON to well-formed XML for feeds, configs and APIs: @keys become attributes, #text becomes element text and arrays repeat elements. Set the root element name and copy or download data.xml.",
+ gets:"Clean XML built from your JSON structure.",
+ tags:"Feeds, configs, legacy APIs and data exchange.",
+ q:[["How do attributes work?","A key starting with @, like @id, becomes an XML attribute instead of a child element."],
+    ["What happens to arrays?","Each item becomes a repeated element with the same tag name, standard XML style."],
+    ["What root name should I use?","Whatever the receiving system expects — root is fine for general use."]]},
+xmltojson:{k:"data",
+ does:"Convert XML to JSON you can use in code: attributes become @keys, repeated elements become arrays and numbers are detected, with clear line-numbered errors when the XML is broken.",
+ gets:"JSON from your XML, copyable or downloadable as data.json.",
+ tags:"Feeds, configs, APIs and migration work.",
+ q:[["How are attributes shown?","As @keys inside the object, so no information is lost in conversion."],
+    ["What if elements repeat?","They gather into an array under that tag name."],
+    ["What if my XML has an error?","You get the line number of the problem, so mismatched tags are easy to find."]]},
+csvmerge:{k:"data",
+ does:"Merge several CSV files into one, matching columns by header name even when the order differs between files. Optionally tag every row with its source file, so you always know where a row came from.",
+ gets:"One merged CSV with aligned columns, ready to download.",
+ tags:"Monthly exports, branch files, surveys and reports.",
+ q:[["What if column order differs?","Columns match by header name, not position, so shuffled files still merge correctly."],
+    ["What if a file lacks a column?","Those cells stay empty for its rows; nothing breaks."],
+    ["Why add a source_file column?","To trace rows back to their file later — invaluable when a value looks wrong."]]},
+csvsort:{k:"data",
+ does:"Sort CSV rows by any column, ascending or descending, with smart number detection so 10 sorts after 9, not after 1. The header stays on top and equal rows keep their original order.",
+ gets:"Your CSV sorted by the column and direction you chose.",
+ tags:"Rankings, dates, names, prices and reports.",
+ q:[["Why do numbers sometimes sort wrong elsewhere?","Text sorting puts 10 before 9. Here numbers are detected and sorted by value."],
+    ["Does the header move?","No, the header row stays fixed on top; only data rows sort."],
+    ["What about dates?","Dates in a consistent format sort correctly; ISO dates (2026-12-31) sort best."]]},
+csvfilter:{k:"data",
+ does:"Keep only the CSV rows that match your condition: contains, equals, starts with, greater than, empty, or a regular expression. Pull one city, one status or one price band out of a big file in seconds.",
+ gets:"A CSV containing only the matching rows.",
+ tags:"Segments, reports, mailing lists and data extracts.",
+ q:[["Which condition should I use?","Contains for partial text, equals for exact values, greater/less for numbers, empty to find gaps, regex for patterns."],
+    ["Can I filter numbers?","Yes — greater than and less than compare numeric values, not text."],
+    ["Does filtering change my original?","No, you download a new file with matching rows; the original is untouched."]]},
+csvpivot:{k:"data",
+ does:"Group CSV rows by a column and summarise another with sum, average, count, min or max — a pivot table without opening a spreadsheet. Sales by city, orders by month, marks by class, in one step.",
+ gets:"A grouped summary table you can copy or download as pivot.csv.",
+ tags:"Sales summaries, reports, class results and analysis.",
+ q:[["What is a pivot summary?","It collapses many rows into one row per group — for example total sales for each city instead of every single order."],
+    ["Sum or average?","Sum for totals like revenue; average for typical values like marks or prices; count for how many."],
+    ["Can I chart the result?","Yes — download pivot.csv and open it in the CSV Chart Maker."]]},
+csvtomd:{k:"data",
+ does:"Turn CSV or pasted spreadsheet cells into a Markdown table for GitHub, Notion, READMEs and docs, with left, center or right alignment. Copy cells from Sheets or Excel, paste, and copy the table.",
+ gets:"A Markdown table ready to paste into docs and READMEs.",
+ tags:"GitHub, documentation, Notion and wikis.",
+ q:[["Can I paste from Google Sheets or Excel?","Yes — copy cells there and paste here; tab-separated cells are understood."],
+    ["What does alignment do?","It sets how columns line up when rendered — right-align numbers, center short values, left-align text."],
+    ["Where does Markdown table syntax work?","GitHub, GitLab, Notion, Obsidian and most documentation tools."]]},
+csvcolumns:{k:"data",
+ does:"Choose which CSV columns to keep and reorder them with up/down buttons — perfect for trimming wide exports before sharing, or putting the important columns first. Untick to drop, reorder, download.",
+ gets:"Your CSV with only the columns you kept, in your order.",
+ tags:"Trimming exports, sharing data and report prep.",
+ q:[["Why drop columns before sharing?","Exports often carry internal IDs and notes. Sending only needed columns is cleaner and safer."],
+    ["Can I reorder without dropping?","Yes, keep everything ticked and just move columns up or down."],
+    ["Does it affect the original file?","No, you download a new CSV; the original stays as it was."]]}
+,
+/* ===== Developer ===== */
+markdown:{k:"data",
+ does:"Write Markdown with a live preview beside it, one-tap formatting for bold, headings, links and lists, and a word count. Download the .md file or a ready-to-open HTML page, or copy the HTML for your site.",
+ gets:"A .md file, an HTML page, or copyable HTML from your Markdown.",
+ tags:"READMEs, blog drafts, notes and documentation.",
+ q:[["What is Markdown?","A simple way to format text with symbols — # for headings, **bold**, - for lists — that converts cleanly to HTML."],
+    ["Where is Markdown used?","GitHub READMEs, blogs, notes apps and documentation everywhere."],
+    ["Can I paste existing Markdown?","Yes, paste it in and the preview renders instantly for checking."]]},
+regex:{k:"data",
+ does:"Test regular expressions with live highlighting as you type: match and group lists, flags, common patterns and find-and-replace. See exactly what your pattern catches before it goes into code.",
+ gets:"Highlighted matches, groups and replaced text, ready to copy.",
+ tags:"Validation, text extraction, cleaning data and coding.",
+ q:[["What do the flags do?","g finds all matches, i ignores case, m makes ^ and $ match line starts and ends. Toggle them and watch highlights change."],
+    ["What are groups?","Parts of the pattern in parentheses, captured separately — useful for pulling out pieces like area codes."],
+    ["Can I test replace too?","Yes, enter a replacement and preview the result before using it in code."]]},
+diffchecker:{k:"data",
+ does:"Compare two texts or code files line by line: added lines in green, removed in red, with counts and a copyable diff. Ignore case or spacing when only real changes matter.",
+ gets:"A clear line-by-line diff with added and removed counts.",
+ tags:"Code reviews, document versions, configs and proofreading.",
+ q:[["What do green and red mean?","Green lines exist only in the new version; red lines were removed from the old one. Unchanged lines stay plain."],
+    ["Can it ignore whitespace changes?","Yes — turn on ignore spacing or case so formatting-only edits do not drown real changes."],
+    ["Is my code uploaded?","No, comparison happens in your browser. Private code stays private."]]},
+jwtdecoder:{k:"data",
+ does:"Decode a JSON Web Token to read its header and payload, and check expiry and issued times in plain language. Decoding happens safely in your browser — the token is never sent anywhere.",
+ gets:"Readable header and payload JSON with expiry status.",
+ tags:"Auth debugging, APIs, sessions and development.",
+ q:[["What is inside a JWT?","A header (algorithm), a payload (claims like user id and expiry) and a signature. This tool reads the first two."],
+    ["Does decoding verify the token?","No — verification needs the secret key on the server. Here you inspect contents and expiry only."],
+    ["Is it safe to paste a real token?","It never leaves your browser, so nothing is logged. Still, treat tokens like passwords and avoid sharing them."]]},
+urlcodec:{k:"data",
+ does:"Percent-encode text so it is safe inside a URL, or decode an encoded string back to readable text. Component mode for query values, full-URL mode that keeps the address structure readable.",
+ gets:"Encoded or decoded text, ready to copy into links and code.",
+ tags:"Query strings, APIs, links and debugging.",
+ q:[["Why encode URLs?","Spaces and symbols like & or # have special meanings in URLs. Encoding turns them into %20-style codes so links do not break."],
+    ["Component or full URL mode?","Component encodes everything, for a single value. Full URL keeps :// and / intact, for a whole address."],
+    ["Does it handle Urdu text?","Yes, UTF-8 encoding is correct for Urdu, Hindi and emoji."]]},
+htmlcodec:{k:"data",
+ does:"Convert text to HTML entities so tags display as text instead of running, or decode entities back to readable characters — named or numeric, with Urdu and Hindi support.",
+ gets:"Encoded entities or decoded text, ready to paste into pages.",
+ tags:"Web pages, code samples, emails and templates.",
+ q:[["When do I need HTML entities?","To show code like <b> on a page as visible text, the < must become &lt; — otherwise the browser treats it as a tag."],
+    ["Named or numeric entities?","Named (&copy;) are readable; numeric (&#169;) work for every character. Both display the same."],
+    ["Can it decode a whole snippet?","Yes, paste encoded HTML and get the readable original back."]]},
+nanoid:{k:"data",
+ does:"Generate short, URL-friendly unique IDs in bulk with your device secure random generator. Choose the length and alphabet, copy one ID or download them all for your app or database.",
+ gets:"A set of compact unique IDs, ready to copy or download.",
+ tags:"App IDs, short links, file names and test data.",
+ q:[["Nano ID vs UUID?","Nano IDs are shorter and URL-friendly; UUIDs are the older standard. Both are practically collision-proof at normal lengths."],
+    ["What length should I use?","21 characters is the standard default. Shorter is fine for small collections; longer for public-facing IDs."],
+    ["Can I restrict the alphabet?","Yes — letters only, numbers only, or custom sets for codes people must type."]]},
+timestamp:{k:"data",
+ does:"Convert Unix timestamps in seconds or milliseconds to readable dates and back, with ISO, UTC, local time and relative time like 3 days ago. Paste a number from a log and know exactly when it happened.",
+ gets:"The date in ISO, UTC and local time, plus seconds and milliseconds.",
+ tags:"Logs, APIs, databases and debugging.",
+ q:[["Seconds or milliseconds?","Unix time in seconds is 10 digits today; milliseconds is 13. The tool detects and shows both."],
+    ["What is ISO format?","The standard date-time text like 2026-12-31T07:35:00Z, understood by every system."],
+    ["Whose timezone is local time?","Your device timezone, shown next to UTC so there is no confusion."]]},
+sqlformatter:{k:"data",
+ does:"Format SQL queries with uppercase keywords and one clause per line so long queries become readable, or minify them to a single line. String values are never touched, so your data stays exact.",
+ gets:"Readable formatted SQL, or a minified one-liner, ready to copy.",
+ tags:"Queries, debugging, documentation and code reviews.",
+ q:[["Will formatting change my query meaning?","No — only spacing and keyword case change. Quoted strings are left exactly as written."],
+    ["Why minify SQL?","For embedding in code or configs where one line is easier to handle."],
+    ["Which SQL dialects work?","Standard SQL keywords are recognised across MySQL, PostgreSQL, SQLite and SQL Server styles."]]},
+yamlformatter:{k:"data",
+ does:"Format YAML with clean 2-space indentation, convert YAML to JSON and JSON back to YAML — everyday maps, lists and scalars, validated as you type so indentation errors surface immediately.",
+ gets:"Formatted YAML, or converted JSON/YAML, ready to copy or download.",
+ tags:"Configs, Docker, CI files and Kubernetes.",
+ q:[["Why does YAML indentation matter?","Indentation is the structure in YAML. One wrong space changes meaning or breaks the file — formatting fixes it consistently."],
+    ["Can I convert JSON to YAML?","Yes, both directions: YAML to JSON and JSON to YAML."],
+    ["What if my YAML is invalid?","You get an error pointing at the problem instead of silent bad output."]]},
+regexlibrary:{k:"data",
+ does:"Ready-made regular expressions for email, URL, IP address, hex colour, UUID, phone, slug, password and more — each with a live test box and one-tap copy, so you never write these patterns from scratch again.",
+ gets:"Copy-ready regex patterns, tested live on your sample text.",
+ tags:"Form validation, extraction, cleaning and coding.",
+ q:[["Can I test a pattern before copying?","Yes, each pattern has a test box — type sample text and see matches highlight."],
+    ["Will these work in my language?","The patterns use standard syntax that works in JavaScript, Python, PHP, Java and most other languages."],
+    ["Is the email pattern perfect?","It catches everyday valid emails and rejects obvious mistakes. Truly perfect email validation is famously impossible with regex alone."]]},
+cronexplainer:{k:"data",
+ does:"Paste a cron expression and read it in plain English, with the next 8 run times in your timezone. Ranges, steps, lists, month and weekday names and @daily shortcuts are all understood.",
+ gets:"A plain-English explanation plus the next 8 run times.",
+ tags:"Scheduled jobs, servers, backups and automation.",
+ q:[["What does 30 9 * * 1-5 mean?","At 09:30, Monday to Friday. The explainer spells out every field like this."],
+    ["Are run times in my timezone?","Yes, shown in your device timezone so you can sanity-check against your clock."],
+    ["What are @daily and @hourly?","Shorthand nicknames for common schedules, supported here alongside full expressions."]]},
+xmlformatter:{k:"data",
+ does:"Pretty-print XML with clean indentation or minify it to one line, validating at the same time — mismatched and unclosed tags are reported with the exact line number instead of a vague failure.",
+ gets:"Formatted or minified XML, with validation errors pinpointed.",
+ tags:"Feeds, configs, APIs and data files.",
+ q:[["What does validation check?","That tags open and close correctly and the document is well-formed, with line numbers for problems."],
+    ["Why minify XML?","Smaller files for sending and storing; formatting is for human reading."],
+    ["Can I choose indentation?","Yes, pick your indent width or minify completely."]]},
+querystring:{k:"data",
+ does:"Paste a full URL or just its query string and see every parameter in a table and as JSON. Repeated keys become arrays, values are decoded, and you can copy a rebuilt query string.",
+ gets:"A parameter table, JSON view and rebuilt query string.",
+ tags:"Debugging links, APIs, analytics tags and forms.",
+ q:[["Can I paste a whole URL?","Yes — the tool finds the ? part itself and parses the parameters."],
+    ["What happens to repeated keys?","They collect into an array, like tag=a&tag=b becoming tag: [a, b]."],
+    ["Are encoded values decoded?","Yes, %20 and friends become readable text in the table."]]},
+chmodcalculator:{k:"data",
+ does:"Work out Unix file permissions visually: tick read, write and execute for owner, group and others, or type an octal value like 755 — symbolic form rwxr-xr-x and the ready chmod command included.",
+ gets:"Octal, symbolic permissions and a copy-ready chmod command.",
+ tags:"Servers, hosting, scripts and Linux administration.",
+ q:[["What does 755 mean?","Owner can read, write and execute; group and others can read and execute. Standard for folders and scripts."],
+    ["What should files usually be?","644 for regular files, 755 for folders and executables, 600 for private files like keys."],
+    ["Why avoid 777?","It lets everyone write and execute — convenient and dangerous. Use the least permission that works."]]},
+subnetcalculator:{k:"data",
+ does:"Enter an IPv4 address and CIDR prefix to get the network and broadcast addresses, subnet mask, usable host range and host count — the numbers you need for network setup, without manual binary maths.",
+ gets:"Network, broadcast, mask, host range and count, ready to copy.",
+ tags:"Networking, servers, routers and IT exams.",
+ q:[["What does /24 mean?","The first 24 bits are the network part, leaving 254 usable host addresses — the common home and office size."],
+    ["What is the broadcast address?","The last address in the subnet, used to message every host at once. It cannot be assigned to a device."],
+    ["How many hosts in a /30?","2 usable — the classic point-to-point link size."]]},
+numberbase:{k:"data",
+ does:"Convert numbers between binary, octal, decimal, hexadecimal and any base from 2 to 36, exact even for very large numbers thanks to BigInt. Type once and read every conversion at once.",
+ gets:"Your number in every base, ready to copy.",
+ tags:"Programming, electronics, colour codes and exams.",
+ q:[["Why is hex used so much?","Each hex digit is exactly 4 binary bits, so bytes become two tidy digits — like colour codes and memory addresses."],
+    ["Can it handle huge numbers?","Yes, BigInt arithmetic keeps conversions exact far beyond normal calculator limits."],
+    ["What bases beyond 16 exist?","Up to base 36 using digits plus letters — base 36 is used for compact IDs."]]},
+binaryhex:{k:"data",
+ does:"Convert text to binary, hexadecimal or decimal bytes and back, with full UTF-8 so Urdu, Hindi and emoji convert correctly. Paste bytes to decode, or type text to encode, and swap direction anytime.",
+ gets:"Your text as bytes, or bytes decoded back to text.",
+ tags:"Encoding, debugging, protocols and learning.",
+ q:[["Why do Urdu letters become several bytes?","UTF-8 stores them in 2 bytes each; emoji take 4. This tool shows the real bytes, so decoding returns the exact text."],
+    ["Binary, hex or decimal?","Hex is the compact standard for bytes; binary shows the raw bits; decimal suits some protocols."],
+    ["Can I decode without spaces?","Yes, continuous hex is understood and split into bytes for you."]]},
+useragentparser:{k:"data",
+ does:"Paste any user-agent string to identify the browser, version, engine, operating system and device type — or parse your own browser in one tap. Useful for support questions and log analysis.",
+ gets:"Browser, OS, engine and device details from the UA string.",
+ tags:"Support, logs, analytics and debugging.",
+ q:[["What is a user-agent string?","The identification text every browser sends to websites, naming its browser, engine and operating system."],
+    ["Why do UAs mention other browsers?","For compatibility, browsers include legacy names — Chrome's UA mentions Safari. The parser reports the real browser."],
+    ["Can I check my own browser?","Yes, one tap parses the browser you are using right now."]]},
+semverchecker:{k:"data",
+ does:"Validate semantic versions and compare which is newer, following the official semver.org rules for pre-releases and build metadata. Settle version arguments with the spec, not opinions.",
+ gets:"Validity check and a clear newer/older verdict with reasons.",
+ tags:"Releases, packages, dependencies and changelogs.",
+ q:[["What do the three numbers mean?","MAJOR for breaking changes, MINOR for new features, PATCH for fixes — 2.4.1 in that order."],
+    ["Is 1.0.0-beta newer than 1.0.0?","No — pre-releases come before the final release. The checker applies this rule correctly."],
+    ["Does build metadata affect order?","No, +build parts are ignored when comparing precedence, per the spec."]]},
+envconverter:{k:"data",
+ does:"Convert .env files to JSON, YAML, shell exports, Docker Compose environment format or CSV — converted on your device, so secrets are never uploaded. Paste, pick the format, copy or download.",
+ gets:"Your environment variables in the format your platform wants.",
+ tags:"Deployment, Docker, servers and configuration.",
+ q:[["Is it safe to paste real secrets?","Conversion happens in your browser and nothing is transmitted. Still, handle the output like the secret it is."],
+    ["What formats can I get?","JSON, YAML, shell export lines, Docker Compose environment and CSV."],
+    ["Are comments and quotes handled?","Yes, typical .env syntax including quoted values converts cleanly."]]},
+httpstatus:{k:"data",
+ does:"A searchable reference of HTTP status codes — 200, 301, 404, 429, 500 and more — with plain-English meanings, grouped by category. Search a code or a word like redirect and understand what the server is telling you.",
+ gets:"The meaning of any status code, with the full list copyable.",
+ tags:"APIs, debugging, SEO and web development.",
+ q:[["What do the first digits mean?","1xx information, 2xx success, 3xx redirects, 4xx client errors, 5xx server errors."],
+    ["404 vs 410?","404 means not found (maybe temporary); 410 means gone permanently — search engines drop 410 pages faster."],
+    ["What is 429?","Too Many Requests — you are being rate-limited. Slow down and retry later."]]}
+,
+/* ===== Design ===== */
+svgtopng:{k:"file",
+ does:"Convert SVG logos and icons to crisp PNG or JPEG at any width up to 4096 px, with transparent or coloured background — or paste SVG code directly. Vector sharpness, raster convenience.",
+ gets:"A PNG or JPEG of your SVG at the exact width you set.",
+ tags:"Logos, icons, presentations, documents and social posts.",
+ q:[["Why convert SVG to PNG?","Many apps, documents and platforms cannot use SVG. PNG works everywhere while keeping the crisp look."],
+    ["How wide should I export?","Twice the display size for sharpness on retina screens — a 200 px logo slot wants a 400 px PNG."],
+    ["Can I keep transparency?","Yes, PNG keeps transparent backgrounds for logos. JPEG needs a solid colour."]]},
+boxshadow:{k:"data",
+ does:"Design CSS box shadows visually: offset, blur, spread, opacity and colour, inset shadows and a soft second layer, with a live preview and copy-ready CSS. Stop guessing shadow values in code.",
+ gets:"Copy-ready box-shadow CSS that matches your preview.",
+ tags:"Cards, buttons, modals and web design.",
+ q:[["What makes a shadow look natural?","Soft blur, low opacity and a slight downward offset — like light from above. Hard dark shadows look dated."],
+    ["What is the second layer for?","Real shadows have a tight dark core and a wide soft falloff. Two layers mimic that depth."],
+    ["What does inset do?","Puts the shadow inside the box, for pressed or carved effects."]]},
+colorcontrast:{k:"data",
+ does:"Check text and background colour contrast against WCAG AA and AAA grades, with a live preview at real text sizes. Make sure everyone — including people with low vision — can actually read your page.",
+ gets:"Contrast ratio with AA/AAA pass grades for normal and large text.",
+ tags:"Websites, apps, presentations and accessible design.",
+ q:[["What ratio do I need?","WCAG AA asks 4.5:1 for normal text and 3:1 for large text. AAA asks 7:1 and 4.5:1."],
+    ["My brand colour fails. Now what?","Darken the text version of the colour slightly, or use it only for large headings and graphics where 3:1 passes."],
+    ["Does contrast matter for buttons?","Yes — button labels are text too, and low contrast is the most common accessibility failure."]]},
+borderradius:{k:"data",
+ does:"Design CSS border radius visually, corner by corner in px or percent for organic blob shapes, with a live preview and copy-ready CSS. Linked sliders for even corners, separate control for character.",
+ gets:"Copy-ready border-radius CSS matching your preview.",
+ tags:"Cards, buttons, images, avatars and blob shapes.",
+ q:[["Px or percent?","Px gives fixed rounding at any size. Percent scales with the box and enables blob shapes when corners differ."],
+    ["How do I make a circle?","A square box with 50% radius on all corners."],
+    ["Can corners differ?","Yes, unlink the sliders and set each corner — one sharp corner with three round is a classic card style."]]},
+/* ===== Files ===== */
+zipcreator:{k:"file",
+ does:"Pack any files into one ZIP to send or store, choosing the name and compression — or open an existing ZIP and download its files. Everything happens on your device; nothing is uploaded.",
+ gets:"A ZIP archive of your files, or the extracted files from a ZIP.",
+ tags:"Sending many files, backups, assignments and archives.",
+ q:[["Why ZIP files before sending?","One attachment instead of twenty, and usually smaller. Email and forms accept a single ZIP easily."],
+    ["Can I open a ZIP someone sent me?","Yes — open it here and download the files inside, no software to install."],
+    ["What about password-protected ZIPs?","Those cannot be opened here; you need the password and a tool that supports encrypted archives."]]},
+fileinspector:{k:"file",
+ does:"See what any file really is: its true format from magic bytes (not just the extension), size, SHA-256 hash, image dimensions, PDF page count and ZIP contents — privately, on your device.",
+ gets:"A full report on the file, copyable or downloadable as text.",
+ tags:"Suspicious files, verification, downloads and troubleshooting.",
+ q:[["What are magic bytes?","The first bytes of a file that identify its real format. A renamed file cannot fake them, so this reveals the truth."],
+    ["What is the SHA-256 hash for?","A fingerprint to verify the file is exactly what it should be — compare with a published hash to check downloads."],
+    ["Can it look inside ZIPs and PDFs?","Yes — ZIP contents are listed and PDF page counts shown, without extracting anything to a server."]]},
+filerenamer:{k:"file",
+ does:"Rename many files at once with patterns, numbering, prefix, suffix, find-and-replace and case options. Preview every new name before downloading the renamed set as a ZIP — your originals stay untouched.",
+ gets:"A ZIP of your files with clean, consistent new names.",
+ tags:"Photos, documents, product images and archives.",
+ q:[["What pattern should I use?","Something like trip-{n} gives trip-1, trip-2 and so on. Add prefix or suffix for dates and categories."],
+    ["Are my original files changed?","No. You download renamed copies in a ZIP; originals on your device are untouched."],
+    ["Can it fix messy names?","Yes — find-and-replace plus case options clean up spaces, capitals and repeated words in bulk."]]},
+filecompare:{k:"file",
+ does:"Check whether two files are truly identical: SHA-256 fingerprints, sizes, the first differing byte, and a line diff summary for text files. Settle did-it-copy-correctly questions with certainty, privately on your device.",
+ gets:"An identical-or-different verdict with fingerprints and differences.",
+ tags:"Verifying copies, downloads, backups and versions.",
+ q:[["Same size means same file?","Not necessarily. SHA-256 fingerprints matching is the real proof — one changed byte changes the hash."],
+    ["What is first differing byte for?","It shows where two similar files start to diverge, useful for spotting a small edit in a big file."],
+    ["Can it compare text files line by line?","Yes, text files also get a line diff summary of what changed."]]},
+/* ===== Security ===== */
+protectpdf:{k:"pdf",
+ does:"Add a password to a PDF with real AES-256 encryption, so it only opens for people who know the password. Set print, copy and edit permissions too — all in your browser, and the copy is checked here before it downloads.",
+ gets:"A password-protected PDF with the permissions you chose.",
+ tags:"Contracts, statements, ID documents and private sharing.",
+ q:[["AES-256 or AES-128?","AES-256 is the strong modern standard. Choose AES-128 only if a very old reader must open the file."],
+    ["What do permissions control?","Whether the reader may print, copy text or edit — separate from the open password."],
+    ["What if I forget the password?","The PDF cannot be recovered — that is the point of encryption. Store the password somewhere safe."]]},
+passwordstrength:{k:"text",
+ does:"Check how strong a password really is: entropy in bits, a clear checklist of what helps and hurts, and an offline crack-time estimate. Checked in your browser — the password is never sent or stored.",
+ gets:"A strength meter, entropy score, checklist and crack-time estimate.",
+ tags:"New passwords, account security and awareness.",
+ q:[["What makes a password strong?","Length first, then variety. A long passphrase of random words beats a short complex string."],
+    ["What is entropy?","A measure of unpredictability in bits. Around 60+ bits is strong for everyday accounts; more for email and banking."],
+    ["Is it safe to type my real password?","It never leaves your browser. Even so, testing a similar pattern instead of the exact password is a good habit."]]},
+textencrypt:{k:"text",
+ does:"Encrypt any text with AES-256 and a password, share the EF1 text anywhere — chat, email, notes — and decrypt it with the same password. All in your browser, no account, nothing stored.",
+ gets:"Encrypted EF1 text to share, or your decrypted original message.",
+ tags:"Private notes, sharing secrets, codes and sensitive details.",
+ q:[["How does the other person decrypt?","They open this tool, paste the EF1 text and enter the same password. Share the password through a different channel than the text."],
+    ["What if the password is wrong?","Decryption simply fails — there is no hint and no recovery, by design."],
+    ["How strong is AES-256?","It is the encryption standard used by banks and governments. Your password strength is the real protection, so make it long."]]},
+totpgenerator:{k:"text",
+ does:"Generate standard TOTP one-time codes from a Base32 2FA secret, with countdown, 6 or 8 digits and an otpauth link for authenticator apps. Computed locally — your secret is never stored or sent.",
+ gets:"The current 2FA code with countdown, plus an otpauth link.",
+ tags:"Two-factor setup, testing, backups and development.",
+ q:[["What is a TOTP code?","The 6-digit code that changes every 30 seconds in authenticator apps, calculated from a shared secret and the time."],
+    ["Where do I get the Base32 secret?","From the service when you set up 2FA — often shown as a manual entry key beside the QR code."],
+    ["Is my secret stored here?","No. It is used in your browser to compute the code and never saved or transmitted."]]},
+/* ===== Media ===== */
+screenshot:{k:"file",
+ does:"Frame a screenshot on a clean gradient background with padding, rounded corners, a browser or phone frame and a soft shadow — the polished look product pages and posts use. Paste straight from your clipboard with Ctrl+V.",
+ gets:"A framed screenshot PNG, ready to share anywhere.",
+ tags:"Product posts, tutorials, portfolios and app showcases.",
+ q:[["Can I paste a screenshot directly?","Yes — copy it anywhere, then Ctrl+V (or Cmd+V) here. No need to save a file first."],
+    ["Browser frame or phone frame?","Browser for websites and dashboards, phone for apps, none for a clean floating look."],
+    ["Will it look sharp on social media?","Yes, the export is high-resolution PNG, so it stays crisp in feeds."]]},
+audiotrim:{k:"file",
+ does:"Trim MP3, WAV, M4A or OGG audio with a waveform preview: set start and end seconds, play the selection to check it, and download the cut as a clean WAV file. Ringtones, voice notes and clips in seconds.",
+ gets:"Your trimmed audio as a WAV file, exactly the part you chose.",
+ tags:"Ringtones, voice notes, clips, podcasts and samples.",
+ q:[["Which formats can I trim?","MP3, WAV, M4A and OGG files your browser can play. The download is WAV for maximum compatibility."],
+    ["Why is the output WAV?","WAV is uncompressed and opens everywhere. Convert afterwards if you need a smaller MP3."],
+    ["Can I preview before downloading?","Yes — play the selected part and adjust the seconds until the cut is clean."]]},
+frameextractor:{k:"file",
+ does:"Pull still frames out of any video, spaced evenly across its length, as PNG images — for thumbnails, covers or screenshots when the pause button never lands right. Download one frame or all of them as a ZIP.",
+ gets:"PNG frames from your video, singly or as a ZIP.",
+ tags:"Thumbnails, covers, screenshots and storyboards.",
+ q:[["How are frames chosen?","Evenly across the video length, so a set of frames tells the whole story. Ask for more frames to get closer to the exact moment."],
+    ["What quality are the frames?","Full video resolution as PNG, so they stay sharp as thumbnails and covers."],
+    ["Is my video uploaded?","No — frames are extracted in your browser. Private videos stay on your device."]]}
+
+};
+function spT(en,ur,hi){return isExtraLang()?en:tr3(en,ur,hi);}
+function toolFaqs(t){
+  if(LANG!=='en')return faqFor(t);
+  var d=TOOL_PAGE[t.id]; if(!d)return faqFor(t);
+  var upload=d.k==='image'
+    ? ['Is my photo uploaded to a server?','No. Your photo never leaves your device. The '+t.name+' runs in your browser, so there is no upload, no server copy and nothing to delete later.']
+    : d.k==='pdf'
+    ? ['Is my PDF uploaded to a server?','No. Your PDF never leaves your device. The '+t.name+' runs in your browser, so there is no upload, no server copy and nothing to delete later.']
+    : d.k==='file'
+    ? ['Is my file uploaded to a server?','No. Your file never leaves your device. The '+t.name+' runs in your browser, so there is no upload, no server copy and nothing to delete later.']
+    : d.k==='data'
+    ? ['Is my data uploaded anywhere?','No. Everything you type or open stays in your browser. The '+t.name+' runs on your device — nothing is sent to a server, saved or shared.']
+    : ['Is my text uploaded anywhere?','No. Everything you type stays in your browser. Nothing is sent to a server, saved or shared.'];
+  var shared=[
+    ['Is the '+t.name+' really free?','Yes. It is completely free — no sign-up, no watermark, no daily limit and no Premium version. Use it as many times as you like.'],
+    upload,
+    ['Does it work on my phone?','Yes. It works on phone, tablet and computer in any modern browser — Chrome, Safari, Edge or Firefox. There is nothing to install.']
+  ];
+  return [d.q[0]].concat(shared,d.q.slice(1));
+}
+function spChip(x){return '<a class="sp-chip" href="'+toolPath(x)+'" data-open="'+x.id+'">'+esc(toolName(x))+'</a>';}
+function toolPageHTML(t,faqs){
+  var d=TOOL_PAGE[t.id]||{};
+  var cat=catById(t.cat);
+  var en=LANG==='en';
+  var howTitle=en?'How to use the '+t.name
+    :isExtraLang()?String(genX('howTo')||'').replace('{name}',toolName(t))
+    :tr3('',toolName(t)+' کیسے استعمال کریں',toolName(t)+' कैसे इस्तेमाल करें');
+  var lead=en?(d.does||t.desc):toolDesc(t);
+  var cards=en?[
+      [spT('What you get','آپ کو کیا ملتا ہے','आपको क्या मिलता है'),d.gets||''],
+      [spT('Also useful for','یہ بھی کام آتا ہے','यह भी काम आता है'),d.tags||''],
+      [spT('Free and private','مفت اور نجی','मुफ़्त और निजी'),'Free with no sign-up and no watermark. Everything runs in your browser, so your files and text never leave your device.']
+    ]:[
+      [spT('What it does','یہ کیا کرتا ہے','यह क्या करता है'),toolShort(t)],
+      [spT('Free and private','مفت اور نجی','मुफ़्त और निजी'),spT('','بغیر سائن اپ، بغیر واٹر مارک۔ سب کچھ آپ کے براؤزر میں ہوتا ہے، فائل آپ کے آلے سے باہر نہیں جاتی۔','बिना साइन-अप, बिना वॉटरमार्क। सब कुछ आपके ब्राउज़र में होता है, फ़ाइल आपके डिवाइस से बाहर नहीं जाती।')],
+      [spT('Works everywhere','ہر جگہ چلتا ہے','हर जगह चलता है'),spT('','فون، ٹیبلٹ اور کمپیوٹر پر چلتا ہے۔ کچھ انسٹال نہیں کرنا۔','फ़ोन, टैबलेट और कंप्यूटर पर चलता है। कुछ इंस्टॉल नहीं करना।')]
+    ];
+  var steps=en?t.steps:genericSteps(t);
+  var group=[];
+  TOOL_GROUPS.forEach(function(g){if(g.indexOf(t.id)>-1)group=g;});
+  var related=group.filter(function(id){return id!==t.id;}).map(toolById).filter(Boolean);
+  TOOLS.forEach(function(x){
+    if(related.length<10&&x.cat===t.cat&&x.id!==t.id&&related.indexOf(x)<0)related.push(x);
+  });
+  related=related.slice(0,10);
+  var popular=POPULAR_TOOLS.map(toolById).filter(function(x){return x&&x.id!==t.id;}).slice(0,8);
+  var eyebrow=spT(cat.name+' tools · Free · No upload · No sign-up',
+    CAT_I18N[t.cat].ur[0]+' ٹولز · مفت · بغیر اپ لوڈ · بغیر سائن اپ',
+    CAT_I18N[t.cat].hi[0]+' टूल · मुफ़्त · बिना अपलोड · बिना साइन-अप');
+  return '<p class="sp-eyebrow">'+esc(eyebrow)+'</p>'
+    +'<h2 class="sp-title">'+esc(howTitle)+'</h2>'
+    +'<p class="sp-lead">'+esc(lead)+'</p>'
+    +'<div class="sp-cards">'+cards.map(function(c){
+        return '<div class="sp-card"><h3>'+esc(c[0])+'</h3><p>'+esc(c[1])+'</p></div>';
+      }).join('')+'</div>'
+    +'<ol class="sp-steps">'+steps.map(function(s,i){
+        return '<li><span class="sp-num">'+(i+1)+'</span><div>'+esc(s)+'</div></li>';
+      }).join('')+'</ol>'
+    +'<div class="sp-checks"><span>'+esc(spT('Free, with no sign-up or watermark','مفت، بغیر سائن اپ اور واٹر مارک','मुफ़्त, बिना साइन-अप और वॉटरमार्क'))+'</span>'
+    +'<span>'+esc(spT('Files never leave your device','فائلیں آپ کے آلے سے باہر نہیں جاتیں','फ़ाइलें आपके डिवाइस से बाहर नहीं जातीं'))+'</span>'
+    +'<span>'+esc(spT('Works on phone and computer','فون اور کمپیوٹر پر چلتا ہے','फ़ोन और कंप्यूटर पर चलता है'))+'</span></div>'
+    +'<h2 class="sp-h2">'+esc(isExtraLang()?(genX('faq')||'Frequently asked questions'):spT('Frequently asked questions','اکثر پوچھے جانے والے سوالات','अक्सर पूछे जाने वाले सवाल'))+'</h2>'
+    +'<div class="sp-faq">'+faqs.map(function(f){
+        return '<div><h3>'+esc(f[0])+'</h3><p>'+esc(f[1])+'</p></div>';
+      }).join('')+'</div>'
+    +'<div class="privacy-note">'+privacyHTML(t)+'</div>'
+    +'<h2 class="sp-h2">'+esc(spT('Related tools','متعلقہ ٹولز','संबंधित टूल'))+'</h2>'
+    +'<div class="sp-chips">'+related.map(spChip).join('')
+    +'<a class="sp-chip all" href="/'+CATEGORY_SEO[t.cat].slug+'" data-catgo="'+t.cat+'">'
+    +esc(spT('All '+cat.name+' tools','تمام '+CAT_I18N[t.cat].ur[0]+' ٹولز','सभी '+CAT_I18N[t.cat].hi[0]+' टूल'))+' →</a></div>'
+    +'<h2 class="sp-h2">'+esc(spT('Popular tools','مقبول ٹولز','लोकप्रिय टूल'))+'</h2>'
+    +'<div class="sp-chips">'+popular.map(spChip).join('')+'</div>';
+}
 function openTool(id,opts){
   var t=toolById(id); if(!t)return;
   var push=!opts||opts.push!==false;
@@ -3013,7 +4277,7 @@ function openTool(id,opts){
   $('howTitle').textContent=LANG==='en'?'How to use the '+t.name:isExtraLang()?String(genX('howTo')||'').replace('{name}',toolName(t)):tr3('',toolName(t)+' کیسے استعمال کریں',toolName(t)+' कैसे इस्तेमाल करें');
   $('howSteps').innerHTML=(LANG==='en'?t.steps:genericSteps(t)).map(function(s){return '<li>'+esc(s)+'</li>';}).join('');
   $('faqTitle').textContent=toolName(t)+' — '+(isExtraLang()?(genX('faq')||'FAQ'):'FAQ');
-  var faqs=faqFor(t);
+  var faqs=toolFaqs(t);
   $('faqList').innerHTML=faqs.map(function(f,i){
     return '<details'+(i===0?' open':'')+'><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>';
   }).join('');
@@ -3037,6 +4301,16 @@ function openTool(id,opts){
     return '<a class="pcard" href="'+toolPath(x)+'" data-open="'+x.id+'"><span class="ticon">'+icon(x.icon)+'</span>'
       +'<span><h3>'+toolName(x)+'</h3><p>'+toolShort(x)+'</p></span></a>';
   }).join('');
+  var tp=$('toolPage');
+  tp.hidden=false;
+  tp.style.setProperty('--sp-ink',tc.ink);
+  tp.style.setProperty('--sp-bg',tc.bg);
+  tp.style.setProperty('--sp-border',tc.color);
+  tp.innerHTML=toolPageHTML(t,faqs);
+  $('toolInfo').hidden=true;
+  $('privacyNote').hidden=true;
+  $('relatedTitle').hidden=true;
+  $('moreTools').hidden=true;
   renderSide(); buildTool();
   if(LANG!=='en')translateDOM($('toolView'));
   window.scrollTo({top:0});
@@ -15378,6 +16652,454 @@ if(_hs)_hs.textContent=tr3('Automatic check runs in a moment — or tap Run for 
   'स्वचालित जाँच कुछ देर में चलेगी — या OCR / HEIC लाइब्रेरी समेत पूरी जाँच के लिए बटन दबाएँ।');
 if(window.requestIdleCallback)requestIdleCallback(function(){if(!activeTool)runToolTests(false);},{timeout:4000});
 else setTimeout(function(){if(!activeTool)runToolTests(false);},1500);
+</script>
+<!-- ===== global search overlay (Ctrl+K) ===== -->
+<div class="ef-search-overlay" id="efSearchOverlay" hidden>
+  <div class="ef-search-panel" role="dialog" aria-modal="true" aria-label="Search tools">
+    <div class="ef-search-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="ef-search-input" id="efSearchInput" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-expanded="true" aria-controls="efSearchList" aria-autocomplete="list" aria-label="Search tools">
+      <span class="ef-search-esc">ESC</span>
+      <button class="ef-search-close" id="efSearchClose" type="button" aria-label="Close search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="ef-search-list" id="efSearchList" role="listbox" aria-label="Search results"></div>
+    <div class="ef-search-foot" id="efSearchFoot"></div>
+  </div>
+</div>
+<script>
+/* ================= global search =================
+   Sidebar "Search everything" click or Ctrl/Cmd+K opens a big search
+   screen over the page. The index is built from TOOLS itself, so every
+   tool (all 148) is searchable by name, description, category, slug and
+   everyday words (English + Roman Urdu, e.g. "photo choti"). */
+(function(){
+  var overlay=document.getElementById('efSearchOverlay');
+  var input=document.getElementById('efSearchInput');
+  var listEl=document.getElementById('efSearchList');
+  var footEl=document.getElementById('efSearchFoot');
+  var closeBtn=document.getElementById('efSearchClose');
+  var sideSearch=document.getElementById('sideSearch');
+  if(!overlay||!input||typeof TOOLS==='undefined')return;
+
+  var STOP={to:1,the:1,a:1,an:1,for:1,of:1,in:1,on:1,my:1,me:1,please:1,online:1,free:1,
+    tool:1,tools:1,karo:1,karna:1,kar:1,dein:1,do:1,chahiye:1,wala:1,wali:1,walay:1,hai:1,
+    ka:1,ki:1,ke:1,ko:1,se:1,par:1,aur:1,ya:1,with:1,and:1,or:1,how:1,i:1,want:1,need:1};
+  var SYN={
+    photo:'image photo picture tasveer',photos:'image photo picture',picture:'image photo picture',
+    pictures:'image photo picture',pic:'image photo picture',pics:'image photo picture',
+    tasveer:'image photo picture tasveer',tasveerein:'image photo picture',
+    image:'image photo picture',images:'image photo picture',img:'image photo picture',
+    choti:'compress shrink smaller small choti',chota:'compress shrink smaller small chota resize',
+    chhoti:'compress shrink smaller small choti',chhota:'compress shrink smaller small chota resize',
+    small:'compress shrink smaller small',smaller:'compress shrink smaller small',
+    shrink:'compress shrink smaller',kam:'compress shrink smaller kam',halki:'compress shrink halki',
+    reduce:'compress shrink reduce smaller',bara:'resize larger big bara',bari:'resize larger big',
+    big:'resize larger big',enlarge:'resize larger enlarge',larger:'resize larger',
+    katna:'crop cut trim katna',kaatna:'crop cut trim katna',cut:'crop cut trim',trim:'crop cut trim',
+    jorna:'merge combine join jorna',jodna:'merge combine join jorna',join:'merge combine join',
+    combine:'merge combine join',milana:'merge combine milana',alag:'split separate extract alag',
+    separate:'split separate extract',banana:'create make generate maker generator banana',
+    make:'make maker create generate generator',create:'create creator maker make generator',
+    generate:'generate generator maker create',generator:'generator generate maker',
+    nikalna:'extract nikalna',extract:'extract nikalna',hatana:'remove delete hatana',
+    mitana:'remove delete mitana',remove:'remove delete hatana',delete:'delete remove hatana',
+    badalna:'convert converter change badalna',change:'change convert converter badalna',convert:'convert converter change badalna',
+    likhna:'text write add likhna',write:'text write likhna',ginna:'counter count ginna',
+    count:'counter count ginna',umar:'age umar',hisab:'calculator calculate hisab',
+    rang:'color colour rang',rangon:'color colour rang',naam:'name username text naam',
+    gol:'circle round gol',round:'circle round gol',ulta:'invert rotate flip upside ulta',
+    ghumana:'rotate flip ghumana',dhundla:'blur dhundla',mazboot:'strong password mazboot',
+    dastakhat:'signature sign dastakhat',rasheed:'receipt invoice rasheed',bill:'invoice receipt bill',
+    dp:'profile picture dp',post:'social post image',gana:'audio song gana',song:'audio song',
+    excel:'csv spreadsheet excel',spreadsheet:'csv spreadsheet',document:'pdf document',
+    dastaveez:'pdf document dastaveez',website:'website web site',site:'website web site',
+    link:'url link qr',scan:'ocr scan scanned',scanned:'ocr scan scanned',iphone:'heic iphone convert',
+    heic:'heic convert jpg',jpg:'jpg jpeg image',jpeg:'jpeg jpg image',png:'png image',
+    webp:'webp image',word:'word doc docx',doc:'word doc docx',docx:'word docx doc',
+    pass:'password pass',secret:'encrypt password secret',chupana:'hide cover encrypt chupana',
+    hide:'hide blur cover chupana',cover:'cover hide thumbnail',size:'size resize compress',
+    format:'format convert',background:'background gradient wallpaper',wallpaper:'gradient wallpaper background',
+    calendar:'date age timestamp',date:'date age timestamp',time:'time timestamp age',
+    paisa:'money invoice profit discount tax paisa',money:'money invoice profit discount',
+    tax:'tax gst vat invoice',discount:'discount profit percentage',video:'video frame media',
+    audio:'audio trim media',awaz:'audio awaz',code:'code developer qr',coding:'code developer',
+    programming:'code developer',file:'file files',files:'file files',table:'csv table data',
+    data:'data csv json',text:'text likhna',likhai:'text likhai',calculator:'calculator calculate hisab',
+    calculate:'calculator calculate hisab',calc:'calculator calculate',
+    compress:'compress compressor compression',compressor:'compress compressor',
+    resize:'resize resizer',resizer:'resize resizer',crop:'crop cropper',cropper:'crop cropper',
+    edit:'edit editor',editor:'edit editor',merge:'merge merger',split:'split splitter',
+    extract:'extract extractor',check:'check checker',format:'format formatter convert',
+    clean:'clean cleaner',analyze:'analyze analyzer analyse',compare:'compare comparison',
+    rename:'rename renamer',protect:'protect protection password'
+  };
+  var ALIAS={
+    compress:'photo choti chota small shrink reduce size kam halki optimize jpg png webp tasveer choti',
+    convert:'format badalna jpg png webp heic iphone photo convert',
+    resize:'size badalna bara chota width height dimensions photo size',
+    crop:'katna kaatna cut trim photo crop square',
+    editor:'photo edit filter brightness rang effects',
+    rotate:'ghumana ulta seedha flip straighten',
+    blur:'dhundla hide chupana pixelate face hide',
+    watermark:'naam likhna logo stamp brand',
+    palette:'rang color colours hex codes',
+    grayscale:'kala safed black white bw',
+    sepia:'purani photo vintage brown',
+    invert:'negative ulta rang',
+    addtext:'photo par likhna text likhna caption naam',
+    meme:'funny mazahiya joke',
+    circlecrop:'gol round profile dp',
+    favicon:'website icon ico',
+    pdf:'image to pdf photo to pdf jpg to pdf pictures pdf banana',
+    mergepdf:'pdf jorna join combine milana ek karna',
+    splitpdf:'pdf alag karna pages nikalna separate',
+    compresspdf:'pdf choti small shrink size kam',
+    pdftoimage:'pdf to image pdf to jpg pdf to png photo banana pages',
+    rotatepdf:'pdf ghumana ulta page',
+    deletepages:'pdf page hatana remove mitana',
+    extracttext:'pdf se text nikalna copy likhai',
+    ocr:'scan photo se text parhna urdu hindi scanned',
+    unlockpdf:'pdf password hatana kholna remove',
+    editpdf:'pdf text badalna naam date price theek',
+    pdftoword:'pdf to word doc docx editable',
+    pdfa:'archive pdfa court office',
+    wordcounter:'words ginna count characters lafz',
+    caseconverter:'bara chota harf upper lower capital',
+    duplicates:'duplicate lines hatana repeat',
+    slug:'url link naam seo',
+    password:'password banana strong mazboot pass',
+    qr:'qr code banana link wifi scan',
+    unit:'convert nap tol units',
+    age:'umar age date of birth paidaish',
+    percentage:'percent hisab percentage',
+    colorpicker:'rang color hex rgb',
+    gradient:'rang gradient css background wallpaper',
+    json:'json format beautify validate',
+    base64:'encode decode base64',
+    uuid:'unique id guid uuid',
+    hash:'sha256 md5 checksum hash',
+    pdfeditor:'pdf edit text likhna cover chupana',
+    signpdf:'signature dastakhat sign',
+    protectpdf:'pdf password lagana lock protect aes',
+    screenshot:'screenshot frame browser phone',
+    invoice:'bill rasheed invoice banana',
+    receipt:'rasheed receipt payment bill',
+    zipcreator:'zip banana extract kholna files pack',
+    fileinspector:'file check format hash maloomat',
+    socialimage:'post banana instagram whatsapp eid sale design picture',
+    hashtaggen:'hashtag banana tags instagram',
+    fancytext:'fancy stylish naam bio style text',
+    profilepicture:'dp profile photo gol',
+    youtubethumbnail:'thumbnail youtube video cover',
+    usernamegen:'username naam banana',
+    passwordstrength:'password check mazboot strength',
+    textencrypt:'secret message chupana encrypt',
+    totpgenerator:'2fa code authenticator totp',
+    audiotrim:'audio katna gana trim',
+    frameextractor:'video se photo frame nikalna',
+    captionformatter:'caption instagram likhna format',
+    charlimit:'characters limit ginna caption',
+    codetoimage:'code photo picture banana share',
+    utmbuilder:'utm link campaign url',
+    urlcleaner:'url link saaf clean tracking'
+  };
+  var CAT_WORDS={
+    images:'photo tasveer image picture',pdf:'pdf document dastaveez',text:'text likhai words',
+    utilities:'calculator hisab utility',business:'paisa money bill hisab',data:'csv excel table data',
+    developer:'code coding programming developer',design:'design rang color',files:'file files zip',
+    social:'instagram tiktok youtube facebook whatsapp post social',security:'safe hifazat password security',
+    media:'video audio screenshot media'
+  };
+
+  function norm(s){
+    return String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/[^a-z0-9]+/g,' ').trim();
+  }
+  function stem(w){
+    if(w.length>4&&w.slice(-3)==='ies')return w.slice(0,-3)+'y';
+    if(w.length>3&&w.slice(-1)==='s'&&w.slice(-2)!=='ss')return w.slice(0,-1);
+    return w;
+  }
+  function tokens(s){
+    return norm(s).split(' ').filter(function(w){return w&&!STOP[w];}).map(stem);
+  }
+  function wordStart(str,e){return (' '+str).indexOf(' '+e)>-1;}
+  function edit1(a,b){
+    if(Math.abs(a.length-b.length)>1)return false;
+    var i=0,j=0,diff=0;
+    while(i<a.length&&j<b.length){
+      if(a[i]===b[j]){i++;j++;}
+      else{diff++;if(diff>1)return false;
+        if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++;}}
+    }
+    return diff+(a.length-i)+(b.length-j)<=1;
+  }
+
+  /* index: one entry per tool in TOOLS — nothing can be missed */
+  var INDEX=TOOLS.map(function(t){
+    var cat=catById(t.cat);
+    var slug=(typeof TOOL_SEO!=='undefined'&&TOOL_SEO[t.id])?TOOL_SEO[t.id].slug:'';
+    return {t:t,cat:cat,
+      nameStr:norm(t.name),nameTokens:tokens(t.name),namePhrase:tokens(t.name).join(' '),
+      shortStr:norm(t.short),descStr:norm(t.desc),
+      aliasStr:norm(ALIAS[t.id]||''),aliasTokens:tokens(ALIAS[t.id]||''),
+      aliasPhrase:tokens(ALIAS[t.id]||'').join(' '),
+      slugStr:norm(slug),slugTokens:tokens(slug),slugPhrase:tokens(slug).join(' '),
+      catStr:norm(cat.name+' '+(CAT_WORDS[t.cat]||'')),
+      idStr:norm(t.id)};
+  });
+
+  function tokenScore(entry,token){
+    var exps=(SYN[token]?SYN[token].split(' ').map(stem):[]).concat([token]);
+    var seen={},best=0;
+    for(var k=0;k<exps.length;k++){
+      var e=exps[k]; if(!e||seen[e])continue; seen[e]=1;
+      var s=0,i;
+      for(i=0;i<entry.nameTokens.length;i++){
+        var nt=entry.nameTokens[i];
+        if(nt===e)s=Math.max(s,50);
+        else if(e.length>=4&&nt.indexOf(e)===0&&nt.length-e.length<=2)s=Math.max(s,48);
+        else if(e.length>=3&&nt.indexOf(e)===0)s=Math.max(s,34);
+        else if(e.length>=5&&edit1(nt,e))s=Math.max(s,20);
+      }
+      if(s<30&&entry.aliasTokens.indexOf(e)>-1)s=Math.max(s,30);
+      if(s<30&&entry.slugTokens.indexOf(e)>-1)s=Math.max(s,30);
+      if(s<26&&wordStart(entry.nameStr,e))s=Math.max(s,26);
+      if(s<20&&entry.idStr.indexOf(e)>-1)s=Math.max(s,20);
+      if(s<16&&wordStart(entry.shortStr,e))s=Math.max(s,16);
+      if(s<14&&(' '+entry.catStr+' ').indexOf(' '+e+' ')>-1)s=Math.max(s,14);
+      if(s<8&&wordStart(entry.descStr,e))s=Math.max(s,8);
+      if(s>best)best=s;
+      if(best>=50)break;
+    }
+    return best;
+  }
+
+  function searchTools(query){
+    var qt=tokens(query);
+    if(!qt.length)return [];
+    var phrase=qt.join(' ');
+    var scored=[];
+    INDEX.forEach(function(entry){
+      var total=0,matched=0;
+      qt.forEach(function(token){
+        var s=tokenScore(entry,token);
+        if(s>0)matched++;
+        total+=s;
+      });
+      if(!matched)return;
+      if(entry.namePhrase===phrase)total+=200;
+      else if(phrase.length>2&&entry.namePhrase.indexOf(phrase)>-1)total+=80;
+      if(phrase.length>2&&entry.aliasPhrase.indexOf(phrase)>-1)total+=70;
+      if(phrase.length>2&&entry.slugPhrase.indexOf(phrase)>-1)total+=60;
+      if(entry.t.popular)total+=4;
+      if(entry.t.featured)total+=2;
+      if(typeof recentTools!=='undefined'&&recentTools.indexOf(entry.t.id)>-1)total+=3;
+      scored.push({entry:entry,score:total,all:matched===qt.length});
+    });
+    var all=scored.filter(function(x){return x.all;});
+    var pool=all.length?all:scored;
+    if(qt.length===1){
+      var strong=pool.filter(function(x){return x.score>=30;});
+      if(strong.length)pool=strong;
+    }
+    pool.sort(function(a,b){
+      return b.score-a.score
+        || ((b.entry.t.popular?1:0)-(a.entry.t.popular?1:0))
+        || a.entry.t.name.localeCompare(b.entry.t.name);
+    });
+    return pool;
+  }
+
+  var rows=[];       /* flat list of tool ids currently shown, in order */
+  var activeIndex=0;
+  var isOpen=false;
+  var suppressSideFocus=false;
+  var lastQuery='';
+
+  function label(en,ur,hi){return (typeof tr3==='function')?tr3(en,ur,hi):en;}
+  function markName(name,query){
+    var qt=tokens(query).filter(function(w){return w.length>=2;});
+    if(!qt.length)return esc(name);
+    var lower=name.toLowerCase(),out='',i=0;
+    while(i<name.length){
+      var hit=null;
+      for(var k=0;k<qt.length;k++){
+        if(lower.substr(i,qt[k].length)===qt[k]){hit=qt[k];break;}
+      }
+      if(hit){out+='<mark>'+esc(name.substr(i,hit.length))+'</mark>';i+=hit.length;}
+      else{out+=esc(name[i]);i++;}
+    }
+    return out;
+  }
+  function rowHTML(t,query,idx){
+    var cat=catById(t.cat);
+    return '<button type="button" class="ef-row'+(idx===activeIndex?' active':'')+'" role="option"'
+      +' id="efRow-'+idx+'" aria-selected="'+(idx===activeIndex)+'" data-ef-id="'+t.id+'" data-ef-idx="'+idx+'"'
+      +' style="--row-bg:'+cat.bg+';--row-border:'+cat.color+'">'
+      +'<span class="ef-icon" style="background:'+cat.color+';color:'+cat.ink+'">'+icon(t.icon)+'</span>'
+      +'<span class="ef-main"><span class="ef-name">'+markName(toolName(t),query)+'</span>'
+      +'<span class="ef-short">'+esc(toolShort(t))+'</span></span>'
+      +'<span class="ef-cat" style="background:'+cat.bg+';color:'+cat.ink+'">'+esc(catName(cat))+'</span>'
+      +'<svg class="ef-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 10 4 15l5 5"/><path d="M4 15h10a6 6 0 0 0 6-6V4"/></svg>'
+      +'</button>';
+  }
+  function render(){
+    var q=input.value;
+    lastQuery=q;
+    var html='',idx=0;
+    rows=[];
+    if(!tokens(q).length){
+      var popIds=(typeof POPULAR_TOOLS!=='undefined'&&POPULAR_TOOLS.length)
+        ?POPULAR_TOOLS.slice(0,8)
+        :TOOLS.filter(function(t){return t.popular;}).slice(0,8).map(function(t){return t.id;});
+      var pop=popIds.map(toolById).filter(Boolean);
+      html+='<div class="ef-search-label">'+esc(label('Popular tools','مقبول ٹولز','लोकप्रिय टूल'))+'</div>';
+      pop.forEach(function(t){rows.push(t.id);html+=rowHTML(t,'',idx++);});
+      var rec=(typeof recentTools!=='undefined'?recentTools:[])
+        .filter(function(id){return popIds.indexOf(id)===-1;}).slice(0,5)
+        .map(toolById).filter(Boolean);
+      if(rec.length){
+        html+='<div class="ef-search-label">'+esc(label('Recent tools','حالیہ ٹولز','हाल के टूल'))+'</div>';
+        rec.forEach(function(t){rows.push(t.id);html+=rowHTML(t,'',idx++);});
+      }
+    }else{
+      var results=searchTools(q);
+      if(!results.length){
+        html='<div class="ef-search-empty"><b>'
+          +esc(label('No tools found for','کوئی ٹول نہیں ملا','कोई टूल नहीं मिला'))+' “'+esc(q.trim())+'”</b>'
+          +'<p>'+esc(label('Try a shorter word, like “pdf”, “photo” or “password”.',
+                           'چھوٹا لفظ آزمائیں، جیسے ”pdf“، ”photo“ یا ”password“۔',
+                           'छोटा शब्द आज़माएँ, जैसे “pdf”, “photo” या “password”।'))+'</p>'
+          +'<div class="ef-search-chips">'
+          +['image to pdf','photo choti','merge pdf','qr code','password'].map(function(s){
+              return '<button type="button" data-ef-suggest="'+s+'">'+s+'</button>';}).join('')
+          +'</div></div>';
+      }else{
+        var shown=results.slice(0,40);
+        html+='<div class="ef-search-label">'
+          +esc(results.length+' '+label(results.length===1?'tool found':'tools found','ٹول ملے','टूल मिले'))
+          +(results.length>shown.length?' · '+esc(label('showing first','پہلے','पहले'))+' '+shown.length:'')
+          +'</div>';
+        shown.forEach(function(r){rows.push(r.entry.t.id);html+=rowHTML(r.entry.t,q,idx++);});
+      }
+    }
+    if(activeIndex>=rows.length)activeIndex=Math.max(0,rows.length-1);
+    listEl.innerHTML=html;
+    /* re-apply active styling after clamping */
+    paintActive(false);
+    footEl.innerHTML='<span class="ef-keys"><kbd>↑</kbd> <kbd>↓</kbd> '
+      +esc(label('navigate','منتخب کریں','चुनें'))+' &nbsp;<kbd>Enter</kbd> '
+      +esc(label('open','کھولیں','खोलें'))+' &nbsp;<kbd>Esc</kbd> '
+      +esc(label('close','بند کریں','बंद करें'))+'</span>'
+      +'<span class="ef-count"><i></i>'+TOOLS.length+' '
+      +esc(label('tools · runs locally','ٹولز · اسی آلے پر چلتے ہیں','टूल · इसी डिवाइस पर चलते हैं'))+'</span>';
+  }
+  function paintActive(scroll){
+    var els=listEl.querySelectorAll('.ef-row');
+    els.forEach(function(el,i){
+      var on=i===activeIndex;
+      el.classList.toggle('active',on);
+      el.setAttribute('aria-selected',on?'true':'false');
+      if(on&&scroll)el.scrollIntoView({block:'nearest'});
+    });
+    if(rows.length)input.setAttribute('aria-activedescendant','efRow-'+activeIndex);
+    else input.removeAttribute('aria-activedescendant');
+  }
+  function move(delta){
+    if(!rows.length)return;
+    activeIndex=(activeIndex+delta+rows.length)%rows.length;
+    paintActive(true);
+  }
+  function openSearch(){
+    if(isOpen){input.focus();input.select();return;}
+    isOpen=true;
+    if(typeof closeSide==='function')closeSide();
+    input.value='';
+    activeIndex=0;
+    input.placeholder=label('Search '+TOOLS.length+' tools…',
+      TOOLS.length+' ٹولز تلاش کریں…',TOOLS.length+' टूल खोजें…');
+    overlay.hidden=false;
+    document.body.classList.add('ef-search-open');
+    render();
+    listEl.scrollTop=0;
+    setTimeout(function(){input.focus();},30);
+  }
+  function closeSearch(restoreFocus){
+    if(!isOpen)return;
+    isOpen=false;
+    overlay.hidden=true;
+    document.body.classList.remove('ef-search-open');
+    if(restoreFocus!==false&&sideSearch&&window.innerWidth>920){
+      suppressSideFocus=true;
+      sideSearch.focus();
+      setTimeout(function(){suppressSideFocus=false;},60);
+    }
+  }
+  function choose(id){
+    if(!id)return;
+    closeSearch(false);
+    if(typeof closeSide==='function')closeSide();
+    openTool(id);
+  }
+
+  /* open from the sidebar search box (it is a trigger now, like JellyKit) */
+  var sideBox=sideSearch?sideSearch.closest('.side-search'):null;
+  if(sideBox){
+    sideBox.addEventListener('pointerdown',function(e){
+      e.preventDefault();
+      openSearch();
+    });
+  }
+  if(sideSearch){
+    sideSearch.setAttribute('readonly','');
+    sideSearch.setAttribute('aria-haspopup','dialog');
+    sideSearch.addEventListener('focus',function(){
+      if(suppressSideFocus||isOpen)return;
+      openSearch();
+    });
+    sideSearch.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();openSearch();}
+    });
+  }
+
+  /* Ctrl/Cmd+K toggles; capture phase so the old sidebar-focus handler
+     never runs. While open: arrows + Enter + Esc are handled here. */
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key&&e.key.toLowerCase()==='k'){
+      e.preventDefault();e.stopPropagation();
+      if(isOpen)closeSearch();else openSearch();
+      return;
+    }
+    if(!isOpen)return;
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeSearch();}
+    else if(e.key==='ArrowDown'){e.preventDefault();move(1);}
+    else if(e.key==='ArrowUp'){e.preventDefault();move(-1);}
+    else if(e.key==='Enter'){e.preventDefault();choose(rows[activeIndex]);}
+    else if(e.key==='Tab'){e.preventDefault();input.focus();}
+  },true);
+
+  input.addEventListener('input',function(){activeIndex=0;render();listEl.scrollTop=0;});
+  listEl.addEventListener('click',function(e){
+    var sug=e.target.closest('[data-ef-suggest]');
+    if(sug){input.value=sug.getAttribute('data-ef-suggest');activeIndex=0;render();input.focus();return;}
+    var row=e.target.closest('[data-ef-id]');
+    if(row)choose(row.getAttribute('data-ef-id'));
+  });
+  listEl.addEventListener('mousemove',function(e){
+    var row=e.target.closest('[data-ef-idx]');
+    if(!row)return;
+    var i=parseInt(row.getAttribute('data-ef-idx'),10);
+    if(i!==activeIndex){activeIndex=i;paintActive(false);}
+  });
+  overlay.addEventListener('pointerdown',function(e){
+    if(e.target===overlay)closeSearch();
+  });
+  closeBtn.addEventListener('click',function(){closeSearch();});
+})();
 </script>
 </body>
 </html>
